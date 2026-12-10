@@ -173,7 +173,7 @@ export default function OfficeDetail() {
           <span className="eyebrow text-ed-navy">
             Satellite Offices &amp; Health Centers
           </span>
-          <div className="mt-3 overflow-x-auto border border-ed-rule bg-ed-paper">
+          <div className="ed-table-wrap mt-3 overflow-x-auto border border-ed-rule bg-ed-paper">
             <table className="w-full min-w-[600px] border-collapse text-left text-xs">
               <thead>
                 <tr className="border-b border-ed-rule bg-ed-paper-2 font-mono text-[10px] uppercase tracking-wider text-ed-ink-4">
@@ -188,8 +188,8 @@ export default function OfficeDetail() {
                     <td className="px-4 py-2.5 font-semibold text-ed-ink">
                       {sat.name}
                     </td>
-                    <td className="px-4 py-2.5 text-ed-ink-2">{sat.address}</td>
-                    <td className="px-4 py-2.5 font-mono text-ed-navy">
+                    <td data-stack-label="Address" className="px-4 py-2.5 text-ed-ink-2">{sat.address}</td>
+                    <td data-label="Contact" className="px-4 py-2.5 font-mono text-ed-navy">
                       {sat.contact || sat.email || '—'}
                     </td>
                   </tr>
@@ -259,7 +259,7 @@ export default function OfficeDetail() {
         )}
 
         {!loading && !error && (
-          <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+          <div className="ed-table-wrap overflow-x-auto border border-ed-rule bg-ed-paper">
             <table className="w-full min-w-[760px] border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-ed-ink bg-ed-paper-2 font-mono text-[11px] uppercase tracking-wider text-ed-ink-3">
@@ -315,7 +315,7 @@ export default function OfficeDetail() {
                           </span>
                         )}
                       </td>
-                      <td className="px-3 py-3 align-top font-mono text-xs text-ed-ink-2">
+                      <td data-label="Type" className="px-3 py-3 align-top font-mono text-xs text-ed-ink-2">
                         {service.classification}
                         <span className="block text-[10px] text-ed-ink-4">
                           {service.scope === 'internal'
@@ -323,7 +323,7 @@ export default function OfficeDetail() {
                             : service.transactionType}
                         </span>
                       </td>
-                      <td className="px-3 py-3 align-top text-xs">
+                      <td data-label="Fee" className="px-3 py-3 align-top text-xs">
                         {free ? (
                           <span className="inline-flex items-center gap-1 font-semibold text-ed-sage">
                             <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
@@ -335,13 +335,13 @@ export default function OfficeDetail() {
                           </span>
                         )}
                       </td>
-                      <td className="px-3 py-3 align-top font-mono text-xs text-ed-ink-2">
+                      <td data-label="Time" className="px-3 py-3 align-top font-mono text-xs text-ed-ink-2">
                         {service.totalProcessingTime}
                       </td>
-                      <td className="px-3 py-3 text-center align-top font-mono text-xs text-ed-ink-3">
+                      <td data-label="Req." className="px-3 py-3 text-center align-top font-mono text-xs text-ed-ink-3">
                         {reqCount || '—'}
                       </td>
-                      <td className="px-4 py-3 text-right align-top">
+                      <td data-cell="action" className="px-4 py-3 text-right align-top">
                         <Link
                           to={`/charter/${service.departmentSlug}/${service.slug}`}
                           className="inline-flex items-center gap-1 text-xs font-semibold text-ed-navy no-underline hover:underline"

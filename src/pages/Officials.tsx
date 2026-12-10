@@ -72,7 +72,10 @@ function OfficialRow({
         </div>
       </td>
 
-      <td className="px-4 py-3.5 align-top text-xs text-ed-ink">
+      <td
+        data-stack-label="Chaired Committees"
+        className="px-4 py-3.5 align-top text-xs text-ed-ink"
+      >
         {person.chairs.length > 0 ? (
           <ul className="space-y-1 font-medium">
             {person.chairs.map(c => (
@@ -132,7 +135,10 @@ function OfficialRow({
         )}
       </td>
 
-      <td className="px-4 py-3.5 align-top text-xs text-ed-ink-3">
+      <td
+        data-stack-label="Office"
+        className="px-4 py-3.5 align-top text-xs text-ed-ink-3"
+      >
         <span className="inline-flex items-start gap-1.5">
           <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ed-navy" />
           <span>{person.office}</span>
@@ -264,7 +270,7 @@ export default function Officials() {
           label="Executive & Congressional"
           title="Chief Executive & District Leadership"
         />
-        <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+        <div className="ed-table-wrap overflow-x-auto border border-ed-rule bg-ed-paper">
           <table className="w-full min-w-[680px] border-collapse text-left">
             <thead>
               <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
@@ -305,7 +311,10 @@ export default function Officials() {
                       </div>
                     </div>
                   </td>
-                  <td className="px-4 py-4 align-top font-mono text-xs text-ed-ink-2">
+                  <td
+                    data-label="Branch"
+                    className="px-4 py-4 align-top font-mono text-xs text-ed-ink-2"
+                  >
                     <span className="inline-block border border-ed-rule bg-ed-paper-2 px-2 py-0.5 text-[11px] font-semibold text-ed-navy">
                       {person.branch}
                     </span>
@@ -313,7 +322,10 @@ export default function Officials() {
                       {cityProfile.term} Term
                     </div>
                   </td>
-                  <td className="px-4 py-4 align-top text-xs text-ed-ink-3">
+                  <td
+                    data-stack-label="Office"
+                    className="px-4 py-4 align-top text-xs text-ed-ink-3"
+                  >
                     <span className="inline-flex items-start gap-1.5">
                       <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ed-navy" />
                       <span>{person.office}</span>
@@ -380,7 +392,7 @@ export default function Officials() {
           </div>
         </div>
 
-        <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+        <div className="ed-table-wrap overflow-x-auto border border-ed-rule bg-ed-paper">
           <table className="w-full min-w-[780px] border-collapse text-left">
             <thead>
               <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
@@ -433,7 +445,7 @@ export default function Officials() {
           </p>
         </div>
 
-        <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+        <div className="ed-table-wrap overflow-x-auto border border-ed-rule bg-ed-paper">
           <table className="w-full min-w-[780px] border-collapse text-left">
             <thead>
               <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
@@ -469,19 +481,31 @@ export default function Officials() {
                   title={`Filter committees chaired or joined by ${comm.chairman}`}
                   className="cursor-pointer border-b border-ed-rule transition-colors hover:bg-ed-paper-2/80"
                 >
-                  <td className="px-4 py-3 align-top font-mono text-xs text-ed-ink-4">
+                  <td
+                    data-cell="hide-mobile"
+                    className="px-4 py-3 align-top font-mono text-xs text-ed-ink-4"
+                  >
                     {String(idx + 1).padStart(2, '0')}
                   </td>
                   <td className="px-4 py-3 align-top font-display text-sm font-bold leading-snug text-ed-ink">
                     {comm.title}
                   </td>
-                  <td className="px-4 py-3 align-top text-xs font-semibold text-ed-navy">
+                  <td
+                    data-label="Chairman"
+                    className="px-4 py-3 align-top text-xs font-semibold text-ed-navy"
+                  >
                     {comm.chairman}
                   </td>
-                  <td className="px-4 py-3 align-top text-xs text-ed-ink-2">
+                  <td
+                    data-label="Vice Chair"
+                    className="px-4 py-3 align-top text-xs text-ed-ink-2"
+                  >
                     {comm.viceChairman}
                   </td>
-                  <td className="px-4 py-3 align-top text-xs leading-relaxed text-ed-ink-3">
+                  <td
+                    data-stack-label="Members"
+                    className="px-4 py-3 align-top text-xs leading-relaxed text-ed-ink-3"
+                  >
                     {comm.members.length > 0 ? comm.members.join(', ') : '—'}
                   </td>
                 </tr>
@@ -520,7 +544,7 @@ export default function Officials() {
           </p>
         </div>
 
-        <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+        <div className="ed-table-wrap overflow-x-auto border border-ed-rule bg-ed-paper">
           <table className="w-full min-w-[820px] border-collapse text-left">
             <thead>
               <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
@@ -574,10 +598,16 @@ export default function Officials() {
                       {dept.topic}
                     </p>
                   </td>
-                  <td className="px-4 py-3 align-top text-xs leading-relaxed text-ed-ink-2">
+                  <td
+                    data-stack-label="Location"
+                    className="px-4 py-3 align-top text-xs leading-relaxed text-ed-ink-2"
+                  >
                     {dept.address}
                   </td>
-                  <td className="px-4 py-3 align-top text-xs">
+                  <td
+                    data-stack-label="Contact"
+                    className="px-4 py-3 align-top text-xs"
+                  >
                     {dept.email && (
                       <div className="flex items-center gap-1.5">
                         <Mail className="h-3.5 w-3.5 shrink-0 text-ed-navy" />
@@ -601,7 +631,10 @@ export default function Officials() {
                       <span className="text-ed-ink-4">Walk-in desk</span>
                     )}
                   </td>
-                  <td className="px-4 py-3 align-top text-right">
+                  <td
+                    data-cell="action"
+                    className="px-4 py-3 align-top text-right"
+                  >
                     {href ? (
                       <Link
                         to={href}

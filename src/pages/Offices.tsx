@@ -165,7 +165,7 @@ export default function Offices() {
               {data.totalDepartments} City Offices
             </p>
 
-            <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+            <div className="ed-table-wrap overflow-x-auto border border-ed-rule bg-ed-paper">
               <table className="w-full min-w-[860px] border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-ed-ink bg-ed-paper-2 font-mono text-[11px] uppercase tracking-wider text-ed-ink-3">
@@ -211,7 +211,7 @@ export default function Offices() {
                             {dept.topic}
                           </span>
                         </td>
-                        <td className="px-3 py-2.5 align-top text-xs text-ed-ink-2">
+                        <td data-stack-label="Location" className="px-3 py-2.5 align-top text-xs text-ed-ink-2">
                           <span className="line-clamp-2">{contact?.address}</span>
                           {contact?.satellites && contact.satellites.length > 0 && (
                             <span className="mt-0.5 block font-mono text-[10px] text-ed-navy">
@@ -220,7 +220,7 @@ export default function Offices() {
                             </span>
                           )}
                         </td>
-                        <td className="px-3 py-2.5 align-top text-xs">
+                        <td data-stack-label="Contact" className="px-3 py-2.5 align-top text-xs">
                           {contact?.email && (
                             <a
                               href={`mailto:${contact.email}`}
@@ -236,10 +236,10 @@ export default function Offices() {
                             </span>
                           )}
                         </td>
-                        <td className="px-3 py-2.5 text-center align-top font-mono text-xs text-ed-ink">
+                        <td data-label="Services" className="px-3 py-2.5 text-center align-top font-mono text-xs text-ed-ink">
                           <strong>{dept.totalCount}</strong>
                         </td>
-                        <td className="px-4 py-2.5 text-right align-top">
+                        <td data-cell="action" className="px-4 py-2.5 text-right align-top">
                           <Link
                             to={`/offices/${dept.slug}`}
                             className="inline-flex items-center gap-1 text-xs font-semibold text-ed-navy no-underline hover:underline"

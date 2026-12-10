@@ -117,7 +117,7 @@ const Home: React.FC = () => {
             label="Directory"
             title="Public Records & Services"
           />
-          <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+          <div className="ed-table-wrap overflow-x-auto border border-ed-rule bg-ed-paper">
             <table className="w-full min-w-[640px] border-collapse text-left">
               <thead>
                 <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
@@ -165,7 +165,10 @@ const Home: React.FC = () => {
                     <td className="px-4 py-2.5 text-xs text-ed-ink-2">
                       {row.description}
                     </td>
-                    <td className="px-4 py-2.5 font-mono text-[11px]">
+                    <td
+                      data-label="Scope"
+                      className="px-4 py-2.5 font-mono text-[11px]"
+                    >
                       <span
                         className={`inline-block border px-2 py-0.5 font-semibold ${
                           row.urgent
@@ -176,7 +179,10 @@ const Home: React.FC = () => {
                         {row.scope}
                       </span>
                     </td>
-                    <td className="px-4 py-2.5 text-right">
+                    <td
+                      data-cell="action"
+                      className="px-4 py-2.5 text-right"
+                    >
                       <Link
                         to={row.to}
                         className={`inline-flex items-center gap-1 whitespace-nowrap font-mono text-xs font-semibold no-underline hover:underline ${
@@ -214,7 +220,7 @@ const Home: React.FC = () => {
             </Link>
           </div>
 
-          <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+          <div className="ed-table-wrap overflow-x-auto border border-ed-rule bg-ed-paper">
             <table className="w-full min-w-[640px] border-collapse text-left">
               <thead>
                 <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
@@ -264,10 +270,16 @@ const Home: React.FC = () => {
                       <td className="px-4 py-2.5 text-xs text-ed-ink-2">
                         {item.summary}
                       </td>
-                      <td className="px-4 py-2.5 text-right font-mono text-xs text-ed-ink-3">
+                      <td
+                        data-label="Services"
+                        className="px-4 py-2.5 text-right font-mono text-xs text-ed-ink-3"
+                      >
                         {item.count}
                       </td>
-                      <td className="px-4 py-2.5 text-right">
+                      <td
+                        data-cell="action"
+                        className="px-4 py-2.5 text-right"
+                      >
                         <Link
                           to={`/offices/${item.slug}`}
                           className="inline-flex items-center gap-1 whitespace-nowrap font-mono text-xs font-semibold text-ed-navy no-underline hover:underline"

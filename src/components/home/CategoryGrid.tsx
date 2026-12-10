@@ -27,7 +27,7 @@ export default function CategoryGrid({
   const navigate = useNavigate();
 
   return (
-    <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+    <div className="ed-table-wrap overflow-x-auto border border-ed-rule bg-ed-paper">
       <table className="w-full min-w-[640px] border-collapse text-left">
         <thead>
           <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
@@ -66,7 +66,7 @@ export default function CategoryGrid({
               <td className="px-4 py-3.5 align-top text-sm leading-relaxed text-ed-ink-2">
                 {category.description}
               </td>
-              <td className="px-4 py-3.5 align-top text-right">
+              <td data-cell="action" className="px-4 py-3.5 align-top text-right">
                 <Link
                   to={href}
                   className="inline-flex items-center gap-1 whitespace-nowrap font-mono text-xs font-semibold text-ed-navy no-underline hover:underline"

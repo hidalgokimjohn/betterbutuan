@@ -140,6 +140,118 @@
   background-color: var(--color-ed-paper-2);
 }
 
+/* Dynamic responsive table -> stacked clickable cards on mobile (< 768px) */
+@media (max-width: 767px) {
+  .ed-table-wrap {
+    overflow: visible !important;
+    border: 0 !important;
+    background: transparent !important;
+  }
+
+  .ed-table-wrap table {
+    display: block;
+    min-width: 0 !important;
+    width: 100%;
+  }
+
+  .ed-table-wrap thead {
+    display: none;
+  }
+
+  .ed-table-wrap tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  .ed-table-wrap tbody > tr {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    border: 1px solid var(--color-ed-rule) !important;
+    background-color: var(--color-ed-paper);
+    padding: 0.875rem 1rem;
+  }
+
+  .ed-table-wrap.ed-table-urgent tbody > tr {
+    border-top: 3px solid var(--color-ed-red) !important;
+  }
+
+  .ed-table-wrap tbody > tr[role='link']:active,
+  .ed-table-wrap tbody > tr[role='button']:active {
+    background-color: var(--color-ed-paper-2);
+  }
+
+  .ed-table-wrap tbody > tr > td {
+    display: block;
+    width: 100% !important;
+    padding: 0 !important;
+    text-align: left !important;
+  }
+
+  .ed-table-wrap tbody > tr > td[data-cell='hide-mobile'] {
+    display: none !important;
+  }
+
+  /* Inline key-value metadata inside mobile card */
+  .ed-table-wrap tbody > tr > td[data-label] {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    border-top: 1px dashed var(--color-ed-rule);
+    padding-top: 0.375rem !important;
+    text-align: right !important;
+  }
+
+  .ed-table-wrap tbody > tr > td[data-label]::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-ed-ink-4);
+    text-align: left;
+  }
+
+  /* Stacked label + multi-line value inside mobile card */
+  .ed-table-wrap tbody > tr > td[data-stack-label] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    border-top: 1px dashed var(--color-ed-rule);
+    padding-top: 0.375rem !important;
+  }
+
+  .ed-table-wrap tbody > tr > td[data-stack-label]::before {
+    content: attr(data-stack-label);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-ed-ink-4);
+  }
+
+  /* Card footer action link/button */
+  .ed-table-wrap tbody > tr > td[data-cell='action'] {
+    display: flex;
+    justify-content: flex-end;
+    border-top: 1px solid var(--color-ed-rule);
+    margin-top: 0.25rem;
+    padding-top: 0.5rem !important;
+  }
+
+  /* Empty state row */
+  .ed-table-wrap tbody > tr > td[colspan] {
+    display: block;
+    text-align: center !important;
+    padding: 0.75rem 0 !important;
+  }
+}
+
 /* Clean A4/Letter paper printing for Citizen's Charter checklists */
 @media print {
   @page {

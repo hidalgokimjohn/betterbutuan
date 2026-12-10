@@ -100,7 +100,7 @@ export default function Ordinances() {
           Showing {filtered.length} of {ordinancesList.length} records
         </p>
 
-        <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+        <div className="ed-table-wrap overflow-x-auto border border-ed-rule bg-ed-paper">
           <table className="w-full min-w-[760px] border-collapse text-left">
             <thead>
               <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
@@ -144,12 +144,12 @@ export default function Ordinances() {
                       {ord.summary}
                     </p>
                   </td>
-                  <td className="px-4 py-3.5 align-top">
+                  <td data-label="Category" className="px-4 py-3.5 align-top">
                     <span className="inline-block border border-ed-rule bg-ed-paper-2 px-2 py-0.5 font-mono text-[11px] font-semibold text-ed-navy">
                       {ord.category}
                     </span>
                   </td>
-                  <td className="px-4 py-3.5 align-top text-right">
+                  <td data-cell="action" className="px-4 py-3.5 align-top text-right">
                     <a
                       href={ord.url}
                       target="_blank"

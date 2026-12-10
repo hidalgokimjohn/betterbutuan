@@ -116,7 +116,7 @@ export default function Contacts() {
           title="Disaster, Medical, Fire & Police Hotlines"
         />
 
-        <div className="overflow-x-auto border border-ed-rule border-t-4 border-t-ed-red bg-ed-paper">
+        <div className="ed-table-wrap ed-table-urgent overflow-x-auto border border-ed-rule border-t-4 border-t-ed-red bg-ed-paper">
           <table className="w-full min-w-[720px] border-collapse text-left">
             <thead>
               <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
@@ -159,10 +159,10 @@ export default function Contacts() {
                 <td className="px-4 py-3 font-display text-sm font-bold text-ed-ink">
                   National Emergency Hotline
                 </td>
-                <td className="px-4 py-3 text-xs text-ed-ink-2">
+                <td data-label="Desk" className="px-4 py-3 text-xs text-ed-ink-2">
                   All Emergencies (Police, Fire, Medical, Rescue)
                 </td>
-                <td className="px-4 py-3 font-mono text-sm font-bold text-ed-red">
+                <td data-label="Hotline" className="px-4 py-3 font-mono text-sm font-bold text-ed-red">
                   <a
                     href="tel:911"
                     className="inline-flex items-center gap-1.5 text-ed-red no-underline hover:underline"
@@ -171,7 +171,7 @@ export default function Contacts() {
                     911
                   </a>
                 </td>
-                <td className="px-4 py-3 font-mono text-xs text-ed-ink-4">—</td>
+                <td data-cell="hide-mobile" className="px-4 py-3 font-mono text-xs text-ed-ink-4">—</td>
               </tr>
               {emergencyRows.map(row => {
                 const telHref = toTelHref(row.number);
@@ -200,10 +200,10 @@ export default function Contacts() {
                   <td className="px-4 py-3 align-top font-display text-sm font-bold text-ed-ink">
                     {row.agency}
                   </td>
-                  <td className="px-4 py-3 align-top text-xs text-ed-ink-2">
+                  <td data-label="Station" className="px-4 py-3 align-top text-xs text-ed-ink-2">
                     {row.label}
                   </td>
-                  <td className="px-4 py-3 align-top font-mono text-sm font-semibold text-ed-ink">
+                  <td data-label="Hotline" className="px-4 py-3 align-top font-mono text-sm font-semibold text-ed-ink">
                     <a
                       href={telHref}
                       className="inline-flex items-center gap-1.5 text-ed-ink no-underline hover:text-ed-red hover:underline"
@@ -212,7 +212,7 @@ export default function Contacts() {
                       {row.number}
                     </a>
                   </td>
-                  <td className="px-4 py-3 align-top text-xs">
+                  <td data-label="Email" className="px-4 py-3 align-top text-xs">
                     {row.email ? (
                       <a
                         href={`mailto:${row.email}`}
@@ -240,7 +240,7 @@ export default function Contacts() {
           title="Butuan City Hall & Verified Portals"
         />
 
-        <div className="mb-6 overflow-x-auto border border-ed-rule bg-ed-paper">
+        <div className="ed-table-wrap mb-6 overflow-x-auto border border-ed-rule bg-ed-paper">
           <table className="w-full min-w-[640px] border-collapse text-left">
             <thead>
               <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
@@ -290,7 +290,7 @@ export default function Contacts() {
           </table>
         </div>
 
-        <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+        <div className="ed-table-wrap overflow-x-auto border border-ed-rule bg-ed-paper">
           <table className="w-full min-w-[640px] border-collapse text-left">
             <thead>
               <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
@@ -323,7 +323,7 @@ export default function Contacts() {
                   <td className="px-4 py-3 text-xs text-ed-ink-2">
                     {item.scope}
                   </td>
-                  <td className="px-4 py-3 text-right">
+                  <td data-cell="action" className="px-4 py-3 text-right">
                     <a
                       href={item.href}
                       target="_blank"
@@ -348,7 +348,7 @@ export default function Contacts() {
           title="Main Health Centers, OSCA & PDAO"
         />
 
-        <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+        <div className="ed-table-wrap overflow-x-auto border border-ed-rule bg-ed-paper">
           <table className="w-full min-w-[740px] border-collapse text-left">
             <thead>
               <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
@@ -383,13 +383,13 @@ export default function Contacts() {
                   <td className="px-4 py-3 align-top font-display text-sm font-bold text-ed-ink">
                     {sat.name}
                   </td>
-                  <td className="px-4 py-3 align-top font-mono text-[11px] text-ed-navy">
+                  <td data-label="Office" className="px-4 py-3 align-top font-mono text-[11px] text-ed-navy">
                     {sat.parent}
                   </td>
-                  <td className="px-4 py-3 align-top text-xs text-ed-ink-2">
+                  <td data-stack-label="Address" className="px-4 py-3 align-top text-xs text-ed-ink-2">
                     {sat.address}
                   </td>
-                  <td className="px-4 py-3 align-top text-xs">
+                  <td data-stack-label="Contact" className="px-4 py-3 align-top text-xs">
                     {sat.contact && (
                       <div className="font-mono font-semibold text-ed-ink">
                         {sat.contact}
@@ -425,7 +425,7 @@ export default function Contacts() {
             {feedbackMechanism.processingSla}
           </p>
 
-          <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+          <div className="ed-table-wrap overflow-x-auto border border-ed-rule bg-ed-paper">
             <table className="w-full min-w-[640px] border-collapse text-left">
               <thead>
                 <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
@@ -449,10 +449,10 @@ export default function Contacts() {
                     <td className="px-4 py-3 font-display text-sm font-bold text-ed-ink">
                       {item.agency}
                     </td>
-                    <td className="px-4 py-3 font-mono text-xs font-bold text-ed-navy">
+                    <td data-label="Hotline" className="px-4 py-3 font-mono text-xs font-bold text-ed-navy">
                       {item.contact}
                     </td>
-                    <td className="px-4 py-3 text-xs text-ed-ink-2">
+                    <td data-stack-label="Coverage" className="px-4 py-3 text-xs text-ed-ink-2">
                       {item.detail}
                     </td>
                   </tr>

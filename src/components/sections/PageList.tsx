@@ -20,7 +20,7 @@ export default function PageList({
   const navigate = useNavigate();
 
   return (
-    <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+    <div className="ed-table-wrap overflow-x-auto border border-ed-rule bg-ed-paper">
       <table className="w-full min-w-[600px] border-collapse text-left">
         <thead>
           <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
@@ -79,7 +79,7 @@ export default function PageList({
                 {page.description || '—'}
               </td>
               {basePath && (
-                <td className="px-4 py-3.5 align-top text-right">
+                <td data-cell="action" className="px-4 py-3.5 align-top text-right">
                   {href ? (
                     <Link
                       to={href}

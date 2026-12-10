@@ -98,7 +98,7 @@ export default function Projects() {
           Showing {filtered.length} of {publicProjects.length} projects
         </p>
 
-        <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+        <div className="ed-table-wrap overflow-x-auto border border-ed-rule bg-ed-paper">
           <table className="w-full min-w-[840px] border-collapse text-left">
             <thead>
               <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
@@ -159,21 +159,21 @@ export default function Projects() {
                       </p>
                     )}
                   </td>
-                  <td className="px-4 py-3 align-top">
+                  <td data-label="Sector" className="px-4 py-3 align-top">
                     <span className="inline-block border border-ed-rule bg-ed-paper-2 px-2 py-0.5 font-mono text-[11px] font-semibold text-ed-navy">
                       {project.sector}
                     </span>
                   </td>
-                  <td className="px-4 py-3 align-top text-xs text-ed-ink-2">
+                  <td data-stack-label="Location" className="px-4 py-3 align-top text-xs text-ed-ink-2">
                     <span className="inline-flex items-start gap-1.5">
                       <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ed-navy" />
                       <span>{project.location}</span>
                     </span>
                   </td>
-                  <td className="px-4 py-3 align-top text-xs font-medium text-ed-ink">
+                  <td data-label="Agency" className="px-4 py-3 align-top text-xs font-medium text-ed-ink">
                     {project.implementingAgency}
                   </td>
-                  <td className="px-4 py-3 align-top font-mono text-xs">
+                  <td data-label="Status" className="px-4 py-3 align-top font-mono text-xs">
                     <span className="inline-block border border-ed-navy/30 bg-ed-navy-tint px-2 py-0.5 text-[11px] font-semibold text-ed-navy">
                       {project.status}
                     </span>

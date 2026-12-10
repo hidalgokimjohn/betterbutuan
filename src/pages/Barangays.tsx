@@ -97,7 +97,7 @@ export default function Barangays() {
           Showing {filtered.length} of {butuanBarangays.length} barangays
         </p>
 
-        <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+        <div className="ed-table-wrap overflow-x-auto border border-ed-rule bg-ed-paper">
           <table className="w-full min-w-[540px] border-collapse text-left">
             <thead>
               <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
@@ -134,13 +134,13 @@ export default function Barangays() {
                   }
                   className="cursor-pointer border-b border-ed-rule transition-colors hover:bg-ed-paper-2/80"
                 >
-                  <td className="px-4 py-2.5 font-mono text-xs text-ed-ink-4">
+                  <td data-cell="hide-mobile" className="px-4 py-2.5 font-mono text-xs text-ed-ink-4">
                     {String(idx + 1).padStart(2, '0')}
                   </td>
                   <td className="px-4 py-2.5 font-display text-sm font-bold text-ed-ink">
                     {brgy.name}
                   </td>
-                  <td className="px-4 py-2.5">
+                  <td data-label="Classification" className="px-4 py-2.5">
                     <span
                       className={`inline-block border px-2 py-0.5 font-mono text-[11px] font-semibold ${
                         brgy.poblacionNo
@@ -151,10 +151,10 @@ export default function Barangays() {
                       {brgy.classification}
                     </span>
                   </td>
-                  <td className="px-4 py-2.5 font-mono text-xs text-ed-ink-3">
+                  <td data-label="Poblacion No." className="px-4 py-2.5 font-mono text-xs text-ed-ink-3">
                     {brgy.poblacionNo ? `Barangay ${brgy.poblacionNo}` : '—'}
                   </td>
-                  <td className="px-4 py-2.5 text-right">
+                  <td data-cell="action" className="px-4 py-2.5 text-right">
                     <a
                       href={mapUrl}
                       target="_blank"

@@ -342,7 +342,7 @@ export default function Routes() {
                     to{' '}
                     <span className="text-ed-navy">{tripPlan.to.shortName}</span>:
                   </p>
-                  <div className="overflow-x-auto border border-ed-rule bg-white">
+                  <div className="ed-table-wrap overflow-x-auto border border-ed-rule bg-white">
                     <table className="w-full min-w-[560px] border-collapse text-left">
                       <thead>
                         <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
@@ -392,13 +392,13 @@ export default function Routes() {
                                   {opt.route.code}
                                 </span>
                               </td>
-                              <td className="px-3 py-2 align-top text-xs text-ed-ink-2">
+                              <td data-stack-label="Stops" className="px-3 py-2 align-top text-xs text-ed-ink-2">
                                 {opt.stopSegment.map(s => s.shortName).join(' → ')}
                               </td>
-                              <td className="px-3 py-2 align-top text-xs italic text-ed-ink-3">
+                              <td data-label="Drop-off" className="px-3 py-2 align-top text-xs italic text-ed-ink-3">
                                 “Lugar lang, {tripPlan.to.shortName}!”
                               </td>
-                              <td className="px-3 py-2 align-top text-right">
+                              <td data-cell="action" className="px-3 py-2 align-top text-right">
                                 <button
                                   type="button"
                                   onClick={() =>
@@ -428,7 +428,7 @@ export default function Routes() {
                     <Repeat className="h-3.5 w-3.5 text-ed-navy" />
                     2-ride transfer options:
                   </p>
-                  <div className="overflow-x-auto border border-ed-rule bg-white">
+                  <div className="ed-table-wrap overflow-x-auto border border-ed-rule bg-white">
                     <table className="w-full min-w-[560px] border-collapse text-left">
                       <thead>
                         <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
@@ -466,7 +466,7 @@ export default function Routes() {
                             }
                             className="cursor-pointer border-b border-ed-rule transition-colors hover:bg-ed-paper-2/80"
                           >
-                            <td className="px-3 py-2">
+                            <td data-label="1st Ride" className="px-3 py-2">
                               <span
                                 className="inline-block px-2 py-0.5 font-mono text-xs font-extrabold text-white"
                                 style={{ backgroundColor: tr.firstRoute.color }}
@@ -474,12 +474,12 @@ export default function Routes() {
                                 {tr.firstRoute.code}
                               </span>
                             </td>
-                            <td className="px-3 py-2">
+                            <td data-label="Transfer At" className="px-3 py-2">
                               <span className="inline-block bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900">
                                 {tr.transferStop.shortName}
                               </span>
                             </td>
-                            <td className="px-3 py-2">
+                            <td data-label="2nd Ride" className="px-3 py-2">
                               <span
                                 className="inline-block px-2 py-0.5 font-mono text-xs font-extrabold text-white"
                                 style={{ backgroundColor: tr.secondRoute.color }}
@@ -487,7 +487,7 @@ export default function Routes() {
                                 {tr.secondRoute.code}
                               </span>
                             </td>
-                            <td className="px-3 py-2 text-xs text-ed-ink-2">
+                            <td data-stack-label="Steps" className="px-3 py-2 text-xs text-ed-ink-2">
                               Ride <strong>{tr.firstRoute.code}</strong> → get
                               off at <strong>{tr.transferStop.shortName}</strong>{' '}
                               → switch to <strong>{tr.secondRoute.code}</strong>.
@@ -702,7 +702,7 @@ export default function Routes() {
         </div>
 
         {refTab === 'first-timer' ? (
-          <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+          <div className="ed-table-wrap overflow-x-auto border border-ed-rule bg-ed-paper">
             <table className="w-full min-w-[640px] border-collapse text-left">
               <thead>
                 <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
@@ -751,7 +751,7 @@ export default function Routes() {
                       <td className="px-4 py-2.5 align-top text-xs text-ed-ink-2">
                         {item.tip}
                       </td>
-                      <td className="px-4 py-2.5 align-top text-right">
+                      <td data-cell="action" className="px-4 py-2.5 align-top text-right">
                         <button
                           type="button"
                           onClick={() => applyQuickTrip(item.from, item.to, true)}
@@ -772,7 +772,7 @@ export default function Routes() {
             </table>
           </div>
         ) : (
-          <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+          <div className="ed-table-wrap overflow-x-auto border border-ed-rule bg-ed-paper">
             <table className="w-full min-w-[700px] border-collapse text-left">
               <thead>
                 <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
@@ -824,13 +824,13 @@ export default function Routes() {
                       <td className="px-4 py-2.5 align-top font-display text-sm font-bold text-ed-ink">
                         {route.name}
                       </td>
-                      <td className="px-4 py-2.5 align-top text-xs text-ed-ink-2">
+                      <td data-stack-label="Corridor" className="px-4 py-2.5 align-top text-xs text-ed-ink-2">
                         {route.corridorSummary}
                       </td>
-                      <td className="px-4 py-2.5 align-top text-right font-mono text-xs text-ed-ink-3">
+                      <td data-label="Stops" className="px-4 py-2.5 align-top text-right font-mono text-xs text-ed-ink-3">
                         {route.stops.length}
                       </td>
-                      <td className="px-4 py-2.5 align-top text-right">
+                      <td data-cell="action" className="px-4 py-2.5 align-top text-right">
                         <button
                           type="button"
                           onClick={() => {

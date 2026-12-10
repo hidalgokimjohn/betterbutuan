@@ -92,7 +92,7 @@ export default function Search() {
               {results.length} result{results.length !== 1 ? 's' : ''} for
               &ldquo;{query}&rdquo;
             </p>
-            <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+            <div className="ed-table-wrap overflow-x-auto border border-ed-rule bg-ed-paper">
               <table className="w-full min-w-[640px] border-collapse text-left">
                 <thead>
                   <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
@@ -139,7 +139,7 @@ export default function Search() {
                           </p>
                         )}
                       </td>
-                      <td className="px-4 py-3.5 align-top text-right">
+                      <td data-cell="action" className="px-4 py-3.5 align-top text-right">
                         <Link
                           to={hit.url}
                           className="inline-flex items-center gap-1 whitespace-nowrap font-mono text-xs font-semibold text-ed-navy no-underline hover:underline"

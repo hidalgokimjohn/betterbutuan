@@ -65,7 +65,7 @@ export default function Budget() {
           title="Key Budget & Statutory Highlights"
         />
 
-        <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+        <div className="ed-table-wrap overflow-x-auto border border-ed-rule bg-ed-paper">
           <table className="w-full min-w-[720px] border-collapse text-left">
             <thead>
               <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
@@ -92,13 +92,13 @@ export default function Budget() {
                   <td className="px-4 py-3.5 align-top font-display text-sm font-bold text-ed-ink">
                     {item.label}
                   </td>
-                  <td className="px-4 py-3.5 align-top font-display text-lg font-bold text-ed-navy">
+                  <td data-label="Figure" className="px-4 py-3.5 align-top font-display text-lg font-bold text-ed-navy">
                     {item.value}
                   </td>
-                  <td className="px-4 py-3.5 align-top text-xs leading-relaxed text-ed-ink-2">
+                  <td data-stack-label="Details" className="px-4 py-3.5 align-top text-xs leading-relaxed text-ed-ink-2">
                     {item.detail}
                   </td>
-                  <td className="px-4 py-3.5 align-top font-mono text-[11px] text-ed-ink-4">
+                  <td data-label="Source" className="px-4 py-3.5 align-top font-mono text-[11px] text-ed-ink-4">
                     {item.source}
                   </td>
                 </tr>
@@ -115,7 +115,7 @@ export default function Budget() {
           title="Revenue & Expenditure Cycle"
         />
 
-        <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+        <div className="ed-table-wrap overflow-x-auto border border-ed-rule bg-ed-paper">
           <table className="w-full min-w-[680px] border-collapse text-left">
             <thead>
               <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
@@ -139,10 +139,10 @@ export default function Budget() {
                   <td className="px-4 py-3.5 align-top font-display text-base font-bold text-ed-ink">
                     {item.channel}
                   </td>
-                  <td className="px-4 py-3.5 align-top font-mono text-xs text-ed-navy">
+                  <td data-label="Basis" className="px-4 py-3.5 align-top font-mono text-xs text-ed-navy">
                     {item.basis}
                   </td>
-                  <td className="px-4 py-3.5 align-top text-sm leading-relaxed text-ed-ink-2">
+                  <td data-stack-label="Details" className="px-4 py-3.5 align-top text-sm leading-relaxed text-ed-ink-2">
                     {item.description}
                   </td>
                 </tr>
@@ -159,7 +159,7 @@ export default function Budget() {
           title="Official Disclosure & Audit Portals"
         />
 
-        <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+        <div className="ed-table-wrap overflow-x-auto border border-ed-rule bg-ed-paper">
           <table className="w-full min-w-[740px] border-collapse text-left">
             <thead>
               <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
@@ -204,7 +204,7 @@ export default function Budget() {
                       {portal.url.replace(/^https?:\/\//, '')}
                     </div>
                   </td>
-                  <td className="px-4 py-3.5 align-top font-mono text-xs">
+                  <td data-label="Agency" className="px-4 py-3.5 align-top font-mono text-xs">
                     <span className="inline-block border border-ed-rule bg-ed-paper-2 px-2 py-0.5 text-[11px] font-semibold text-ed-navy">
                       {portal.category}
                     </span>
@@ -212,10 +212,10 @@ export default function Budget() {
                       {portal.agency}
                     </div>
                   </td>
-                  <td className="px-4 py-3.5 align-top text-xs leading-relaxed text-ed-ink-2">
+                  <td data-stack-label="Publishes" className="px-4 py-3.5 align-top text-xs leading-relaxed text-ed-ink-2">
                     {portal.description}
                   </td>
-                  <td className="px-4 py-3.5 align-top text-right">
+                  <td data-cell="action" className="px-4 py-3.5 align-top text-right">
                     <a
                       href={portal.url}
                       target="_blank"

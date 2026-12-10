@@ -379,7 +379,7 @@ export default function Charter() {
                 </div>
 
                 {/* Editorial Services Table */}
-                <div className="mt-5 overflow-x-auto border border-ed-rule bg-ed-paper">
+                <div className="ed-table-wrap mt-5 overflow-x-auto border border-ed-rule bg-ed-paper">
                   <table className="w-full min-w-[760px] border-collapse text-left text-sm">
                     <thead>
                       <tr className="border-b border-ed-ink bg-ed-paper-2 font-mono text-[11px] uppercase tracking-wider text-ed-ink-3">
@@ -430,7 +430,7 @@ export default function Charter() {
                                 <span>{service.department}</span>
                               </div>
                             </td>
-                            <td className="px-3 py-3 align-top">
+                            <td data-label="Type" className="px-3 py-3 align-top">
                               <span className="block font-mono text-xs font-medium text-ed-ink-2">
                                 {service.classification}
                               </span>
@@ -440,7 +440,7 @@ export default function Charter() {
                                   : service.transactionType}
                               </span>
                             </td>
-                            <td className="px-3 py-3 align-top text-xs">
+                            <td data-label="Fee" className="px-3 py-3 align-top text-xs">
                               {free ? (
                                 <span className="inline-flex items-center gap-1 font-semibold text-ed-sage">
                                   <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
@@ -452,13 +452,13 @@ export default function Charter() {
                                 </span>
                               )}
                             </td>
-                            <td className="px-3 py-3 align-top font-mono text-xs text-ed-ink-2">
+                            <td data-label="Time" className="px-3 py-3 align-top font-mono text-xs text-ed-ink-2">
                               {service.totalProcessingTime}
                             </td>
-                            <td className="px-3 py-3 text-center align-top font-mono text-xs text-ed-ink-3">
+                            <td data-label="Req." className="px-3 py-3 text-center align-top font-mono text-xs text-ed-ink-3">
                               {service.requirementsCount || '—'}
                             </td>
-                            <td className="px-4 py-3 text-right align-top">
+                            <td data-cell="action" className="px-4 py-3 text-right align-top">
                               <Link
                                 to={`/charter/${service.departmentSlug}/${service.slug}`}
                                 className="inline-flex items-center gap-1 text-xs font-semibold text-ed-navy no-underline hover:underline"
@@ -489,7 +489,7 @@ export default function Charter() {
               </>
             ) : (
               /* Editorial 29 Offices Table */
-              <div className="mt-5 overflow-x-auto border border-ed-rule bg-ed-paper">
+              <div className="ed-table-wrap mt-5 overflow-x-auto border border-ed-rule bg-ed-paper">
                 <table className="w-full min-w-[780px] border-collapse text-left text-sm">
                   <thead>
                     <tr className="border-b border-ed-ink bg-ed-paper-2 font-mono text-[11px] uppercase tracking-wider text-ed-ink-3">
@@ -537,10 +537,10 @@ export default function Charter() {
                               {dept.topic}
                             </span>
                           </td>
-                          <td className="px-3 py-3 align-top text-xs text-ed-ink-2">
+                          <td data-stack-label="Location" className="px-3 py-3 align-top text-xs text-ed-ink-2">
                             {contact?.address}
                           </td>
-                          <td className="px-3 py-3 align-top text-xs">
+                          <td data-stack-label="Contact" className="px-3 py-3 align-top text-xs">
                             {contact?.email && (
                               <a
                                 href={`mailto:${contact.email}`}
@@ -556,10 +556,10 @@ export default function Charter() {
                               </span>
                             )}
                           </td>
-                          <td className="px-3 py-3 text-center align-top font-mono text-xs text-ed-ink-2">
+                          <td data-label="Services" className="px-3 py-3 text-center align-top font-mono text-xs text-ed-ink-2">
                             {dept.totalCount}
                           </td>
-                          <td className="px-4 py-3 text-right align-top">
+                          <td data-cell="action" className="px-4 py-3 text-right align-top">
                             <button
                               type="button"
                               onClick={() => updateDeptFilter(dept.slug)}
@@ -590,7 +590,7 @@ export default function Charter() {
         <p className="mt-2 max-w-[780px] text-sm text-ed-ink-2">
           {feedbackMechanism.processingSla}
         </p>
-        <div className="mt-4 overflow-x-auto border border-ed-rule bg-ed-paper">
+        <div className="ed-table-wrap mt-4 overflow-x-auto border border-ed-rule bg-ed-paper">
           <table className="w-full min-w-[600px] border-collapse text-left text-xs">
             <thead>
               <tr className="border-b border-ed-rule bg-ed-paper-2 font-mono text-[10px] uppercase tracking-wider text-ed-ink-4">
@@ -605,10 +605,10 @@ export default function Charter() {
                   <td className="px-4 py-2.5 font-semibold text-ed-ink">
                     {item.agency}
                   </td>
-                  <td className="px-4 py-2.5 font-mono font-bold text-ed-navy">
+                  <td data-label="Hotline" className="px-4 py-2.5 font-mono font-bold text-ed-navy">
                     {item.contact}
                   </td>
-                  <td className="px-4 py-2.5 text-ed-ink-2">{item.detail}</td>
+                  <td data-stack-label="Purpose" className="px-4 py-2.5 text-ed-ink-2">{item.detail}</td>
                 </tr>
               ))}
             </tbody>

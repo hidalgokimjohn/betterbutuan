@@ -56,7 +56,7 @@ export default function About() {
         <h2 className="mb-4 font-display text-2xl font-bold text-ed-ink">
           Civic Portal Principles
         </h2>
-        <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+        <div className="ed-table-wrap overflow-x-auto border border-ed-rule bg-ed-paper">
           <table className="w-full min-w-[640px] border-collapse text-left">
             <thead>
               <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
@@ -90,7 +90,7 @@ export default function About() {
           <h2 className="mt-2 mb-4 font-display text-2xl font-bold text-ed-ink">
             Butuan City Official Vision, Mission &amp; Five Sectoral Goals
           </h2>
-          <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+          <div className="ed-table-wrap overflow-x-auto border border-ed-rule bg-ed-paper">
             <table className="w-full min-w-[640px] border-collapse text-left">
               <thead>
                 <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
