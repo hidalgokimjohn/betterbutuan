@@ -1,17 +1,20 @@
 import { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import {
   ArrowRight,
   BarChart3,
   BookOpen,
   GraduationCap,
   MapPin,
+  TrendingDown,
+  TrendingUp,
   Users,
 } from 'lucide-react';
 import Section from '../ui/Section';
 import { butuanDemographics } from '../../data/butuanDemographics';
+import { handleRowClick, handleRowKeyDown } from '../../lib/tableRow';
 
-type StatsTab = 'overview' | 'pyramid' | 'students';
+type StatsTab = 'overview' | 'pyramid' | 'students' | 'economy';
 type StudentMetric = 'per-grade' | 'total';
 
 const fmt = (n: number) => n.toLocaleString('en-PH');
@@ -27,17 +30,22 @@ const maxStudentTotal = Math.max(
 const maxStudentPerGrade = Math.max(
   ...butuanDemographics.studentsByLevel.map(s => s.avgPerGrade),
 );
+const maxPovertyPct = Math.max(
+  ...butuanDemographics.poverty.comparisons.map(c => c.pct2021),
+);
 
 export default function CityDemographicsSection() {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<StatsTab>('overview');
   const [studentMetric, setStudentMetric] = useState<StudentMetric>('per-grade');
 
   const male = butuanDemographics.sexDistribution[0];
   const female = butuanDemographics.sexDistribution[1];
+  const { economy, poverty, civicScorecard } = butuanDemographics;
 
   return (
     <Section>
-      {/* Header + Compact Tab Switcher */}
+      {/* Header + Compact 4-Tab Switcher */}
       <div className="mb-4 flex flex-col justify-between gap-3 border-b border-ed-rule pb-3 lg:flex-row lg:items-end">
         <div>
           <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-ed-navy">
@@ -45,13 +53,13 @@ export default function CityDemographicsSection() {
             <span className="text-ed-ink-3">City Statistics &amp; Data Story</span>
           </p>
           <h2 className="mt-1 font-display text-xl font-bold text-ed-ink md:text-2xl">
-            People, Age &amp; Students of Butuan
+            People, Students, Economy &amp; Civic Pulse
           </h2>
         </div>
 
         <div
           role="tablist"
-          aria-label="Butuan City demographic views"
+          aria-label="Butuan City statistical views"
           className="flex flex-wrap gap-1.5"
         >
           {(
@@ -63,13 +71,18 @@ export default function CityDemographicsSection() {
               },
               {
                 id: 'pyramid',
-                label: 'Age Pyramid (0–80+)',
+                label: 'Age Pyramid',
                 icon: <Users className="h-3.5 w-3.5" />,
               },
               {
                 id: 'students',
-                label: 'Students (Pre-School–College)',
+                label: 'Students',
                 icon: <GraduationCap className="h-3.5 w-3.5" />,
+              },
+              {
+                id: 'economy',
+                label: 'Economy & Civic',
+                icon: <TrendingUp className="h-3.5 w-3.5" />,
               },
             ] as const
           ).map(tab => {
@@ -179,9 +192,12 @@ export default function CityDemographicsSection() {
                     </dd>
                   </div>
                   <div className="flex items-center justify-between">
-                    <dt className="text-ed-ink-3">Registered Voters (2025)</dt>
+                    <dt className="text-ed-ink-3">Households (2020)</dt>
                     <dd className="font-mono font-semibold text-ed-ink">
-                      {fmt(butuanDemographics.registeredVoters2025)}
+                      {fmt(butuanDemographics.households2020)}{' '}
+                      <span className="font-normal text-ed-ink-3">
+                        ({butuanDemographics.avgHouseholdSize2020}/HH)
+                      </span>
                     </dd>
                   </div>
                 </dl>
@@ -357,7 +373,7 @@ export default function CityDemographicsSection() {
                   </span>
                 </div>
 
-                {/* 5-level bars (correctly normalized by grade span by default!) */}
+                {/* 5-level bars (correctly normalized by grade span by default) */}
                 <div className="mt-2.5 space-y-2">
                   {butuanDemographics.studentsByLevel.map(item => {
                     const value =
@@ -418,7 +434,7 @@ export default function CityDemographicsSection() {
                       <span className="h-2 w-2 bg-[#f59e0b]" /> Private
                     </span>
                   </div>
-                  <span>SY 24–25 &amp; AY 25–26</span>
+                  <span>Literacy: {butuanDemographics.literacyRatePct}%</span>
                 </div>
               </div>
 
@@ -435,34 +451,130 @@ export default function CityDemographicsSection() {
             </div>
           </div>
 
+          {/* COMPACT 4-KPI ECONOMY, POVERTY & CIVIC PULSE BAR */}
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            <button
+              type="button"
+              onClick={() => setActiveTab('economy')}
+              className="group cursor-pointer border border-ed-rule bg-ed-paper p-3.5 text-left transition-colors hover:border-ed-navy hover:bg-ed-paper-2/60"
+            >
+              <div className="flex items-center justify-between gap-1">
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-ed-ink-3">
+                  2024 City GDP (PSA)
+                </span>
+                <span className="font-mono text-[10px] font-bold text-[#15803d]">
+                  +{economy.gdpGrowth2024Pct}%
+                </span>
+              </div>
+              <p className="mt-1 font-display text-lg font-bold text-ed-ink group-hover:text-ed-navy">
+                ₱{economy.gdp2024Billions}B
+              </p>
+              <p className="mt-0.5 text-[11px] text-ed-ink-3">
+                {economy.shareOfCaragaPct}% of Caraga · 74% Services
+              </p>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab('economy')}
+              className="group cursor-pointer border border-ed-rule bg-ed-paper p-3.5 text-left transition-colors hover:border-ed-navy hover:bg-ed-paper-2/60"
+            >
+              <div className="flex items-center justify-between gap-1">
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-ed-ink-3">
+                  Family Poverty (PSA)
+                </span>
+                <span className="inline-flex items-center gap-0.5 font-mono text-[10px] font-bold text-[#15803d]">
+                  <TrendingDown className="h-3 w-3" />
+                  10.4 pts
+                </span>
+              </div>
+              <p className="mt-1 font-display text-lg font-bold text-ed-ink group-hover:text-ed-navy">
+                12.2%{' '}
+                <span className="font-mono text-xs font-normal text-ed-ink-3">
+                  (2023)
+                </span>
+              </p>
+              <p className="mt-0.5 text-[11px] text-ed-ink-3">
+                Down from 22.6% (8,760 families lifted)
+              </p>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab('economy')}
+              className="group cursor-pointer border border-ed-rule bg-ed-paper p-3.5 text-left transition-colors hover:border-ed-navy hover:bg-ed-paper-2/60"
+            >
+              <div className="flex items-center justify-between gap-1">
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-ed-ink-3">
+                  DTI HUC Rank (2024)
+                </span>
+                <span className="font-mono text-[10px] font-bold text-ed-navy">
+                  ↑12 spots
+                </span>
+              </div>
+              <p className="mt-1 font-display text-lg font-bold text-ed-ink group-hover:text-ed-navy">
+                #17{' '}
+                <span className="font-mono text-xs font-normal text-ed-ink-3">
+                  of 33 HUCs
+                </span>
+              </p>
+              <p className="mt-0.5 text-[11px] text-ed-ink-3">
+                5th Most Improved HUC nationwide
+              </p>
+            </button>
+
+            <Link
+              to="/barangays"
+              className="group border border-ed-rule bg-ed-paper p-3.5 text-left no-underline transition-colors hover:border-ed-navy hover:bg-ed-paper-2/60"
+            >
+              <div className="flex items-center justify-between gap-1">
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-ed-ink-3">
+                  2025 Voter Turnout
+                </span>
+                <span className="font-mono text-[10px] font-bold text-ed-navy">
+                  COMELEC
+                </span>
+              </div>
+              <p className="mt-1 font-display text-lg font-bold text-ed-ink group-hover:text-ed-navy">
+                {butuanDemographics.voterTurnout2025Pct}%
+              </p>
+              <p className="mt-0.5 text-[11px] text-ed-ink-3">
+                {fmt(butuanDemographics.actualVoters2025)} of{' '}
+                {fmt(butuanDemographics.registeredVoters2025)} voters
+              </p>
+            </Link>
+          </div>
+
           {/* DATA STORY STRIP — Plain-Language Statistical Takeaways */}
           <div className="border border-ed-rule bg-ed-paper-2 p-4">
             <div className="mb-3 flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ed-navy">
               <BookOpen className="h-3.5 w-3.5" />
               What the Numbers Tell Us About Butuan
             </div>
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
               {butuanDemographics.dataStories.map(story => (
                 <article
                   key={story.id}
-                  className="border border-ed-rule bg-ed-paper p-3.5"
+                  className="flex flex-col justify-between border border-ed-rule bg-ed-paper p-3.5"
                 >
-                  <div className="flex items-baseline justify-between gap-2">
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-ed-navy">
-                      {story.kicker}
-                    </span>
-                    <span className="font-mono text-sm font-black text-ed-ink">
-                      {story.stat}
-                    </span>
+                  <div>
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-ed-navy">
+                        {story.kicker}
+                      </span>
+                      <span className="font-mono text-sm font-black text-ed-ink">
+                        {story.stat}
+                      </span>
+                    </div>
+                    <h3 className="mt-1 font-display text-sm font-bold leading-snug text-ed-ink">
+                      {story.headline}
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-ed-ink-2">
+                      {story.body}
+                    </p>
                   </div>
-                  <h3 className="mt-1 font-display text-sm font-bold leading-snug text-ed-ink">
-                    {story.headline}
-                  </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-ed-ink-2">
-                    {story.body}
-                  </p>
-                  <p className="mt-2 font-mono text-[10px] text-ed-ink-3">
-                    Indicator: {story.statLabel}
+                  <p className="mt-2.5 border-t border-ed-rule/70 pt-1.5 font-mono text-[10px] text-ed-ink-3">
+                    {story.statLabel}
                   </p>
                 </article>
               ))}
@@ -483,8 +595,9 @@ export default function CityDemographicsSection() {
                 <p className="mt-0.5 text-xs text-ed-ink-2">
                   Ordered oldest (top) to youngest (bottom) on a symmetric scale
                   (max 39,338). Notice the{' '}
-                  <strong>narrowing 0–9 base</strong> (fewer births than 10–19)
-                  and the <strong>age-50 sex ratio crossover</strong>.
+                  <strong>narrowing 0–9 base</strong> (matching household size
+                  falling from 4.70 to 4.15) and the{' '}
+                  <strong>age-50 sex ratio crossover</strong>.
                 </p>
               </div>
               <div className="flex items-center gap-4 font-mono text-[11px]">
@@ -517,7 +630,6 @@ export default function CityDemographicsSection() {
                     key={row.bracket}
                     className="grid grid-cols-[1fr_64px_1fr] items-center gap-2 sm:grid-cols-[1fr_72px_1fr_92px]"
                   >
-                    {/* Male bar extending LEFT from center */}
                     <div className="flex items-center justify-end gap-1.5">
                       <span className="hidden font-mono text-[10px] text-ed-ink-3 md:inline">
                         {fmt(row.male)}
@@ -531,12 +643,10 @@ export default function CityDemographicsSection() {
                       </div>
                     </div>
 
-                    {/* Center Age Spine */}
                     <div className="text-center font-mono text-xs font-bold text-ed-ink">
                       {row.bracket}
                     </div>
 
-                    {/* Female bar extending RIGHT from center */}
                     <div className="flex items-center justify-start gap-1.5">
                       <div className="flex h-5 flex-1 justify-start bg-ed-paper-2">
                         <div
@@ -550,7 +660,6 @@ export default function CityDemographicsSection() {
                       </span>
                     </div>
 
-                    {/* Sex Ratio indicator */}
                     <div className="hidden text-right font-mono text-[11px] sm:block">
                       <span
                         className={`inline-block px-1.5 py-0.5 font-semibold ${
@@ -568,7 +677,6 @@ export default function CityDemographicsSection() {
             </div>
           </div>
 
-          {/* Detailed Reference Table */}
           <div className="ed-table-wrap overflow-x-auto border border-ed-rule bg-ed-paper">
             <table className="w-full min-w-[660px] border-collapse text-left">
               <thead>
@@ -639,18 +747,30 @@ export default function CityDemographicsSection() {
                 <tr className="border-t-2 border-ed-ink bg-ed-paper-2 font-mono text-xs font-bold text-ed-ink">
                   <td className="px-4 py-2.5">All Ages</td>
                   <td className="px-4 py-2.5 font-sans font-semibold text-ed-ink-2">
-                    Household Pop. (2020 CPH; +{fmt(butuanDemographics.population2020Institutional)} institutional = {fmt(butuanDemographics.population2020Total)})
+                    Household Pop. (2020 CPH; +
+                    {fmt(butuanDemographics.population2020Institutional)}{' '}
+                    institutional ={' '}
+                    {fmt(butuanDemographics.population2020Total)})
                   </td>
-                  <td data-label="Male" className="px-4 py-2.5 text-right text-[#0a44bd]">
+                  <td
+                    data-label="Male"
+                    className="px-4 py-2.5 text-right text-[#0a44bd]"
+                  >
                     {fmt(male.count)}
                   </td>
-                  <td data-label="Female" className="px-4 py-2.5 text-right text-[#be185d]">
+                  <td
+                    data-label="Female"
+                    className="px-4 py-2.5 text-right text-[#be185d]"
+                  >
                     {fmt(female.count)}
                   </td>
                   <td data-label="Total" className="px-4 py-2.5 text-right">
                     {fmt(butuanDemographics.population2020Household)} (100%)
                   </td>
-                  <td data-label="Sex Ratio" className="px-4 py-2.5 text-right text-ed-navy">
+                  <td
+                    data-label="Sex Ratio"
+                    className="px-4 py-2.5 text-right text-ed-navy"
+                  >
                     {butuanDemographics.sexRatioMalesPer100Females}
                   </td>
                 </tr>
@@ -778,22 +898,40 @@ export default function CityDemographicsSection() {
                   <td className="px-4 py-2 font-sans font-semibold text-ed-ink-2">
                     Basic Education Subtotal (13 grades)
                   </td>
-                  <td data-label="Public" className="px-4 py-2 text-right font-semibold text-ed-ink">
+                  <td
+                    data-label="Public"
+                    className="px-4 py-2 text-right font-semibold text-ed-ink"
+                  >
                     {fmt(butuanDemographics.basicEducationPublic)}
                   </td>
-                  <td data-label="Private" className="px-4 py-2 text-right font-semibold text-ed-ink">
+                  <td
+                    data-label="Private"
+                    className="px-4 py-2 text-right font-semibold text-ed-ink"
+                  >
                     {fmt(butuanDemographics.basicEducationPrivate)}
                   </td>
-                  <td data-label="Total" className="px-4 py-2 text-right font-bold text-ed-ink">
+                  <td
+                    data-label="Total"
+                    className="px-4 py-2 text-right font-bold text-ed-ink"
+                  >
                     {fmt(butuanDemographics.basicEducationTotal)}
                   </td>
-                  <td data-label="Avg / Grade-Yr" className="px-4 py-2 text-right font-semibold text-ed-navy">
+                  <td
+                    data-label="Avg / Grade-Yr"
+                    className="px-4 py-2 text-right font-semibold text-ed-navy"
+                  >
                     ~{fmt(Math.round(butuanDemographics.basicEducationTotal / 13))}
                   </td>
-                  <td data-label="Sector Split" className="px-4 py-2 text-[11px] text-ed-ink-3">
+                  <td
+                    data-label="Sector Split"
+                    className="px-4 py-2 text-[11px] text-ed-ink-3"
+                  >
                     88.7% public · 11.3% private
                   </td>
-                  <td data-label="Period" className="px-4 py-2 text-right text-[11px] text-ed-ink-3">
+                  <td
+                    data-label="Period"
+                    className="px-4 py-2 text-right text-[11px] text-ed-ink-3"
+                  >
                     SY 2024–2025
                   </td>
                 </tr>
@@ -802,22 +940,40 @@ export default function CityDemographicsSection() {
                   <td className="px-4 py-2.5 font-sans">
                     Combined Across Latest Reports
                   </td>
-                  <td data-label="Public" className="px-4 py-2.5 text-right text-[#0a44bd]">
+                  <td
+                    data-label="Public"
+                    className="px-4 py-2.5 text-right text-[#0a44bd]"
+                  >
                     {fmt(butuanDemographics.combinedStudentsPublic)}
                   </td>
-                  <td data-label="Private" className="px-4 py-2.5 text-right text-[#b45309]">
+                  <td
+                    data-label="Private"
+                    className="px-4 py-2.5 text-right text-[#b45309]"
+                  >
                     {fmt(butuanDemographics.combinedStudentsPrivate)}
                   </td>
-                  <td data-label="Total" className="px-4 py-2.5 text-right text-ed-navy">
+                  <td
+                    data-label="Total"
+                    className="px-4 py-2.5 text-right text-ed-navy"
+                  >
                     {fmt(butuanDemographics.combinedStudentsTotal)}
                   </td>
-                  <td data-label="Avg / Grade-Yr" className="px-4 py-2.5 text-right text-ed-ink-3">
+                  <td
+                    data-label="Avg / Grade-Yr"
+                    className="px-4 py-2.5 text-right text-ed-ink-3"
+                  >
                     —
                   </td>
-                  <td data-label="Sector Split" className="px-4 py-2.5 text-[11px] font-normal text-ed-ink-3">
+                  <td
+                    data-label="Sector Split"
+                    className="px-4 py-2.5 text-[11px] font-normal text-ed-ink-3"
+                  >
                     76.9% public · 23.1% private
                   </td>
-                  <td data-label="Period" className="px-4 py-2.5 text-right text-[11px] font-normal text-ed-ink-3">
+                  <td
+                    data-label="Period"
+                    className="px-4 py-2.5 text-right text-[11px] font-normal text-ed-ink-3"
+                  >
                     SY 24–25 / AY 25–26
                   </td>
                 </tr>
@@ -838,11 +994,253 @@ export default function CityDemographicsSection() {
         </div>
       )}
 
+      {/* TAB 4: ECONOMY, POVERTY & CIVIC HEALTH */}
+      {activeTab === 'economy' && (
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            {/* Left Card: PSA 2024 Economy & Sector Composition */}
+            <div className="flex flex-col justify-between border border-ed-rule bg-ed-paper p-4">
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-navy">
+                    City Economy (PSA 2024 PPA)
+                  </span>
+                  <span className="bg-[#15803d]/10 px-2 py-0.5 font-mono text-[11px] font-bold text-[#15803d]">
+                    +{economy.gdpGrowth2024Pct}% in 2024
+                  </span>
+                </div>
+
+                <div className="mt-2.5 flex flex-wrap items-baseline justify-between gap-2">
+                  <div>
+                    <p className="font-display text-2xl font-bold text-ed-ink">
+                      ₱{economy.gdp2024Billions} Billion
+                    </p>
+                    <p className="text-xs text-ed-ink-2">
+                      <strong>{economy.shareOfCaragaPct}%</strong> of Caraga
+                      Region’s ₱{economy.caragaGrdp2024Billions}B economy ·
+                      accelerated from +{economy.gdpGrowth2023Pct}% (2023)
+                    </p>
+                  </div>
+                  <div className="bg-ed-paper-2 px-2.5 py-1.5 text-right font-mono">
+                    <p className="text-[10px] uppercase text-ed-ink-3">
+                      Per Resident
+                    </p>
+                    <p className="text-xs font-bold text-ed-navy">
+                      ₱{fmt(economy.impliedPerCapita2024Php)}
+                    </p>
+                  </div>
+                </div>
+
+                {/* 3-sector proportional bar */}
+                <div
+                  className="mt-3.5 flex h-3.5 w-full overflow-hidden bg-ed-paper-2"
+                  aria-label="Economic sector shares: Services 74.0%, Industry 23.7%, Agriculture 2.4%"
+                >
+                  {economy.sectors.map(sec => (
+                    <div
+                      key={sec.id}
+                      className="h-full"
+                      style={{
+                        width: `${sec.sharePct}%`,
+                        backgroundColor: sec.color,
+                      }}
+                      title={`${sec.name}: ${sec.sharePct}%`}
+                    />
+                  ))}
+                </div>
+
+                <div className="mt-3 space-y-2.5">
+                  {economy.sectors.map(sec => (
+                    <div
+                      key={sec.id}
+                      className="border-b border-ed-rule/70 pb-2 last:border-b-0 last:pb-0"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-2 text-xs font-bold text-ed-ink">
+                          <span
+                            className="h-2.5 w-2.5 shrink-0"
+                            style={{ backgroundColor: sec.color }}
+                          />
+                          {sec.name}
+                        </span>
+                        <span className="font-mono text-xs font-bold text-ed-ink">
+                          {sec.sharePct.toFixed(1)}%
+                        </span>
+                      </div>
+                      <p className="mt-0.5 pl-4 text-[11px] text-ed-ink-3">
+                        {sec.drivers}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <p className="mt-3 border-t border-ed-rule pt-2.5 text-[11px] text-ed-ink-3">
+                {economy.roundingNote}
+              </p>
+            </div>
+
+            {/* Right Card: PSA Official Poverty Reduction (2021 -> 2023) */}
+            <div className="flex flex-col justify-between border border-ed-rule bg-ed-paper p-4">
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-navy">
+                    Poverty Reduction (PSA 2021 → 2023)
+                  </span>
+                  <div className="flex items-center gap-2.5 font-mono text-[10px]">
+                    <span className="inline-flex items-center gap-1 text-ed-ink-3">
+                      <span className="h-2 w-2 bg-[#94a3b8]" /> 2021
+                    </span>
+                    <span className="inline-flex items-center gap-1 font-semibold text-[#15803d]">
+                      <span className="h-2 w-2 bg-[#15803d]" /> 2023
+                    </span>
+                  </div>
+                </div>
+
+                <div className="mt-3 space-y-3">
+                  {poverty.comparisons.map(item => (
+                    <div key={item.id}>
+                      <div className="flex flex-wrap items-baseline justify-between gap-1 text-xs">
+                        <span className="font-semibold text-ed-ink">
+                          {item.label}
+                        </span>
+                        <span className="font-mono text-[11px]">
+                          <span className="text-ed-ink-3 line-through">
+                            {item.pct2021}%
+                          </span>{' '}
+                          →{' '}
+                          <strong className="text-[#15803d]">
+                            {item.pct2023}%
+                          </strong>{' '}
+                          <span className="text-[10px] text-ed-ink-3">
+                            ({fmt(item.count2023)} {item.unit})
+                          </span>
+                        </span>
+                      </div>
+                      {/* Paired horizontal before/after bars on common 0..max baseline */}
+                      <div className="mt-1 space-y-1">
+                        <div className="h-2 w-full bg-ed-paper-2">
+                          <div
+                            className="h-full bg-[#94a3b8]"
+                            style={{
+                              width: `${(item.pct2021 / maxPovertyPct) * 100}%`,
+                            }}
+                            title={`2021: ${item.pct2021}% (${fmt(item.count2021)} ${item.unit})`}
+                          />
+                        </div>
+                        <div className="h-2 w-full bg-ed-paper-2">
+                          <div
+                            className="h-full bg-[#15803d]"
+                            style={{
+                              width: `${(item.pct2023 / maxPovertyPct) * 100}%`,
+                            }}
+                            title={`2023: ${item.pct2023}% (${fmt(item.count2023)} ${item.unit})`}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-3.5 border-t border-ed-rule pt-2.5 text-[11px] leading-relaxed text-ed-ink-2">
+                <strong>What the 2023 PSA threshold means:</strong> A family of
+                5 in Butuan needed at least{' '}
+                <strong>₱{fmt(poverty.familyOf5MonthlyPoverty2023Php)}/mo</strong>{' '}
+                (₱{fmt(poverty.perCapitaThreshold2023Php)}/person/yr) for basic
+                food &amp; non-food needs, and{' '}
+                <strong>₱{fmt(poverty.familyOf5MonthlyFood2023Php)}/mo</strong>{' '}
+                for food alone.
+              </div>
+            </div>
+          </div>
+
+          {/* Civic, Fiscal & Competitiveness Scorecard Table */}
+          <div className="ed-table-wrap overflow-x-auto border border-ed-rule bg-ed-paper">
+            <table className="w-full min-w-[680px] border-collapse text-left">
+              <thead>
+                <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
+                  <th className="w-[24%] px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                    Civic Indicator
+                  </th>
+                  <th className="w-[22%] px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-navy">
+                    Latest Official Figure
+                  </th>
+                  <th className="px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                    Trend &amp; Context
+                  </th>
+                  <th className="w-40 px-4 py-2.5 text-right font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                    Gov’t Source
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {civicScorecard.map(row => (
+                  <tr
+                    key={row.id}
+                    role={row.linkTo ? 'link' : undefined}
+                    tabIndex={row.linkTo ? 0 : undefined}
+                    onClick={
+                      row.linkTo
+                        ? e => handleRowClick(e, () => navigate(row.linkTo!))
+                        : undefined
+                    }
+                    onKeyDown={
+                      row.linkTo
+                        ? e => handleRowKeyDown(e, () => navigate(row.linkTo!))
+                        : undefined
+                    }
+                    className={`border-b border-ed-rule transition-colors ${
+                      row.linkTo
+                        ? 'cursor-pointer hover:bg-ed-paper-2/80'
+                        : 'hover:bg-ed-paper-2/50'
+                    }`}
+                  >
+                    <td className="px-4 py-2.5 font-display text-sm font-bold text-ed-ink">
+                      {row.linkTo ? (
+                        <Link
+                          to={row.linkTo}
+                          className="text-ed-ink no-underline hover:text-ed-navy hover:underline"
+                        >
+                          {row.indicator} →
+                        </Link>
+                      ) : (
+                        row.indicator
+                      )}
+                    </td>
+                    <td
+                      data-label="Latest"
+                      className="px-4 py-2.5 font-mono text-xs font-bold text-ed-navy"
+                    >
+                      {row.value}
+                    </td>
+                    <td data-stack-label="Context" className="px-4 py-2.5">
+                      <p className="font-mono text-[11px] font-semibold text-ed-ink">
+                        {row.trend}
+                      </p>
+                      <p className="mt-0.5 text-xs text-ed-ink-2">
+                        {row.meaning}
+                      </p>
+                    </td>
+                    <td
+                      data-label="Source"
+                      className="px-4 py-2.5 text-right font-mono text-[11px] text-ed-ink-3"
+                    >
+                      {row.source}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
       {/* Compact Official Sources Attribution Strip */}
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-ed-ink-3">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <span className="font-mono font-semibold uppercase tracking-wider text-ed-ink-2">
-            Sources:
+            Official Gov’t Sources:
           </span>
           {butuanDemographics.sources.map((src, i) => (
             <span key={src.label}>

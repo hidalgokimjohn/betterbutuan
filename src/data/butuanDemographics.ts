@@ -1,15 +1,21 @@
 /**
- * Official demographic and education statistics for Butuan City (HUC, Caraga Region XIII).
+ * Official demographic, education, economic, poverty, and civic statistics for
+ * Butuan City (Highly Urbanized City, Caraga Region XIII).
  *
- * Statistical Verification & Primary Sources:
- * - Philippine Statistics Authority (PSA): 2024 Census of Population (POPCEN, July 1, 2024),
- *   2020 Census of Population and Housing (CPH, May 1, 2020 — Household Population n = 370,910;
- *   Institutional Population = 2,000; Total = 372,910), and 2015 POPCEN (337,063).
+ * All figures are sourced exclusively from official Philippine government agencies:
+ * - Philippine Statistics Authority (PSA):
+ *   • 2024 Census of Population (POPCEN, July 1, 2024)
+ *   • 2020 Census of Population and Housing (CPH, May 1, 2020; Household n = 370,910; Institutional = 2,000; Total = 372,910)
+ *   • 2024 Provincial Product Accounts (PPA — Constant 2018 Prices)
+ *   • 2021 & 2023 Official City/Municipal Poverty Statistics
  * - City Government of Butuan / DepEd Schools Division of Butuan City:
- *   Butuan City Ecological Profile & Ecological Statistical Yearbook (SY 2024–2025).
+ *   • Butuan City Ecological Profile & Ecological Statistical Yearbook (SY 2024–2025)
  * - Commission on Higher Education (CHED) Caraga Regional Office:
- *   CHED-Caraga Statistical Bulletins (AY 2023–2024 & AY 2025–2026).
- * - Commission on Elections (COMELEC): May 2025 Project of Precincts (Agusan del Norte / Butuan City).
+ *   • CHED-Caraga Statistical Bulletins (AY 2023–2024 & AY 2025–2026)
+ * - Department of Trade and Industry (DTI):
+ *   • Cities and Municipalities Competitiveness Index (CMCI, 2022–2024, HUC Category)
+ * - Commission on Elections (COMELEC):
+ *   • May 12, 2025 NLE Project of Precincts & 273/273 Precinct Election Returns
  */
 
 export interface SexDistributionItem {
@@ -56,6 +62,36 @@ export interface StudentLevelStat {
   source: string;
 }
 
+export interface EconomicSectorShare {
+  id: 'services' | 'industry' | 'aff';
+  name: string;
+  sharePct: number;
+  color: string;
+  drivers: string;
+}
+
+export interface PovertyComparisonItem {
+  id: string;
+  label: string;
+  unit: 'families' | 'residents';
+  pct2021: number;
+  pct2023: number;
+  changePts: number;
+  count2021: number;
+  count2023: number;
+  liftedCount: number;
+}
+
+export interface CivicScorecardItem {
+  id: string;
+  indicator: string;
+  value: string;
+  trend: string;
+  meaning: string;
+  source: string;
+  linkTo?: string;
+}
+
 export interface DataStoryItem {
   id: string;
   kicker: string;
@@ -78,7 +114,21 @@ export const butuanDemographics = {
   /** Annual Population Growth Rate (Aug 2015 -> May 2020) */
   apgr2015To2020Pct: 2.15,
   medianAge2020: 24,
+
+  /** Households & Literacy (PSA 2020 CPH / Butuan EP) */
+  households2020: 89408,
+  avgHouseholdSize2020: 4.15,
+  avgHouseholdSize2015: 4.4,
+  avgHouseholdSize2010: 4.7,
+  literacyRatePct: 99.4,
+  literacyFemalePct: 99.45,
+  literacyMalePct: 99.28,
+
+  /** Elections & Civic Participation (COMELEC May 12, 2025 NLE) */
   registeredVoters2025: 220694,
+  actualVoters2025: 180745,
+  voterTurnout2025Pct: 81.9,
+  clusteredPrecincts2025: 273,
 
   /** Age Dependency Ratios (per 100 working-age residents 15–64, PSA 2020 CPH) */
   dependencyRatioTotal: 55.8,
@@ -232,21 +282,176 @@ export const butuanDemographics = {
   tertiaryGenderNote:
     'In CHED Caraga AY 2023–2024, women made up 55.1% (15,632) and men 44.9% (12,721) of Butuan’s 28,353 tertiary enrollees, before baccalaureate enrollment rose to 30,271 in AY 2025–2026.',
 
+  /** Economy — PSA 2024 Provincial Product Accounts (Constant 2018 Prices) */
+  economy: {
+    gdp2024Billions: 66.46,
+    gdpGrowth2024Pct: 8.7,
+    gdpGrowth2023Pct: 6.6,
+    caragaGrdp2024Billions: 362.77,
+    caragaGrowth2024Pct: 6.9,
+    shareOfCaragaPct: 18.3,
+    impliedPerCapita2024Php: 172386,
+    sectors: [
+      {
+        id: 'services',
+        name: 'Services',
+        sharePct: 74.0,
+        color: '#0a44bd',
+        drivers: 'Wholesale/retail trade, financial & insurance, transport, education & regional public offices',
+      },
+      {
+        id: 'industry',
+        name: 'Industry',
+        sharePct: 23.7,
+        color: '#0284c7',
+        drivers: 'Construction, utilities, water/power infrastructure & local manufacturing',
+      },
+      {
+        id: 'aff',
+        name: 'Agriculture, Forestry & Fishing',
+        sharePct: 2.4,
+        color: '#15803d',
+        drivers: 'Rice, coconut, banana, aquaculture & upland farming across rural barangays',
+      },
+    ] as EconomicSectorShare[],
+    roundingNote:
+      'PSA 2024 PPA sector shares sum to 100.1% due to standard 1-decimal rounding. GDP is reported at constant 2018 prices.',
+  },
+
+  /** Poverty & Living Standards — PSA Official Poverty Statistics (2021 vs. 2023) */
+  poverty: {
+    perCapitaThreshold2023Php: 29503,
+    perCapitaThreshold2021Php: 28455,
+    perCapitaFoodThreshold2023Php: 20463,
+    perCapitaFoodThreshold2021Php: 19870,
+    familyOf5MonthlyPoverty2023Php: 12293,
+    familyOf5MonthlyFood2023Php: 8526,
+    comparisons: [
+      {
+        id: 'families-poor',
+        label: 'Poverty Incidence (Families)',
+        unit: 'families',
+        pct2021: 22.6,
+        pct2023: 12.2,
+        changePts: -10.4,
+        count2021: 20180,
+        count2023: 11420,
+        liftedCount: 8760,
+      },
+      {
+        id: 'population-poor',
+        label: 'Poverty Incidence (Population)',
+        unit: 'residents',
+        pct2021: 29.1,
+        pct2023: 16.5,
+        changePts: -12.6,
+        count2021: 106450,
+        count2023: 61640,
+        liftedCount: 44810,
+      },
+      {
+        id: 'families-subsistence',
+        label: 'Food / Subsistence Poverty (Families)',
+        unit: 'families',
+        pct2021: 8.2,
+        pct2023: 3.3,
+        changePts: -4.9,
+        count2021: 7360,
+        count2023: 3050,
+        liftedCount: 4310,
+      },
+      {
+        id: 'population-subsistence',
+        label: 'Food / Subsistence Poverty (Population)',
+        unit: 'residents',
+        pct2021: 11.7,
+        pct2023: 4.7,
+        changePts: -7.0,
+        count2021: 42810,
+        count2023: 17630,
+        liftedCount: 25180,
+      },
+    ] as PovertyComparisonItem[],
+  },
+
+  /** National Competitiveness, Fiscal & Civic Scorecard */
+  civicScorecard: [
+    {
+      id: 'cmci',
+      indicator: 'National HUC Competitiveness Rank',
+      value: '#17 of 33 HUCs (2024)',
+      trend: '↑ 12 spots since 2022 (#29 → #20 → #17)',
+      meaning: '5th Most Improved Highly Urbanized City nationwide in 2024 (2nd in 2023)',
+      source: 'DTI CMCI (2022–2024)',
+    },
+    {
+      id: 'revenue',
+      indicator: 'City Total Revenue Collection',
+      value: '₱4.01 Billion',
+      trend: 'Up from ₱3.33B (+20.4%)',
+      meaning: 'Anchored by local business & property taxes, economic enterprises (BMC/markets) & NTA',
+      source: 'Butuan City Ecological Profile / BLGF',
+      linkTo: '/budget',
+    },
+    {
+      id: 'budget',
+      indicator: 'FY 2026 Approved City Budget',
+      value: '₱10.27 Billion',
+      trend: '≈ ₱26,639 per resident (2024 pop.)',
+      meaning: 'Enacted by the 17th Sangguniang Panlungsod for social services, health & infrastructure',
+      source: 'City Government of Butuan / 17th SP',
+      linkTo: '/budget',
+    },
+    {
+      id: 'turnout',
+      indicator: 'May 2025 Voter Turnout',
+      value: '81.9% (180,745 voters)',
+      trend: 'Out of 220,694 registered · 273 precincts',
+      meaning: 'High civic participation across all 86 barangays in the May 12, 2025 elections',
+      source: 'COMELEC NLE 2025',
+      linkTo: '/barangays',
+    },
+    {
+      id: 'households',
+      indicator: 'Households & Average Family Size',
+      value: '89,408 HH · 4.15 persons/HH',
+      trend: '4.70 (2010) → 4.40 (2015) → 4.15 (2020)',
+      meaning: 'Smaller nuclear households align with the narrowing 0–9 age base & slower growth',
+      source: 'PSA 2020 CPH',
+    },
+    {
+      id: 'literacy',
+      indicator: 'Simple Literacy Rate (Ages 10+)',
+      value: '99.4%',
+      trend: 'Female 99.45% · Male 99.28%',
+      meaning: 'Near-universal basic literacy supporting Butuan’s 74%-services urban economy',
+      source: 'PSA / Butuan City Ecological Profile',
+    },
+  ] as CivicScorecardItem[],
+
   /** Plain-Language Data Story Insights for the Landing Page */
   dataStories: [
     {
       id: 'dividend',
       kicker: 'Demographic Dividend',
-      headline: 'A young city entering its working prime — as birth rates ease',
-      body: 'Half of Butuan is 24 or younger and 64.2% are working-age (55.8 dependents per 100 workers). Notably, ages 0–9 (73,558) are already slightly smaller than ages 10–19 (76,847), matching the slowdown in annual growth from 2.15%/yr (2015–2020) to 0.80%/yr (2020–2024).',
+      headline: 'A young workforce entering its prime — as family size shrinks',
+      body: 'Half of Butuan is 24 or younger and 64.2% are working-age (55.8 dependents per 100 workers). Average household size fell from 4.70 (2010) to 4.15 (2020), and ages 0–9 (73.6k) are now smaller than 10–19 (76.8k) — matching the growth slowdown from 2.15%/yr to 0.80%/yr.',
       stat: '55.8',
       statLabel: 'Dependents / 100 workers',
     },
     {
+      id: 'economy-poverty',
+      kicker: 'Economy & Poverty Drop',
+      headline: '8.7% GDP surge alongside family poverty cut nearly in half',
+      body: 'Butuan’s ₱66.46B economy (74% Services) grew 8.7% in 2024 — 18.3% of Caraga’s entire output. Between 2021 and 2023, PSA recorded family poverty falling from 22.6% to 12.2%, lifting roughly 8,760 families (44,810 people) above the poverty line.',
+      stat: '-10.4 pts',
+      statLabel: 'Family poverty drop (2021–23)',
+    },
+    {
       id: 'longevity',
       kicker: 'Sex & Longevity',
-      headline: 'Slightly more boys at birth, clear female majority in senior years',
-      body: 'Men outnumber women under age 50 (108.0 males per 100 females in ages 0–9), then the ratio flips from age 50 onward. Among residents 80+, women outnumber men nearly 1.7 to 1 (58.6 males per 100 females).',
+      headline: 'More boys at birth, clear female majority in senior years',
+      body: 'Men outnumber women under age 50 (108.0 M / 100 F in ages 0–9), then the ratio flips from age 50 onward. Among residents 80+, women outnumber men nearly 1.7 to 1 (58.6 males per 100 females).',
       stat: '58.6',
       statLabel: 'Males / 100 females (80+)',
     },
@@ -254,7 +459,7 @@ export const butuanDemographics = {
       id: 'education-hub',
       kicker: 'Caraga’s Learning Hub',
       headline: 'Steady ~7,600 learners per grade — and a sharp public-to-private flip',
-      body: 'Raw totals look smaller in Senior High only because SHS spans 2 grades vs. 6 in Elementary. Normalized per grade, enrollment stays steady (~7,460–7,818/grade) as Caraga youth stream into Butuan, shifting from 88.7% public in Basic Ed to 61.5% private in College.',
+      body: 'Normalized per grade, enrollment stays steady (~7,460–7,818/grade) from Elementary through College as Caraga youth stream into Butuan — shifting from 88.7% public in Basic Ed to 61.5% private in College.',
       stat: '61.5%',
       statLabel: 'College students in private HEIs',
     },
@@ -262,7 +467,7 @@ export const butuanDemographics = {
 
   sources: [
     {
-      label: 'PSA 2024 POPCEN & 2020 CPH',
+      label: 'PSA (2024 POPCEN, 2020 CPH, 2024 PPA, 2023 Poverty)',
       url: 'https://psa.gov.ph',
     },
     {
@@ -270,8 +475,16 @@ export const butuanDemographics = {
       url: 'https://www.butuan.gov.ph',
     },
     {
-      label: 'CHED Caraga Statistical Bulletin (AY 2025–2026)',
+      label: 'CHED Caraga (AY 2025–2026)',
       url: 'https://chedcaraga.ph/publications/',
+    },
+    {
+      label: 'DTI CMCI (2024)',
+      url: 'https://cmci.dti.gov.ph',
+    },
+    {
+      label: 'COMELEC (May 2025)',
+      url: 'https://comelec.gov.ph',
     },
   ],
 };
