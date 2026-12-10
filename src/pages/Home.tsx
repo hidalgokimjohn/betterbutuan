@@ -3,6 +3,7 @@ import {
   AlertTriangle,
   ArrowRight,
   Building2,
+  Bus,
   ClipboardList,
   FileSpreadsheet,
   Hammer,
@@ -38,6 +39,14 @@ const transparencyCards = [
     description:
       'Search all 302 official Butuan City services across 29 departments—requirements checklists, fees, processing times, office floors, and emails.',
     icon: <ClipboardList className="h-6 w-6" />,
+  },
+  {
+    to: '/routes',
+    eyebrow: '3D Map · R1–R7 & R14',
+    title: '3D PUJ Commuter Routes',
+    description:
+      'Interactive 3D multicab route map & trip planner (LPTRP Oct 2026) — find which route goes to City Hall, SM, Robinsons, CSU, Airport & BMC.',
+    icon: <Bus className="h-6 w-6" />,
   },
   {
     to: '/officials',

@@ -26,6 +26,10 @@ export const mainNavigation: NavigationItem[] = [
     ],
   },
   {
+    label: 'Routes',
+    href: '/routes',
+  },
+  {
     label: 'Officials',
     href: '/officials',
   },
@@ -68,6 +72,7 @@ export const footerNavigation = {
       links: [
         { label: 'Citizen’s Charter 2026 (302)', href: '/charter' },
         { label: 'All 29 City Offices', href: '/offices' },
+        { label: '3D PUJ Commuter Routes', href: '/routes' },
         { label: 'Business Permits (CBPLD)', href: '/offices/cbpld' },
         { label: 'Civil Registry (CCRD)', href: '/offices/ccrd' },
         { label: 'Health & Hospital (CHD / BMC)', href: '/offices/chd' },

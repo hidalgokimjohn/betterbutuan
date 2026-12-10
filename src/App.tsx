@@ -20,6 +20,7 @@ import Charter from './pages/Charter';
 import CharterService from './pages/CharterService';
 import Offices from './pages/Offices';
 import OfficeDetail from './pages/OfficeDetail';
+import PujRoutesPage from './pages/Routes';
 import { isMeilisearchEnabled } from './lib/meilisearch';
 import { BrowserRouter as Router, Routes, Route } from 'react-router';
 
@@ -40,6 +41,7 @@ function App() {
               />
               <Route path="/offices" element={<Offices />} />
               <Route path="/offices/:officeSlug" element={<OfficeDetail />} />
+              <Route path="/routes" element={<PujRoutesPage />} />
               <Route path="/officials" element={<Officials />} />
               <Route path="/budget" element={<Budget />} />
               <Route path="/projects" element={<Projects />} />
