@@ -22,7 +22,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router';
 function App() {
   return (
     <HelmetProvider>
-      <Router>
+      <Router basename={import.meta.env.BASE_URL}>
         <NuqsAdapter>
           <div className="flex min-h-screen flex-col">
             <Navbar />
