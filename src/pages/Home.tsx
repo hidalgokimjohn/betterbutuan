@@ -13,6 +13,7 @@ import {
   Users,
 } from 'lucide-react';
 import Hero from '../components/sections/Hero';
+import CityDemographicsSection from '../components/sections/CityDemographicsSection';
 import SEO from '../components/SEO';
 import Section from '../components/ui/Section';
 import SectionHeader from '../components/ui/SectionHeader';
@@ -120,9 +121,11 @@ const Home: React.FC = () => {
       <main className="flex-grow">
         <Hero />
 
+        <CityDemographicsSection />
+
         <Section tone="tint">
           <SectionHeader
-            index="01"
+            index="02"
             label="Directory"
             title="Public Records & Services"
           />
@@ -213,7 +216,7 @@ const Home: React.FC = () => {
           <div className="mb-4 flex flex-wrap items-end justify-between gap-2 border-b border-ed-rule pb-3">
             <div>
               <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-ed-navy">
-                02 <span className="text-ed-ink-4">·</span>{' '}
+                03 <span className="text-ed-ink-4">·</span>{' '}
                 <span className="text-ed-ink-3">City Hall</span>
               </p>
               <h2 className="mt-1 font-display text-xl font-bold text-ed-ink md:text-2xl">
