@@ -102,24 +102,25 @@ export default function Tourism() {
         description="Consolidated Butuan City tourism guide: National Museum, Balangay Shrine, Banza Ruins, Mt. Mayapay, Delta Discovery Park, Bood Promontory, Kahimunan & Balangay Festivals, Palagsing food guide, itineraries, and interactive map."
       />
 
-      {/* Compact Band Navy Tourism Header */}
+      {/* Compact Band Navy Tourism Header — Banza Church Ruins (1625) blended right-to-left */}
       <section className="relative overflow-hidden bg-ed-navy-2 py-5 text-white md:py-7">
-        <img
-          src={`${import.meta.env.BASE_URL}images/tourism/agusan-river.jpg`}
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center opacity-35"
-        />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#08286e]/95 via-[#0a44bd]/82 to-[#0a44bd]/45"
-        />
-        <img
-          src={`${import.meta.env.BASE_URL}images/logos/butuan-city-seal-lg.png`}
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 right-[6%] hidden h-[170px] w-[170px] -translate-y-1/2 select-none object-contain opacity-[0.20] md:block lg:right-[11%] lg:h-[200px] lg:w-[200px] xl:right-[13%]"
-        />
+          className="pointer-events-none absolute inset-y-0 right-0 w-[72%] sm:w-[62%] md:w-[56%]"
+          style={{
+            WebkitMaskImage:
+              'linear-gradient(to left, rgba(0,0,0,1) 42%, rgba(0,0,0,0) 100%)',
+            maskImage:
+              'linear-gradient(to left, rgba(0,0,0,1) 42%, rgba(0,0,0,0) 100%)',
+          }}
+        >
+          <img
+            src={`${import.meta.env.BASE_URL}images/tourism/banza-ruins.jpg`}
+            alt=""
+            className="h-full w-full select-none object-cover object-[54%_38%] opacity-70"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0a44bd] via-[#0a44bd]/45 to-[#0a44bd]/15" />
+        </div>
         <Container className="relative z-10">
           <Breadcrumbs
             className="mb-3 text-white/80 [&_a]:text-white/85 [&_span]:text-white"
