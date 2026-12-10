@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { useQueryState } from 'nuqs';
-import { Search as SearchIcon } from 'lucide-react';
+import { ArrowRight, Search as SearchIcon } from 'lucide-react';
 import { searchClient, SEARCH_INDEX } from '../lib/meilisearch';
 import type { SearchHit } from '../lib/meilisearch';
 import Container from '../components/ui/Container';
@@ -86,30 +86,64 @@ export default function Search() {
 
         {!error && !isLoading && results.length > 0 && (
           <>
-            <p className="eyebrow mb-4 border-b border-ed-ink pb-3 text-ed-ink-3">
+            <p className="eyebrow mb-4 text-ed-ink-3">
               {results.length} result{results.length !== 1 ? 's' : ''} for
               &ldquo;{query}&rdquo;
             </p>
-            <div className="space-y-4">
-              {results.map(hit => (
-                <Link
-                  key={hit.id}
-                  to={hit.url}
-                  className="group block border border-ed-rule bg-ed-paper p-6 no-underline transition-colors hover:border-ed-ink"
-                >
-                  <Badge variant={hit.type === 'service' ? 'navy' : 'neutral'}>
-                    {hit.category}
-                  </Badge>
-                  <h2 className="mt-3 font-display text-xl font-semibold text-ed-ink group-hover:text-ed-navy">
-                    {hit.title}
-                  </h2>
-                  {hit.description && (
-                    <p className="mt-2 line-clamp-2 text-[15px] leading-relaxed text-ed-ink-2">
-                      {hit.description}
-                    </p>
-                  )}
-                </Link>
-              ))}
+            <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+              <table className="w-full min-w-[640px] border-collapse text-left">
+                <thead>
+                  <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
+                    <th className="w-40 px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                      Category
+                    </th>
+                    <th className="px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                      Result
+                    </th>
+                    <th className="w-24 px-4 py-3 text-right font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                      Open
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {results.map(hit => (
+                    <tr
+                      key={hit.id}
+                      className="border-b border-ed-rule transition-colors hover:bg-ed-paper-2/60"
+                    >
+                      <td className="px-4 py-3.5 align-top">
+                        <Badge
+                          variant={hit.type === 'service' ? 'navy' : 'neutral'}
+                        >
+                          {hit.category}
+                        </Badge>
+                      </td>
+                      <td className="px-4 py-3.5 align-top">
+                        <Link
+                          to={hit.url}
+                          className="font-display text-base font-bold text-ed-ink no-underline hover:text-ed-navy hover:underline"
+                        >
+                          {hit.title}
+                        </Link>
+                        {hit.description && (
+                          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-ed-ink-2">
+                            {hit.description}
+                          </p>
+                        )}
+                      </td>
+                      <td className="px-4 py-3.5 align-top text-right">
+                        <Link
+                          to={hit.url}
+                          className="inline-flex items-center gap-1 whitespace-nowrap font-mono text-xs font-semibold text-ed-navy no-underline hover:underline"
+                        >
+                          Open
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </Link>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </>
         )}

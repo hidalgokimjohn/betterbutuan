@@ -1,5 +1,6 @@
+import { Link } from 'react-router';
 import * as LucideIcons from 'lucide-react';
-import LinkCard from '../ui/LinkCard';
+import { ArrowRight } from 'lucide-react';
 
 export interface CategoryGridItem {
   category: string;
@@ -12,7 +13,7 @@ const getIcon = (name: string) => {
   const IconComponent = LucideIcons[
     name as keyof typeof LucideIcons
   ] as React.ComponentType<{ className?: string }>;
-  return IconComponent ? <IconComponent className="h-6 w-6" /> : null;
+  return IconComponent ? <IconComponent className="h-4 w-4 text-ed-navy" /> : null;
 };
 
 export default function CategoryGrid({
@@ -23,16 +24,52 @@ export default function CategoryGrid({
   basePath: string;
 }) {
   return (
-    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-      {categories.map(category => (
-        <LinkCard
-          key={category.slug}
-          to={`${basePath}/${category.slug}`}
-          icon={getIcon(category.icon)}
-          title={category.category}
-          description={category.description}
-        />
-      ))}
+    <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+      <table className="w-full min-w-[640px] border-collapse text-left">
+        <thead>
+          <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
+            <th className="w-[30%] px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+              Topic
+            </th>
+            <th className="px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+              Description
+            </th>
+            <th className="w-24 px-4 py-3 text-right font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+              Open
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {categories.map(category => (
+            <tr
+              key={category.slug}
+              className="border-b border-ed-rule transition-colors hover:bg-ed-paper-2/60"
+            >
+              <td className="px-4 py-3.5 align-top">
+                <Link
+                  to={`${basePath}/${category.slug}`}
+                  className="inline-flex items-center gap-2.5 font-display text-base font-bold text-ed-ink no-underline hover:text-ed-navy hover:underline"
+                >
+                  <span className="shrink-0">{getIcon(category.icon)}</span>
+                  <span>{category.category}</span>
+                </Link>
+              </td>
+              <td className="px-4 py-3.5 align-top text-sm leading-relaxed text-ed-ink-2">
+                {category.description}
+              </td>
+              <td className="px-4 py-3.5 align-top text-right">
+                <Link
+                  to={`${basePath}/${category.slug}`}
+                  className="inline-flex items-center gap-1 whitespace-nowrap font-mono text-xs font-semibold text-ed-navy no-underline hover:underline"
+                >
+                  Open
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }

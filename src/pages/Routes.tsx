@@ -37,7 +37,7 @@ const FIRST_TIMER_GUIDES = [
     tag: 'Just Landed?',
     title: 'From Bancasi Airport into the City',
     tip: 'Walk out to the national highway and flag down R1 or R2 going to Robinsons, SM, Gaisano, or City Hall. Going to CSU Ampayon? Transfer at Gaisano to R3.',
-    actionLabel: 'Show Airport → City Hall',
+    actionLabel: 'Airport → City Hall',
     from: 'bancasi-airport',
     to: 'city-hall',
   },
@@ -47,7 +47,7 @@ const FIRST_TIMER_GUIDES = [
     tag: 'City Hall & Permits',
     title: 'Going to City Hall, BIR, or Doongan',
     tip: 'City Hall & BIR sit along J.P. Rosales Ave. Catch R2, R4, R5, or R7—then simply tell the driver “City Hall, lugar lang!”',
-    actionLabel: 'Show Robinsons → City Hall',
+    actionLabel: 'Robinsons → City Hall',
     from: 'robinsons',
     to: 'city-hall',
   },
@@ -57,7 +57,7 @@ const FIRST_TIMER_GUIDES = [
     tag: 'Students & Visitors',
     title: 'Heading to CSU, FSUU, SJIT, or ANHS',
     tip: 'For CSU Ampayon, ride R3, R4, R5, or R14 (via Macapagal Bridge). For FSUU (Urios), SJIT, or ANHS downtown, catch R1, R2, R4, or R5.',
-    actionLabel: 'Show Robinsons → CSU Ampayon',
+    actionLabel: 'Robinsons → CSU Ampayon',
     from: 'robinsons',
     to: 'csu',
   },
@@ -67,7 +67,7 @@ const FIRST_TIMER_GUIDES = [
     tag: 'Hospitals & Clinics',
     title: 'Going to BMC, Butuan Doctors’, or MJ Santos',
     tip: 'For Butuan Medical Center (Tiniwisan), ride R3, R4, R5, or R14. For Butuan Doctors’, take R1, R2, R3, or R14. For M.J. Santos, take R1, R4, R5, or R7.',
-    actionLabel: 'Show SM Butuan → Butuan Med. Ctr.',
+    actionLabel: 'SM Butuan → BMC',
     from: 'sm-butuan',
     to: 'bmc',
   },
@@ -77,7 +77,7 @@ const FIRST_TIMER_GUIDES = [
     tag: 'Malls & Market',
     title: 'SM, Robinsons, Gaisano & Langihan Market',
     tip: 'Gaisano is Butuan’s easiest transfer corner—6 routes meet here! For Langihan Public Market & Bus Terminal, ride R2, R4, or R5.',
-    actionLabel: 'Show City Hall → Langihan Market',
+    actionLabel: 'City Hall → Langihan',
     from: 'city-hall',
     to: 'langihan-market',
   },
@@ -87,7 +87,7 @@ const FIRST_TIMER_GUIDES = [
     tag: 'Arriving by Bus?',
     title: 'From Langihan or Robinsons Terminal',
     tip: 'Arriving from Surigao/Davao at Langihan Terminal? Take R2, R4, or R5 into town. Arriving from CDO at Robinsons? Take R1, R2, R3, or R14.',
-    actionLabel: 'Show Langihan Terminal → SM Butuan',
+    actionLabel: 'Langihan → SM Butuan',
     from: 'langihan-terminal',
     to: 'sm-butuan',
   },
@@ -209,64 +209,87 @@ export default function Routes() {
         </Container>
       </section>
 
-      {/* First-Timer / Visitor Friendly Scenarios */}
+      {/* First-Timer / Visitor Friendly Scenarios — Compact Table */}
       <Section tone="tint" className="border-b border-ed-rule py-8 md:py-10">
-        <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
+        <div className="mb-4 flex flex-col justify-between gap-3 md:flex-row md:items-end">
           <div>
             <span className="eyebrow flex items-center gap-1.5 text-ed-navy">
               <HelpCircle className="h-3.5 w-3.5" />
               First Time or Not Familiar with Butuan?
             </span>
             <h2 className="mt-1.5 font-display text-2xl font-bold text-ed-ink">
-              You might want to check these common trips first
+              Common trips you might want to check first
             </h2>
-            <p className="mt-1 text-sm text-ed-ink-2">
-              Tap any card below and we’ll plot the route right on the map for
-              you.
-            </p>
           </div>
           <a
             href="#commuter-planner"
-            className="text-xs font-semibold text-ed-navy underline"
+            className="font-mono text-xs font-semibold text-ed-navy underline"
           >
             Skip straight to the map ↓
           </a>
         </div>
 
-        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {FIRST_TIMER_GUIDES.map(item => {
-            const Icon = item.icon;
-            const active = fromId === item.from && toId === item.to;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => applyQuickTrip(item.from, item.to, true)}
-                className={`group flex flex-col justify-between border p-5 text-left transition-colors ${
-                  active
-                    ? 'border-ed-navy bg-ed-navy-tint/40 ring-1 ring-ed-navy'
-                    : 'border-ed-rule bg-ed-paper hover:border-ed-navy'
-                }`}
-              >
-                <div>
-                  <div className="flex items-center gap-2 text-ed-navy">
-                    <Icon className="h-4 w-4 shrink-0" />
-                    <span className="eyebrow text-[10px]">{item.tag}</span>
-                  </div>
-                  <h3 className="mt-2 font-display text-base font-bold text-ed-ink group-hover:text-ed-navy">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-ed-ink-2">
-                    {item.tip}
-                  </p>
-                </div>
-                <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-ed-navy">
-                  {item.actionLabel}
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                </span>
-              </button>
-            );
-          })}
+        <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+          <table className="w-full min-w-[740px] border-collapse text-left">
+            <thead>
+              <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
+                <th className="w-[28%] px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                  Where Are You Headed?
+                </th>
+                <th className="px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                  Local Commuter Tip
+                </th>
+                <th className="w-48 px-4 py-3 text-right font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                  Plot on Map
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {FIRST_TIMER_GUIDES.map(item => {
+                const Icon = item.icon;
+                const active = fromId === item.from && toId === item.to;
+                return (
+                  <tr
+                    key={item.id}
+                    className={`border-b border-ed-rule transition-colors ${
+                      active ? 'bg-ed-navy-tint/50' : 'hover:bg-ed-paper-2/60'
+                    }`}
+                  >
+                    <td className="px-4 py-3 align-top">
+                      <div className="flex items-start gap-2.5">
+                        <Icon className="mt-0.5 h-4 w-4 shrink-0 text-ed-navy" />
+                        <div>
+                          <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-ed-navy">
+                            {item.tag}
+                          </span>
+                          <p className="font-display text-sm font-bold leading-snug text-ed-ink">
+                            {item.title}
+                          </p>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="px-4 py-3 align-top text-xs leading-relaxed text-ed-ink-2">
+                      {item.tip}
+                    </td>
+                    <td className="px-4 py-3 align-top text-right">
+                      <button
+                        type="button"
+                        onClick={() => applyQuickTrip(item.from, item.to, true)}
+                        className={`inline-flex items-center gap-1 whitespace-nowrap border px-2.5 py-1.5 font-mono text-[11px] font-semibold transition-colors ${
+                          active
+                            ? 'border-ed-navy bg-ed-navy text-white'
+                            : 'border-ed-navy bg-ed-paper text-ed-navy hover:bg-ed-navy hover:text-white'
+                        }`}
+                      >
+                        {item.actionLabel}
+                        <ArrowRight className="h-3 w-3" />
+                      </button>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
       </Section>
 
@@ -393,7 +416,7 @@ export default function Routes() {
             ))}
           </div>
 
-          {/* Live Human-Friendly Trip Result */}
+          {/* Live Human-Friendly Trip Result (Tabular) */}
           {tripPlan && (
             <div className="mt-5 border-t border-ed-rule pt-4">
               {tripPlan.direct.length > 0 ? (
@@ -404,45 +427,81 @@ export default function Routes() {
                     to{' '}
                     <span className="text-ed-navy">{tripPlan.to.shortName}</span>!
                     Look for{' '}
-                    {tripPlan.direct.length > 1 ? 'any of these multicabs' : 'this multicab'}{' '}
+                    {tripPlan.direct.length > 1
+                      ? 'any of these multicabs'
+                      : 'this multicab'}{' '}
                     on the windshield:
                   </p>
-                  <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-                    {tripPlan.direct.map(opt => (
-                      <button
-                        key={opt.route.id}
-                        type="button"
-                        onClick={() =>
-                          setSelectedRouteId(
-                            selectedRouteId === opt.route.id ? null : opt.route.id
-                          )
-                        }
-                        className="flex flex-col border border-ed-rule-strong bg-white p-3.5 text-left transition-colors hover:border-ed-navy"
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-2 font-display text-base font-bold text-ed-ink">
-                            <span
-                              className="px-2 py-0.5 font-mono text-xs font-extrabold text-white"
-                              style={{ backgroundColor: opt.route.color }}
+                  <div className="overflow-x-auto border border-ed-rule bg-white">
+                    <table className="w-full min-w-[640px] border-collapse text-left">
+                      <thead>
+                        <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
+                          <th className="w-24 px-3 py-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-ed-ink">
+                            Route
+                          </th>
+                          <th className="px-3 py-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-ed-ink">
+                            Stops Along the Way
+                          </th>
+                          <th className="w-52 px-3 py-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-ed-ink">
+                            When Getting Off
+                          </th>
+                          <th className="w-28 px-3 py-2 text-right font-mono text-[10px] font-semibold uppercase tracking-wider text-ed-ink">
+                            Highlight
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {tripPlan.direct.map(opt => {
+                          const isFocused = selectedRouteId === opt.route.id;
+                          return (
+                            <tr
+                              key={opt.route.id}
+                              className="border-b border-ed-rule hover:bg-ed-paper-2/50"
                             >
-                              {opt.route.code}
-                            </span>
-                            {opt.route.name.replace(/^R\d+\s*·\s*/, '')}
-                          </span>
-                          <span className="font-mono text-[10px] font-semibold text-ed-sage">
-                            1 RIDE
-                          </span>
-                        </div>
-                        <p className="mt-2 text-xs leading-relaxed text-ed-ink-2">
-                          <strong>Stops along the way:</strong>{' '}
-                          {opt.stopSegment.map(s => s.shortName).join(' → ')}
-                        </p>
-                        <p className="mt-1.5 text-[11px] text-ed-ink-4">
-                          Tip: When you’re near {tripPlan.to.shortName}, tell the
-                          driver <em>“Lugar lang, {tripPlan.to.shortName}!”</em>
-                        </p>
-                      </button>
-                    ))}
+                              <td className="px-3 py-2.5 align-top">
+                                <span
+                                  className="inline-block px-2 py-0.5 font-mono text-xs font-extrabold text-white"
+                                  style={{ backgroundColor: opt.route.color }}
+                                >
+                                  {opt.route.code}
+                                </span>
+                                <div className="mt-1 font-mono text-[10px] font-semibold text-ed-sage">
+                                  1 RIDE
+                                </div>
+                              </td>
+                              <td className="px-3 py-2.5 align-top text-xs leading-relaxed text-ed-ink-2">
+                                <p className="font-display text-sm font-bold text-ed-ink">
+                                  {opt.route.name.replace(/^R\d+\s*·\s*/, '')}
+                                </p>
+                                <p className="mt-0.5">
+                                  {opt.stopSegment.map(s => s.shortName).join(' → ')}
+                                </p>
+                              </td>
+                              <td className="px-3 py-2.5 align-top text-xs italic text-ed-ink-3">
+                                “Lugar lang, {tripPlan.to.shortName}!”
+                              </td>
+                              <td className="px-3 py-2.5 align-top text-right">
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setSelectedRouteId(
+                                      isFocused ? null : opt.route.id
+                                    )
+                                  }
+                                  className={`border px-2.5 py-1 font-mono text-[11px] font-semibold ${
+                                    isFocused
+                                      ? 'border-ed-navy bg-ed-navy text-white'
+                                      : 'border-ed-navy bg-white text-ed-navy hover:bg-ed-navy hover:text-white'
+                                  }`}
+                                >
+                                  {isFocused ? 'Focused ✓' : 'Focus'}
+                                </button>
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
                   </div>
                 </div>
               ) : tripPlan.transfers.length > 0 ? (
@@ -451,43 +510,59 @@ export default function Routes() {
                     <Repeat className="h-4 w-4 text-ed-navy" />
                     No direct multicab—here’s the easiest 2-ride transfer:
                   </p>
-                  <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-                    {tripPlan.transfers.map((tr, i) => (
-                      <div
-                        key={i}
-                        className="border border-ed-rule-strong bg-white p-3.5 text-xs"
-                      >
-                        <div className="flex flex-wrap items-center gap-1.5 font-bold text-ed-ink">
-                          <span>1. Hop on</span>
-                          <span
-                            className="px-2 py-0.5 font-mono text-white"
-                            style={{ backgroundColor: tr.firstRoute.color }}
-                          >
-                            {tr.firstRoute.code}
-                          </span>
-                          <ArrowRight className="h-3.5 w-3.5 text-ed-ink-4" />
-                          <span>Get off at</span>
-                          <span className="bg-amber-100 px-1.5 py-0.5 text-amber-900">
-                            {tr.transferStop.shortName}
-                          </span>
-                          <ArrowRight className="h-3.5 w-3.5 text-ed-ink-4" />
-                          <span>2. Switch to</span>
-                          <span
-                            className="px-2 py-0.5 font-mono text-white"
-                            style={{ backgroundColor: tr.secondRoute.color }}
-                          >
-                            {tr.secondRoute.code}
-                          </span>
-                        </div>
-                        <p className="mt-1.5 leading-relaxed text-ed-ink-2">
-                          Ride <strong>{tr.firstRoute.code}</strong> from{' '}
-                          <strong>{tripPlan.from.shortName}</strong> and say{' '}
-                          <em>“Lugar lang, {tr.transferStop.shortName}!”</em>{' '}
-                          Then catch <strong>{tr.secondRoute.code}</strong>{' '}
-                          straight to <strong>{tripPlan.to.shortName}</strong>.
-                        </p>
-                      </div>
-                    ))}
+                  <div className="overflow-x-auto border border-ed-rule bg-white">
+                    <table className="w-full min-w-[640px] border-collapse text-left">
+                      <thead>
+                        <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
+                          <th className="w-24 px-3 py-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-ed-ink">
+                            1st Ride
+                          </th>
+                          <th className="w-40 px-3 py-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-ed-ink">
+                            Transfer Hub
+                          </th>
+                          <th className="w-24 px-3 py-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-ed-ink">
+                            2nd Ride
+                          </th>
+                          <th className="px-3 py-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-ed-ink">
+                            How to Ride
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {tripPlan.transfers.map((tr, i) => (
+                          <tr key={i} className="border-b border-ed-rule">
+                            <td className="px-3 py-2.5 align-top">
+                              <span
+                                className="inline-block px-2 py-0.5 font-mono text-xs font-extrabold text-white"
+                                style={{ backgroundColor: tr.firstRoute.color }}
+                              >
+                                {tr.firstRoute.code}
+                              </span>
+                            </td>
+                            <td className="px-3 py-2.5 align-top">
+                              <span className="inline-block bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900">
+                                {tr.transferStop.shortName}
+                              </span>
+                            </td>
+                            <td className="px-3 py-2.5 align-top">
+                              <span
+                                className="inline-block px-2 py-0.5 font-mono text-xs font-extrabold text-white"
+                                style={{ backgroundColor: tr.secondRoute.color }}
+                              >
+                                {tr.secondRoute.code}
+                              </span>
+                            </td>
+                            <td className="px-3 py-2.5 align-top text-xs leading-relaxed text-ed-ink-2">
+                              Ride <strong>{tr.firstRoute.code}</strong> from{' '}
+                              <strong>{tripPlan.from.shortName}</strong> and say{' '}
+                              <em>“Lugar lang, {tr.transferStop.shortName}!”</em>{' '}
+                              Then switch to <strong>{tr.secondRoute.code}</strong>{' '}
+                              straight to <strong>{tripPlan.to.shortName}</strong>.
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
                   </div>
                 </div>
               ) : (
@@ -651,7 +726,7 @@ export default function Routes() {
               </div>
             )}
 
-            {/* Quick Major Hubs Card */}
+            {/* Quick Major Hubs */}
             <div className="border border-ed-rule bg-ed-paper p-5">
               <span className="eyebrow text-[10px] text-ed-ink-4">
                 Tap a Major Place in Butuan
@@ -677,9 +752,9 @@ export default function Routes() {
         </div>
       </Section>
 
-      {/* Complete Route Directory (Ordinance 7194-2024 LPTRP) */}
+      {/* Complete Route Directory (Ordinance 7194-2024 LPTRP) — Tabular */}
       <Section tone="tint">
-        <div className="mb-6">
+        <div className="mb-5">
           <span className="eyebrow text-ed-navy">
             City Ordinance No. 7194-2024 · LPTRP (October 2026)
           </span>
@@ -687,55 +762,82 @@ export default function Routes() {
             All 8 Official PUJ (Multicab) Routes
           </h2>
           <p className="mt-1 text-sm text-ed-ink-2">
-            Tap any route card to highlight it and watch the multicabs move
+            Click any route row to highlight it and watch the multicabs move
             along its path on the map above.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {pujRoutes.map(route => {
-            const active = selectedRouteId === route.id;
-            return (
-              <button
-                key={route.id}
-                type="button"
-                onClick={() => {
-                  setSelectedRouteId(active ? null : route.id);
-                  document
-                    .getElementById('commuter-planner')
-                    ?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className={`flex flex-col justify-between border bg-ed-paper p-5 text-left transition-colors ${
-                  active
-                    ? 'border-ed-navy ring-1 ring-ed-navy'
-                    : 'border-ed-rule hover:border-ed-navy'
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className="px-2.5 py-1 font-mono text-xs font-extrabold text-white"
-                      style={{ backgroundColor: route.color }}
-                    >
-                      {route.code}
-                    </span>
-                    <span className="font-mono text-[11px] text-ed-ink-4">
-                      {route.stops.length} major stops
-                    </span>
-                  </div>
-                  <h3 className="mt-2.5 font-display text-lg font-bold text-ed-ink">
-                    {route.name}
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-ed-ink-2">
-                    {route.corridorSummary}
-                  </p>
-                </div>
-                <span className="mt-4 inline-block text-xs font-semibold text-ed-navy">
-                  {active ? 'Showing on map ✓' : 'Highlight on map →'}
-                </span>
-              </button>
-            );
-          })}
+        <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+          <table className="w-full min-w-[760px] border-collapse text-left">
+            <thead>
+              <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
+                <th className="w-24 px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                  Code
+                </th>
+                <th className="w-[24%] px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                  Route Name
+                </th>
+                <th className="px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                  Official Corridor (LPTRP Oct 2026)
+                </th>
+                <th className="w-24 px-4 py-3 text-right font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                  Stops
+                </th>
+                <th className="w-32 px-4 py-3 text-right font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                  Map
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {pujRoutes.map(route => {
+                const active = selectedRouteId === route.id;
+                return (
+                  <tr
+                    key={route.id}
+                    className={`border-b border-ed-rule transition-colors ${
+                      active ? 'bg-ed-navy-tint/50' : 'hover:bg-ed-paper-2/60'
+                    }`}
+                  >
+                    <td className="px-4 py-3 align-top">
+                      <span
+                        className="inline-block px-2.5 py-0.5 font-mono text-xs font-extrabold text-white"
+                        style={{ backgroundColor: route.color }}
+                      >
+                        {route.code}
+                      </span>
+                    </td>
+                    <td className="px-4 py-3 align-top font-display text-sm font-bold text-ed-ink">
+                      {route.name}
+                    </td>
+                    <td className="px-4 py-3 align-top text-xs leading-relaxed text-ed-ink-2">
+                      {route.corridorSummary}
+                    </td>
+                    <td className="px-4 py-3 align-top text-right font-mono text-xs text-ed-ink-3">
+                      {route.stops.length}
+                    </td>
+                    <td className="px-4 py-3 align-top text-right">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedRouteId(active ? null : route.id);
+                          document
+                            .getElementById('commuter-planner')
+                            ?.scrollIntoView({ behavior: 'smooth' });
+                        }}
+                        className={`inline-flex items-center gap-1 whitespace-nowrap border px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
+                          active
+                            ? 'border-ed-navy bg-ed-navy text-white'
+                            : 'border-ed-navy bg-ed-paper text-ed-navy hover:bg-ed-navy hover:text-white'
+                        }`}
+                      >
+                        {active ? 'Showing ✓' : 'Show →'}
+                      </button>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
 
         {/* Source Credit & Commuter Note */}

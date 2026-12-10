@@ -1,10 +1,28 @@
-import { ExternalLink, GitBranch, HeartHandshake, ShieldCheck } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import SEO from '../components/SEO';
 import Container from '../components/ui/Container';
 import Section from '../components/ui/Section';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import { cityProfile } from '../data/butuan';
 import { charterVisionMission } from '../data/charterOffices';
+
+const portalPrinciples = [
+  {
+    principle: 'Independent & Non-Commercial',
+    summary:
+      'Built and maintained by civic volunteers and developers, independent of the official City Government of Butuan website (butuan.gov.ph). All original content is public domain at ₱0 cost to taxpayers.',
+  },
+  {
+    principle: 'Verified Public Record Sources',
+    summary:
+      'Data is compiled strictly from official public records: City Government of Butuan, 2026 Citizen’s Charter, Sangguniang Panlungsod (sp.butuan.gov.ph), PSA 2024 Census, DPWH Region XIII, DBM, COA, DILG, and PhilGEPS.',
+  },
+  {
+    principle: 'Open Source & Community-Maintained',
+    summary:
+      'Anyone in Butuan City or Caraga can contribute updates—such as new ordinances, quarterly SAAO budget reports, barangay contacts, or Bisaya/Butuanon translations—via Pull Requests on GitHub.',
+  },
+];
 
 export default function About() {
   return (
@@ -37,89 +55,85 @@ export default function About() {
       </section>
 
       <Section>
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="border border-ed-rule bg-ed-paper p-6">
-            <ShieldCheck className="h-6 w-6 text-ed-navy" />
-            <h2 className="mt-4 font-display text-xl font-bold text-ed-ink">
-              Independent &amp; Non-Commercial
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-ed-ink-2">
-              This portal is built and maintained by civic-minded volunteers and
-              developers, independent of the official City Government of Butuan
-              website (
-              <a
-                href={cityProfile.officialWebsite}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-ed-navy underline"
-              >
-                butuan.gov.ph
-              </a>
-              ). All original content is public domain and free to use (₱0 cost
-              to taxpayers).
-            </p>
-          </div>
-
-          <div className="border border-ed-rule bg-ed-paper p-6">
-            <GitBranch className="h-6 w-6 text-ed-navy" />
-            <h2 className="mt-4 font-display text-xl font-bold text-ed-ink">
-              Verified Public Record Sources
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-ed-ink-2">
-              Data published on BetterButuan is compiled strictly from official
-              public records: City Government of Butuan, Sangguniang Panlungsod
-              (sp.butuan.gov.ph), PSA 2024 Census, DPWH Region XIII, DBM, COA,
-              DILG Full Disclosure Policy, and PhilGEPS.
-            </p>
-          </div>
-
-          <div className="border border-ed-rule bg-ed-paper p-6">
-            <HeartHandshake className="h-6 w-6 text-ed-navy" />
-            <h2 className="mt-4 font-display text-xl font-bold text-ed-ink">
-              Open Source &amp; Community-Maintained
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-ed-ink-2">
-              Anyone in Butuan City or Caraga can contribute updates—such as new
-              ordinances, quarterly SAAO budget reports, barangay contacts, or
-              Bisaya/Butuanon translations—via Pull Requests on GitHub.
-            </p>
-          </div>
+        <h2 className="mb-4 font-display text-2xl font-bold text-ed-ink">
+          Civic Portal Principles
+        </h2>
+        <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+          <table className="w-full min-w-[640px] border-collapse text-left">
+            <thead>
+              <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
+                <th className="w-[30%] px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                  Principle
+                </th>
+                <th className="px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                  How BetterButuan Operates
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {portalPrinciples.map(item => (
+                <tr key={item.principle} className="border-b border-ed-rule">
+                  <td className="px-4 py-3.5 align-top font-display text-base font-bold text-ed-ink">
+                    {item.principle}
+                  </td>
+                  <td className="px-4 py-3.5 align-top text-sm leading-relaxed text-ed-ink-2">
+                    {item.summary}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
 
-        <div className="mt-10 border border-ed-rule bg-ed-paper p-6 md:p-8">
+        <div className="mt-10">
           <span className="eyebrow text-ed-navy">
             {charterVisionMission.edition} · “{charterVisionMission.thrust}”
           </span>
-          <h2 className="mt-2 font-display text-2xl font-bold text-ed-ink">
+          <h2 className="mt-2 mb-4 font-display text-2xl font-bold text-ed-ink">
             Butuan City Official Vision, Mission &amp; Five Sectoral Goals
           </h2>
-          <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-2">
-            <div className="border-l-4 border-ed-navy bg-ed-paper-2 p-4">
-              <h3 className="eyebrow text-ed-navy">Vision</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ed-ink">
-                {charterVisionMission.vision}
-              </p>
-            </div>
-            <div className="border-l-4 border-ed-navy bg-ed-paper-2 p-4">
-              <h3 className="eyebrow text-ed-navy">Mission</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ed-ink">
-                {charterVisionMission.mission}
-              </p>
-            </div>
+          <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+            <table className="w-full min-w-[640px] border-collapse text-left">
+              <thead>
+                <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
+                  <th className="w-48 px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                    Charter Pillar
+                  </th>
+                  <th className="px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                    Official Statement
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-b border-ed-rule">
+                  <td className="px-4 py-3.5 align-top font-mono text-xs font-bold uppercase text-ed-navy">
+                    Vision
+                  </td>
+                  <td className="px-4 py-3.5 align-top text-sm leading-relaxed text-ed-ink">
+                    {charterVisionMission.vision}
+                  </td>
+                </tr>
+                <tr className="border-b border-ed-rule">
+                  <td className="px-4 py-3.5 align-top font-mono text-xs font-bold uppercase text-ed-navy">
+                    Mission
+                  </td>
+                  <td className="px-4 py-3.5 align-top text-sm leading-relaxed text-ed-ink">
+                    {charterVisionMission.mission}
+                  </td>
+                </tr>
+                {charterVisionMission.sectoralGoals.map((goal, idx) => (
+                  <tr key={goal} className="border-b border-ed-rule">
+                    <td className="px-4 py-3 align-top font-mono text-xs font-semibold text-ed-ink-3">
+                      Sectoral Goal 0{idx + 1}
+                    </td>
+                    <td className="px-4 py-3 align-top text-sm text-ed-ink-2">
+                      {goal}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-          <ol className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            {charterVisionMission.sectoralGoals.map((goal, idx) => (
-              <li
-                key={goal}
-                className="border border-ed-rule bg-ed-paper-2 p-3.5 text-xs leading-relaxed text-ed-ink-2"
-              >
-                <span className="font-mono text-[11px] font-bold text-ed-navy">
-                  0{idx + 1}
-                </span>
-                <p className="mt-1 font-medium text-ed-ink">{goal}</p>
-              </li>
-            ))}
-          </ol>
         </div>
 
         <div className="mt-10 border border-ed-rule bg-ed-paper-2 p-6 md:p-8">

@@ -1,9 +1,7 @@
 import { Link } from 'react-router';
 import {
   AlertTriangle,
-  Building2,
   ExternalLink,
-  HeartPulse,
   Mail,
   MapPin,
   MessageSquareWarning,
@@ -18,10 +16,53 @@ import { cityProfile, emergencyHotlines } from '../data/butuan';
 import { charterOffices, feedbackMechanism } from '../data/charterOffices';
 
 export default function Contacts() {
-  const emergencyGroups = emergencyHotlines.filter(
-    g => g.category !== 'City Hall'
-  );
+  const emergencyRows = emergencyHotlines
+    .filter(g => g.category !== 'City Hall')
+    .flatMap(group =>
+      group.numbers.map(entry => ({
+        category: group.category,
+        agency: group.agency,
+        label: entry.label,
+        number: entry.number,
+        email: group.email,
+      }))
+    );
+
   const cityHallGroup = emergencyHotlines.find(g => g.category === 'City Hall');
+
+  const officialPortals = [
+    {
+      name: 'City Government of Butuan Official Portal',
+      scope: 'Executive Announcements & Online Services',
+      href: cityProfile.officialWebsite,
+    },
+    {
+      name: 'Sangguniang Panlungsod ng Butuan',
+      scope: 'City Ordinances, Resolutions & Sessions',
+      href: cityProfile.spWebsite,
+    },
+    {
+      name: 'BetterLGU Directory — BetterGov.ph',
+      scope: 'Community Civic Portal Network',
+      href: 'https://lgu.bettergov.ph',
+    },
+    {
+      name: 'Freedom of Information Philippines (eFOI)',
+      scope: 'Public Records Requests',
+      href: 'https://www.foi.gov.ph',
+    },
+  ];
+
+  const satellites = [
+    ...(charterOffices.chd.satellites ?? []).map(s => ({
+      ...s,
+      parent: 'City Health Department (CHD)',
+    })),
+    ...(charterOffices.cswdd.satellites ?? []).map(s => ({
+      ...s,
+      parent: 'City Social Welfare (CSWDD)',
+    })),
+  ];
 
   return (
     <>
@@ -67,54 +108,85 @@ export default function Contacts() {
           description="Sourced from official City Government of Butuan (butuan.gov.ph) public directories."
         />
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {emergencyGroups.map(group => (
-            <article
-              key={group.agency}
-              className="flex flex-col justify-between border-t-4 border-r border-b border-l border-ed-rule border-t-ed-red bg-ed-paper p-6"
-            >
-              <div>
-                <span className="eyebrow text-ed-red-ink">
-                  {group.category}
-                </span>
-                <h2 className="mt-2 font-display text-xl font-bold text-ed-ink">
-                  {group.agency}
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-ed-ink-2">
-                  {group.description}
-                </p>
-
-                <ul className="mt-5 divide-y divide-ed-rule border-t border-ed-rule">
-                  {group.numbers.map(entry => (
-                    <li
-                      key={entry.label}
-                      className="flex flex-col gap-0.5 py-3"
-                    >
-                      <span className="text-xs text-ed-ink-4">
-                        {entry.label}
-                      </span>
-                      <span className="flex items-center gap-2 font-mono text-sm font-semibold text-ed-ink">
-                        <Phone className="h-3.5 w-3.5 text-ed-red" />
-                        {entry.number}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {group.email && (
-                <div className="mt-4 flex items-center gap-2 border-t border-ed-rule pt-4 text-xs text-ed-ink-2">
-                  <Mail className="h-3.5 w-3.5 text-ed-navy" />
-                  <a
-                    href={`mailto:${group.email}`}
-                    className="font-mono text-ed-navy underline"
-                  >
-                    {group.email}
-                  </a>
-                </div>
-              )}
-            </article>
-          ))}
+        <div className="overflow-x-auto border border-ed-rule border-t-4 border-t-ed-red bg-ed-paper">
+          <table className="w-full min-w-[720px] border-collapse text-left">
+            <thead>
+              <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
+                <th className="w-40 px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-red-ink">
+                  Category
+                </th>
+                <th className="w-[26%] px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                  Agency
+                </th>
+                <th className="px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                  Desk / Station
+                </th>
+                <th className="w-56 px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                  Emergency Number
+                </th>
+                <th className="w-48 px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                  Email
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-ed-rule bg-ed-red/5">
+                <td className="px-4 py-3 font-mono text-xs font-bold uppercase text-ed-red">
+                  National
+                </td>
+                <td className="px-4 py-3 font-display text-sm font-bold text-ed-ink">
+                  National Emergency Hotline
+                </td>
+                <td className="px-4 py-3 text-xs text-ed-ink-2">
+                  All Emergencies (Police, Fire, Medical, Rescue)
+                </td>
+                <td className="px-4 py-3 font-mono text-sm font-bold text-ed-red">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Phone className="h-3.5 w-3.5" />
+                    911
+                  </span>
+                </td>
+                <td className="px-4 py-3 font-mono text-xs text-ed-ink-4">—</td>
+              </tr>
+              {emergencyRows.map(row => (
+                <tr
+                  key={`${row.agency}-${row.label}`}
+                  className="border-b border-ed-rule transition-colors hover:bg-ed-paper-2/60"
+                >
+                  <td className="px-4 py-3 align-top">
+                    <span className="inline-block border border-ed-red/30 bg-ed-red/5 px-2 py-0.5 font-mono text-[11px] font-semibold text-ed-red-ink">
+                      {row.category}
+                    </span>
+                  </td>
+                  <td className="px-4 py-3 align-top font-display text-sm font-bold text-ed-ink">
+                    {row.agency}
+                  </td>
+                  <td className="px-4 py-3 align-top text-xs text-ed-ink-2">
+                    {row.label}
+                  </td>
+                  <td className="px-4 py-3 align-top font-mono text-sm font-semibold text-ed-ink">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Phone className="h-3.5 w-3.5 shrink-0 text-ed-red" />
+                      {row.number}
+                    </span>
+                  </td>
+                  <td className="px-4 py-3 align-top text-xs">
+                    {row.email ? (
+                      <a
+                        href={`mailto:${row.email}`}
+                        className="inline-flex items-center gap-1 font-mono text-[11px] text-ed-navy underline break-all"
+                      >
+                        <Mail className="h-3 w-3 shrink-0" />
+                        {row.email}
+                      </a>
+                    ) : (
+                      <span className="text-ed-ink-4">—</span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </Section>
 
@@ -122,80 +194,105 @@ export default function Contacts() {
         <SectionHeader
           index="02"
           label="City Government Offices"
-          title="Butuan City Hall & Official Channels"
-          description="For permits, civil registry, tax payments, and non-emergency city services."
+          title="Butuan City Hall & Verified Portals"
+          description="For permits, civil registry, tax payments, and non-emergency city services (Mon–Fri, 8:00 AM – 5:00 PM)."
         />
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          <div className="border border-ed-rule bg-ed-paper p-6">
-            <div className="flex items-center gap-2 text-ed-navy">
-              <Building2 className="h-5 w-5" />
-              <span className="eyebrow">City Hall Complex</span>
-            </div>
-            <h3 className="mt-3 font-display text-2xl font-bold text-ed-ink">
-              Office of the City Mayor &amp; City Hall
-            </h3>
-            <div className="mt-4 space-y-3 text-sm text-ed-ink-2">
-              <div className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-ed-navy" />
-                <span>{cityProfile.cityHallAddress}</span>
-              </div>
-              {cityHallGroup?.numbers.map(n => (
-                <div key={n.label} className="flex items-center gap-2.5">
-                  <Phone className="h-4 w-4 shrink-0 text-ed-navy" />
-                  <span>
-                    <strong className="text-ed-ink">{n.label}:</strong>{' '}
-                    <span className="font-mono">{n.number}</span>
+        <div className="mb-6 overflow-x-auto border border-ed-rule bg-ed-paper">
+          <table className="w-full min-w-[640px] border-collapse text-left">
+            <thead>
+              <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
+                <th className="w-[30%] px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                  City Hall Desk / Detail
+                </th>
+                <th className="px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                  Information
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-ed-rule">
+                <td className="px-4 py-3 font-display text-sm font-bold text-ed-ink">
+                  City Hall Complex Address
+                </td>
+                <td className="px-4 py-3 text-sm text-ed-ink-2">
+                  <span className="inline-flex items-start gap-2">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-ed-navy" />
+                    <span>{cityProfile.cityHallAddress}</span>
                   </span>
-                </div>
+                </td>
+              </tr>
+              {cityHallGroup?.numbers.map(n => (
+                <tr key={n.label} className="border-b border-ed-rule">
+                  <td className="px-4 py-3 font-display text-sm font-bold text-ed-ink">
+                    {n.label}
+                  </td>
+                  <td className="px-4 py-3 font-mono text-sm font-semibold text-ed-ink">
+                    <span className="inline-flex items-center gap-2">
+                      <Phone className="h-3.5 w-3.5 text-ed-navy" />
+                      {n.number}
+                    </span>
+                  </td>
+                </tr>
               ))}
-              <p className="pt-2 text-xs text-ed-ink-4">
-                Office Hours: Monday to Friday, 8:00 AM – 5:00 PM (excluding
-                national and local holidays).
-              </p>
-            </div>
-          </div>
+              <tr className="border-b border-ed-rule">
+                <td className="px-4 py-3 font-display text-sm font-bold text-ed-ink">
+                  Regular Office Hours
+                </td>
+                <td className="px-4 py-3 text-sm text-ed-ink-2">
+                  Monday to Friday, 8:00 AM – 5:00 PM (excluding national and
+                  local holidays)
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-          <div className="border border-ed-rule bg-ed-paper p-6">
-            <span className="eyebrow text-ed-navy">Official LGU Websites</span>
-            <h3 className="mt-3 font-display text-2xl font-bold text-ed-ink">
-              Verified Digital Portals
-            </h3>
-            <ul className="mt-4 divide-y divide-ed-rule">
-              {[
-                {
-                  name: 'City Government of Butuan Official Portal',
-                  href: cityProfile.officialWebsite,
-                },
-                {
-                  name: 'Sangguniang Panlungsod ng Butuan (Ordinances)',
-                  href: cityProfile.spWebsite,
-                },
-                {
-                  name: 'BetterLGU Directory — BetterGov.ph',
-                  href: 'https://lgu.bettergov.ph',
-                },
-                {
-                  name: 'Freedom of Information Philippines (eFOI)',
-                  href: 'https://www.foi.gov.ph',
-                },
-              ].map(item => (
-                <li key={item.href} className="py-3">
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between gap-2 text-sm font-semibold text-ed-navy no-underline hover:underline"
-                  >
-                    <span>{item.name}</span>
-                    <ExternalLink className="h-4 w-4 shrink-0" />
-                  </a>
-                </li>
+        <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+          <table className="w-full min-w-[640px] border-collapse text-left">
+            <thead>
+              <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
+                <th className="w-[38%] px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                  Official Digital Portal
+                </th>
+                <th className="px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                  Coverage
+                </th>
+                <th className="w-28 px-4 py-3 text-right font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                  Open
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {officialPortals.map(item => (
+                <tr
+                  key={item.href}
+                  className="border-b border-ed-rule transition-colors hover:bg-ed-paper-2/60"
+                >
+                  <td className="px-4 py-3 font-display text-sm font-bold text-ed-ink">
+                    {item.name}
+                  </td>
+                  <td className="px-4 py-3 text-xs text-ed-ink-2">
+                    {item.scope}
+                  </td>
+                  <td className="px-4 py-3 text-right">
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 whitespace-nowrap font-mono text-xs font-semibold text-ed-navy no-underline hover:underline"
+                    >
+                      Visit
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  </td>
+                </tr>
               ))}
-            </ul>
-          </div>
+            </tbody>
+          </table>
         </div>
       </Section>
+
       <Section>
         <SectionHeader
           index="03"
@@ -204,70 +301,111 @@ export default function Contacts() {
           description="Direct barangay-accessible satellite offices from Pages 1538–1540 of the 2026 Citizen’s Charter."
         />
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {[
-            ...(charterOffices.chd.satellites ?? []),
-            ...(charterOffices.cswdd.satellites ?? []),
-          ].map(sat => (
-            <div
-              key={sat.name}
-              className="border border-ed-rule bg-ed-paper p-5"
-            >
-              <div className="flex items-center gap-2 text-ed-navy">
-                <HeartPulse className="h-4 w-4" />
-                <span className="eyebrow text-[10px]">Satellite Office</span>
-              </div>
-              <h3 className="mt-2 font-display text-base font-bold text-ed-ink">
-                {sat.name}
-              </h3>
-              <p className="mt-1.5 text-xs text-ed-ink-2">{sat.address}</p>
-              {sat.contact && (
-                <p className="mt-2 font-mono text-xs font-semibold text-ed-ink">
-                  {sat.contact}
-                </p>
-              )}
-              {sat.email && (
-                <a
-                  href={`mailto:${sat.email}`}
-                  className="mt-2 inline-block font-mono text-xs text-ed-navy underline"
+        <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+          <table className="w-full min-w-[740px] border-collapse text-left">
+            <thead>
+              <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
+                <th className="w-[26%] px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                  Satellite Office
+                </th>
+                <th className="w-48 px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                  Parent Office
+                </th>
+                <th className="px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                  Address
+                </th>
+                <th className="w-52 px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                  Contact &amp; Email
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {satellites.map(sat => (
+                <tr
+                  key={sat.name}
+                  className="border-b border-ed-rule transition-colors hover:bg-ed-paper-2/60"
                 >
-                  {sat.email}
-                </a>
-              )}
-            </div>
-          ))}
+                  <td className="px-4 py-3 align-top font-display text-sm font-bold text-ed-ink">
+                    {sat.name}
+                  </td>
+                  <td className="px-4 py-3 align-top font-mono text-[11px] text-ed-navy">
+                    {sat.parent}
+                  </td>
+                  <td className="px-4 py-3 align-top text-xs text-ed-ink-2">
+                    {sat.address}
+                  </td>
+                  <td className="px-4 py-3 align-top text-xs">
+                    {sat.contact && (
+                      <div className="font-mono font-semibold text-ed-ink">
+                        {sat.contact}
+                      </div>
+                    )}
+                    {sat.email && (
+                      <a
+                        href={`mailto:${sat.email}`}
+                        className="mt-0.5 inline-block font-mono text-[11px] text-ed-navy underline break-all"
+                      >
+                        {sat.email}
+                      </a>
+                    )}
+                    {!sat.contact && !sat.email && (
+                      <span className="text-ed-ink-4">Walk-in desk</span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
 
-        <div className="mt-8 border border-ed-rule bg-ed-paper-2 p-6 md:p-8">
-          <div className="flex items-center gap-2 text-ed-navy">
+        <div className="mt-10">
+          <div className="mb-4 flex items-center gap-2 text-ed-navy">
             <MessageSquareWarning className="h-5 w-5" />
             <span className="eyebrow">
               Citizen’s Charter Feedback &amp; Complaints (ARTA / RA 11032)
             </span>
           </div>
-          <h3 className="mt-2 font-display text-2xl font-bold text-ed-ink">
-            File Feedback or Report Service Delays
-          </h3>
-          <p className="mt-2 max-w-[760px] text-sm leading-relaxed text-ed-ink-2">
+          <p className="mb-4 max-w-[780px] text-sm leading-relaxed text-ed-ink-2">
             {feedbackMechanism.howToSendFeedback}{' '}
             {feedbackMechanism.processingSla}
           </p>
-          <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
-            {feedbackMechanism.nationalHotlines.map(item => (
-              <div
-                key={item.agency}
-                className="border border-ed-rule bg-ed-paper p-4"
-              >
-                <p className="eyebrow text-[10px] text-ed-navy">
-                  {item.agency}
-                </p>
-                <p className="mt-1 font-mono text-sm font-bold text-ed-ink">
-                  {item.contact}
-                </p>
-                <p className="mt-1 text-xs text-ed-ink-2">{item.detail}</p>
-              </div>
-            ))}
+
+          <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+            <table className="w-full min-w-[640px] border-collapse text-left">
+              <thead>
+                <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
+                  <th className="w-[32%] px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                    Feedback / Complaints Agency
+                  </th>
+                  <th className="w-56 px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                    Hotline / Channel
+                  </th>
+                  <th className="px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                    Coverage
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {feedbackMechanism.nationalHotlines.map(item => (
+                  <tr
+                    key={item.agency}
+                    className="border-b border-ed-rule transition-colors hover:bg-ed-paper-2/60"
+                  >
+                    <td className="px-4 py-3 font-display text-sm font-bold text-ed-ink">
+                      {item.agency}
+                    </td>
+                    <td className="px-4 py-3 font-mono text-xs font-bold text-ed-navy">
+                      {item.contact}
+                    </td>
+                    <td className="px-4 py-3 text-xs text-ed-ink-2">
+                      {item.detail}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
+
           <div className="mt-6">
             <Link
               to="/offices"

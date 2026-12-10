@@ -1,57 +1,91 @@
-import LinkCard from '../ui/LinkCard';
+import { Link } from 'react-router';
+import { ArrowRight } from 'lucide-react';
 import type { Subcategory } from '../../data/yamlLoader';
 
 interface PageListProps {
   pages: Subcategory[];
   layout?: 'list' | 'grid';
-  /** Base path for links; pages render as static cards when omitted. */
+  /** Base path for links; pages render as static rows when omitted. */
   basePath?: string;
-  /** Mono label shown above each title, e.g. the parent category. */
+  /** Mono label shown as category column when provided. */
   eyebrow?: string;
 }
 
 export default function PageList({
   pages,
-  layout = 'list',
   basePath,
   eyebrow,
 }: PageListProps) {
   return (
-    <div
-      className={
-        layout === 'grid'
-          ? 'grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3'
-          : 'grid grid-cols-1 gap-4'
-      }
-    >
-      {pages.map((page, i) =>
-        basePath && page.slug ? (
-          <LinkCard
-            key={page.slug}
-            to={`${basePath}/${page.slug}`}
-            eyebrow={eyebrow}
-            title={page.name}
-            description={page.description}
-          />
-        ) : (
-          <div
-            key={page.slug ?? i}
-            className="border border-ed-rule bg-ed-paper p-6"
-          >
-            {eyebrow && <span className="eyebrow text-ed-navy">{eyebrow}</span>}
-            <h3
-              className={`font-display text-xl font-semibold text-ed-ink ${eyebrow ? 'mt-3' : ''}`}
-            >
-              {page.name}
-            </h3>
-            {page.description && (
-              <p className="mt-2 max-w-[620px] text-[15px] leading-relaxed text-ed-ink-2">
-                {page.description}
-              </p>
+    <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+      <table className="w-full min-w-[600px] border-collapse text-left">
+        <thead>
+          <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
+            {eyebrow && (
+              <th className="w-40 px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                Category
+              </th>
             )}
-          </div>
-        )
-      )}
+            <th className="w-[32%] px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+              Topic / Guide
+            </th>
+            <th className="px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+              Description
+            </th>
+            {basePath && (
+              <th className="w-24 px-4 py-3 text-right font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                Open
+              </th>
+            )}
+          </tr>
+        </thead>
+        <tbody>
+          {pages.map((page, i) => (
+            <tr
+              key={page.slug ?? i}
+              className="border-b border-ed-rule transition-colors hover:bg-ed-paper-2/60"
+            >
+              {eyebrow && (
+                <td className="px-4 py-3.5 align-top font-mono text-[11px] font-semibold text-ed-navy">
+                  {eyebrow}
+                </td>
+              )}
+              <td className="px-4 py-3.5 align-top">
+                {basePath && page.slug ? (
+                  <Link
+                    to={`${basePath}/${page.slug}`}
+                    className="font-display text-base font-bold text-ed-ink no-underline hover:text-ed-navy hover:underline"
+                  >
+                    {page.name}
+                  </Link>
+                ) : (
+                  <span className="font-display text-base font-bold text-ed-ink">
+                    {page.name}
+                  </span>
+                )}
+              </td>
+              <td className="px-4 py-3.5 align-top text-sm leading-relaxed text-ed-ink-2">
+                {page.description || '—'}
+              </td>
+              {basePath && (
+                <td className="px-4 py-3.5 align-top text-right">
+                  {page.slug ? (
+                    <Link
+                      to={`${basePath}/${page.slug}`}
+                      className="inline-flex items-center gap-1 whitespace-nowrap font-mono text-xs font-semibold text-ed-navy no-underline hover:underline"
+                    >
+                      Open
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  ) : (
+                    <span className="text-ed-ink-4">—</span>
+                  )}
+                </td>
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }

@@ -58,7 +58,7 @@ export default function Projects() {
             Public Projects in Butuan City
           </h1>
           <p className="mt-4 max-w-[760px] text-lg leading-relaxed text-ed-ink-2 max-md:text-base">
-            Overview of major local development projects and national
+            Tabular tracker of major local development projects and national
             convergence works implemented by the City Government of Butuan,
             DPWH Region XIII, and the Butuan City District Engineering Office.
           </p>
@@ -66,17 +66,17 @@ export default function Projects() {
       </section>
 
       <Section>
-        <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap gap-2">
+        <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-wrap gap-1.5">
             {SECTORS.map(sector => (
               <button
                 key={sector}
                 type="button"
                 onClick={() => setSelectedSector(sector)}
-                className={`border px-3.5 py-2 text-xs font-semibold transition-colors ${
+                className={`border px-3 py-1.5 font-mono text-xs font-semibold transition-colors ${
                   selectedSector === sector
                     ? 'border-ed-navy bg-ed-navy text-white'
-                    : 'border-ed-rule bg-ed-paper text-ed-ink-2 hover:border-ed-navy hover:text-ed-navy'
+                    : 'border-ed-rule-strong bg-ed-paper text-ed-ink-2 hover:border-ed-navy hover:text-ed-navy'
                 }`}
               >
                 {sector}
@@ -97,52 +97,88 @@ export default function Projects() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {filtered.map(project => (
-            <article
-              key={project.id}
-              className="flex flex-col justify-between border border-ed-rule bg-ed-paper p-6"
-            >
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="eyebrow text-ed-navy">{project.sector}</span>
-                  <span className="border border-ed-rule bg-ed-paper-2 px-2.5 py-0.5 font-mono text-[11px] text-ed-ink-2">
-                    {project.status} · {project.fiscalCycle}
-                  </span>
-                </div>
-                <h2 className="mt-3 font-display text-xl font-bold leading-snug text-ed-ink">
-                  {project.title}
-                </h2>
-                <p className="mt-3 text-[15px] leading-relaxed text-ed-ink-2">
-                  {project.summary}
-                </p>
-              </div>
+        <p className="mb-3 font-mono text-xs text-ed-ink-4">
+          Showing {filtered.length} of {publicProjects.length} projects
+        </p>
 
-              <div className="mt-6 space-y-2 border-t border-ed-rule pt-4 text-xs text-ed-ink-3">
-                <div className="flex items-start gap-2">
-                  <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ed-navy" />
-                  <span>{project.location}</span>
-                </div>
-                <p>
-                  <strong className="text-ed-ink">Implementing Agency:</strong>{' '}
-                  {project.implementingAgency}
-                </p>
-                <p className="font-mono text-[11px] text-ed-ink-4">
-                  Source: {project.source}
-                </p>
-              </div>
-            </article>
-          ))}
+        <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+          <table className="w-full min-w-[840px] border-collapse text-left">
+            <thead>
+              <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
+                <th className="w-[36%] px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                  Project &amp; Scope
+                </th>
+                <th className="w-40 px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                  Sector
+                </th>
+                <th className="w-48 px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                  Location
+                </th>
+                <th className="w-48 px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                  Implementing Agency
+                </th>
+                <th className="w-36 px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                  Status / Cycle
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {filtered.map(project => (
+                <tr
+                  key={project.id}
+                  className="border-b border-ed-rule transition-colors hover:bg-ed-paper-2/60"
+                >
+                  <td className="px-4 py-3.5 align-top">
+                    <p className="font-display text-base font-bold leading-snug text-ed-ink">
+                      {project.title}
+                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-ed-ink-2">
+                      {project.summary}
+                    </p>
+                    <p className="mt-1.5 font-mono text-[10px] text-ed-ink-4">
+                      Source: {project.source}
+                    </p>
+                  </td>
+                  <td className="px-4 py-3.5 align-top">
+                    <span className="inline-block border border-ed-rule bg-ed-paper-2 px-2 py-0.5 font-mono text-[11px] font-semibold text-ed-navy">
+                      {project.sector}
+                    </span>
+                  </td>
+                  <td className="px-4 py-3.5 align-top text-xs text-ed-ink-2">
+                    <span className="inline-flex items-start gap-1.5">
+                      <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ed-navy" />
+                      <span>{project.location}</span>
+                    </span>
+                  </td>
+                  <td className="px-4 py-3.5 align-top text-xs font-medium text-ed-ink">
+                    {project.implementingAgency}
+                  </td>
+                  <td className="px-4 py-3.5 align-top font-mono text-xs">
+                    <span className="inline-block border border-ed-navy/30 bg-ed-navy-tint px-2 py-0.5 text-[11px] font-semibold text-ed-navy">
+                      {project.status}
+                    </span>
+                    <div className="mt-1 text-[11px] text-ed-ink-4">
+                      {project.fiscalCycle}
+                    </div>
+                  </td>
+                </tr>
+              ))}
+              {filtered.length === 0 && (
+                <tr>
+                  <td
+                    colSpan={5}
+                    className="px-4 py-8 text-center text-sm text-ed-ink-2"
+                  >
+                    No projects match your current filter. Try clearing the
+                    search box or choosing &ldquo;All&rdquo;.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
         </div>
 
-        {filtered.length === 0 && (
-          <div className="border border-ed-rule bg-ed-paper-2 p-8 text-center text-sm text-ed-ink-2">
-            No projects match your current filter. Try clearing the search box
-            or choosing &ldquo;All&rdquo;.
-          </div>
-        )}
-
-        <div className="mt-10 flex flex-wrap gap-4 border-t border-ed-rule pt-8">
+        <div className="mt-8 flex flex-wrap gap-3">
           <a
             href="https://www.dpwh.gov.ph"
             target="_blank"

@@ -1,15 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
-import {
-  ArrowRight,
-  Building2,
-  ClipboardList,
-  Mail,
-  MapPin,
-  Phone,
-  Search,
-  X,
-} from 'lucide-react';
+import { ArrowRight, Mail, Search, X } from 'lucide-react';
 import SEO from '../components/SEO';
 import Container from '../components/ui/Container';
 import Section from '../components/ui/Section';
@@ -74,11 +65,10 @@ export default function Offices() {
         description="Browse all 29 City Government of Butuan departments and offices, their exact floor/location, emails, phone numbers, satellite health centers, and corresponding 2026 Citizen’s Charter services."
       />
 
-      {/* Editorial Header */}
-      <section className="bg-ed-navy-2 py-12 text-white md:py-16">
+      <section className="bg-ed-navy-2 py-10 text-white md:py-14">
         <Container>
           <Breadcrumbs
-            className="mb-6 text-white/80 [&_a]:text-white/85 [&_span]:text-white"
+            className="mb-5 text-white/80 [&_a]:text-white/85 [&_span]:text-white"
             items={[
               { label: 'Home', href: '/' },
               { label: 'City Offices', href: '/offices' },
@@ -88,17 +78,16 @@ export default function Offices() {
             <p className="eyebrow text-white/80">
               City Government of Butuan · 29 Departments &amp; Satellite Offices
             </p>
-            <h1 className="mt-3 font-display text-[clamp(32px,5vw,56px)] font-bold leading-[1.04] tracking-[-0.02em] text-white">
+            <h1 className="mt-3 font-display text-[clamp(30px,5vw,52px)] font-bold leading-[1.05] tracking-[-0.02em] text-white">
               City Offices &amp; Their Services
             </h1>
-            <p className="mt-4 max-w-[740px] text-base leading-relaxed text-white/85 md:text-lg">
-              Select any Butuan City Hall office or hospital unit to see its
-              location, official email, contact numbers, satellite offices, and
-              all corresponding 2026 Citizen’s Charter services.
+            <p className="mt-3 max-w-[740px] text-base leading-relaxed text-white/85">
+              Select any Butuan City Hall office to view its location, official
+              email, contact numbers, satellite offices, and all corresponding
+              2026 Citizen’s Charter services.
             </p>
 
-            {/* Search by office OR by service */}
-            <div className="mt-7 max-w-[640px]">
+            <div className="mt-6 max-w-[640px]">
               <label htmlFor="office-search" className="sr-only">
                 Search city offices or services
               </label>
@@ -110,7 +99,7 @@ export default function Offices() {
                   value={query}
                   onChange={e => setQuery(e.target.value)}
                   placeholder="Search office name, acronym (CBPLD, CCRD, CHD), or service…"
-                  className="w-full bg-white py-3.5 pr-11 pl-12 text-base text-ed-ink shadow-sm placeholder:text-ed-ink-4 focus:outline-none"
+                  className="w-full bg-white py-3 pr-11 pl-12 text-sm text-ed-ink shadow-sm placeholder:text-ed-ink-4 focus:outline-none md:text-base"
                 />
                 {query && (
                   <button
@@ -128,16 +117,16 @@ export default function Offices() {
         </Container>
       </section>
 
-      <Section>
-        {/* Topic filter chips */}
-        <div className="mb-8 flex flex-wrap gap-2 border-b border-ed-rule pb-5">
+      <Section className="py-8 md:py-10">
+        {/* Compact Topic Filter Chips */}
+        <div className="mb-5 flex flex-wrap gap-1.5 border-b border-ed-rule pb-4">
           <button
             type="button"
             onClick={() => setSelectedTopic('All')}
-            className={`border px-3 py-1.5 text-xs font-semibold transition-colors ${
+            className={`border px-2.5 py-1 text-xs font-semibold transition-colors ${
               selectedTopic === 'All'
                 ? 'border-ed-navy bg-ed-navy text-white'
-                : 'border-ed-rule bg-ed-paper text-ed-ink-2 hover:border-ed-navy hover:text-ed-navy'
+                : 'border-ed-rule bg-ed-paper text-ed-ink-2 hover:border-ed-navy'
             }`}
           >
             All Offices ({data?.totalDepartments ?? 29})
@@ -149,10 +138,10 @@ export default function Offices() {
               onClick={() =>
                 setSelectedTopic(selectedTopic === t.id ? 'All' : t.id)
               }
-              className={`border px-3 py-1.5 text-xs font-semibold transition-colors ${
+              className={`border px-2.5 py-1 text-xs font-medium transition-colors ${
                 selectedTopic === t.id
                   ? 'border-ed-navy bg-ed-navy text-white'
-                  : 'border-ed-rule bg-ed-paper text-ed-ink-2 hover:border-ed-navy hover:text-ed-navy'
+                  : 'border-ed-rule bg-ed-paper text-ed-ink-2 hover:border-ed-navy'
               }`}
             >
               {t.label}
@@ -161,8 +150,8 @@ export default function Offices() {
         </div>
 
         {loading && (
-          <div className="border border-ed-rule bg-ed-paper-2 p-10 text-center text-sm text-ed-ink-2">
-            Loading all 29 City Offices and their corresponding services…
+          <div className="border border-ed-rule bg-ed-paper-2 p-8 text-center text-sm text-ed-ink-2">
+            Loading all 29 City Offices…
           </div>
         )}
 
@@ -174,124 +163,125 @@ export default function Offices() {
 
         {!loading && !error && data && (
           <>
-            <p className="mb-5 font-mono text-xs text-ed-ink-4">
+            <p className="mb-3 font-mono text-xs text-ed-ink-4">
               Showing <strong>{filteredDepartments.length}</strong> of{' '}
               {data.totalDepartments} City Offices
             </p>
 
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {filteredDepartments.map(dept => {
-                const contact = charterOffices[dept.slug];
-                const deptServices = servicesByDept.get(dept.slug) || [];
-                const previewServices = deptServices
-                  .filter(s => s.scope === 'external')
-                  .slice(0, 3);
-                const fallbackPreview =
-                  previewServices.length > 0
-                    ? previewServices
-                    : deptServices.slice(0, 3);
+            <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+              <table className="w-full min-w-[860px] border-collapse text-left text-sm">
+                <thead>
+                  <tr className="border-b border-ed-ink bg-ed-paper-2 font-mono text-[11px] uppercase tracking-wider text-ed-ink-3">
+                    <th className="w-24 px-4 py-3 font-semibold">Code</th>
+                    <th className="px-3 py-3 font-semibold">
+                      Office &amp; Sample Services
+                    </th>
+                    <th className="w-60 px-3 py-3 font-semibold">Location</th>
+                    <th className="w-56 px-3 py-3 font-semibold">
+                      Email &amp; Phone
+                    </th>
+                    <th className="w-28 px-3 py-3 text-center font-semibold">
+                      Services
+                    </th>
+                    <th className="w-28 px-4 py-3 text-right font-semibold">
+                      Open
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-ed-rule">
+                  {filteredDepartments.map(dept => {
+                    const contact = charterOffices[dept.slug];
+                    const deptServices = servicesByDept.get(dept.slug) || [];
+                    const sample = (
+                      deptServices.filter(s => s.scope === 'external').length > 0
+                        ? deptServices.filter(s => s.scope === 'external')
+                        : deptServices
+                    ).slice(0, 2);
 
-                return (
-                  <article
-                    key={dept.slug}
-                    className="flex flex-col justify-between border border-ed-rule bg-ed-paper transition-colors hover:border-ed-navy"
-                  >
-                    <div className="p-5">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="bg-ed-navy-tint px-2 py-0.5 font-mono text-[11px] font-bold text-ed-navy">
-                          {dept.acronym}
-                        </span>
-                        <span className="font-mono text-[11px] text-ed-ink-4">
-                          {dept.externalCount} public
-                          {dept.internalCount > 0
-                            ? ` · ${dept.internalCount} internal`
-                            : ''}
-                        </span>
-                      </div>
-
-                      <Link
-                        to={`/offices/${dept.slug}`}
-                        className="mt-2.5 block font-display text-lg font-bold leading-snug text-ed-ink no-underline hover:text-ed-navy"
+                    return (
+                      <tr
+                        key={dept.slug}
+                        className="transition-colors hover:bg-ed-paper-2/80"
                       >
-                        {dept.name}
-                      </Link>
-                      <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-ed-ink-4">
-                        {dept.topic}
-                      </p>
-
-                      {/* Contact Quick Info */}
-                      {contact && (
-                        <div className="mt-3 space-y-1.5 border-t border-ed-rule pt-3 text-xs text-ed-ink-2">
-                          <div className="flex items-start gap-2">
-                            <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ed-navy" />
-                            <span>{contact.address}</span>
-                          </div>
-                          {contact.email && (
-                            <div className="flex items-center gap-2">
-                              <Mail className="h-3.5 w-3.5 shrink-0 text-ed-navy" />
-                              <a
-                                href={`mailto:${contact.email}`}
-                                className="font-mono text-[11px] text-ed-navy underline"
-                              >
-                                {contact.email}
-                              </a>
-                            </div>
-                          )}
-                          {contact.phone && (
-                            <div className="flex items-start gap-2">
-                              <Phone className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ed-navy" />
-                              <span className="font-mono text-[11px] font-medium text-ed-ink">
-                                {contact.phone}
-                              </span>
-                            </div>
-                          )}
-                        </div>
-                      )}
-
-                      {/* Corresponding Services Preview */}
-                      {fallbackPreview.length > 0 && (
-                        <div className="mt-4 border-t border-ed-rule pt-3">
-                          <p className="eyebrow flex items-center gap-1 text-[10px] text-ed-ink-4">
-                            <ClipboardList className="h-3 w-3 text-ed-navy" />
-                            Sample Services
-                          </p>
-                          <ul className="mt-2 space-y-1.5">
-                            {fallbackPreview.map(svc => (
-                              <li key={svc.id}>
+                        <td className="px-4 py-3.5 align-top">
+                          <span className="inline-block bg-ed-navy-tint px-2 py-0.5 font-mono text-xs font-bold text-ed-navy">
+                            {dept.acronym}
+                          </span>
+                        </td>
+                        <td className="px-3 py-3.5 align-top">
+                          <Link
+                            to={`/offices/${dept.slug}`}
+                            className="font-display text-[15px] font-bold text-ed-ink no-underline hover:text-ed-navy hover:underline"
+                          >
+                            {dept.name}
+                          </Link>
+                          <span className="mt-0.5 block font-mono text-[10px] text-ed-ink-4">
+                            {dept.topic}
+                          </span>
+                          {sample.length > 0 && (
+                            <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-ed-ink-3">
+                              {sample.map(svc => (
                                 <Link
+                                  key={svc.id}
                                   to={`/charter/${svc.departmentSlug}/${svc.slug}`}
-                                  className="block truncate text-xs font-medium text-ed-ink-2 no-underline hover:text-ed-navy hover:underline"
-                                  title={svc.title}
+                                  className="max-w-[280px] truncate text-ed-ink-2 no-underline hover:text-ed-navy hover:underline"
                                 >
                                   • {svc.title}
                                 </Link>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="border-t border-ed-rule bg-ed-paper-2 px-5 py-3">
-                      <Link
-                        to={`/offices/${dept.slug}`}
-                        className="inline-flex w-full items-center justify-between text-xs font-semibold text-ed-navy no-underline hover:underline"
-                      >
-                        <span className="inline-flex items-center gap-1.5">
-                          <Building2 className="h-3.5 w-3.5" />
-                          View all {dept.totalCount} services &amp; office info
-                        </span>
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </Link>
-                    </div>
-                  </article>
-                );
-              })}
+                              ))}
+                            </div>
+                          )}
+                        </td>
+                        <td className="px-3 py-3.5 align-top text-xs leading-relaxed text-ed-ink-2">
+                          {contact?.address}
+                          {contact?.satellites && contact.satellites.length > 0 && (
+                            <span className="mt-1 block font-mono text-[10px] text-ed-navy">
+                              +{contact.satellites.length} satellite office
+                              {contact.satellites.length > 1 ? 's' : ''}
+                            </span>
+                          )}
+                        </td>
+                        <td className="px-3 py-3.5 align-top text-xs">
+                          {contact?.email && (
+                            <a
+                              href={`mailto:${contact.email}`}
+                              className="inline-flex items-center gap-1 font-mono text-ed-navy underline"
+                            >
+                              <Mail className="h-3 w-3 shrink-0" />
+                              {contact.email}
+                            </a>
+                          )}
+                          {contact?.phone && (
+                            <span className="mt-1 block font-mono text-[11px] text-ed-ink-3">
+                              {contact.phone}
+                            </span>
+                          )}
+                        </td>
+                        <td className="px-3 py-3.5 text-center align-top font-mono text-xs text-ed-ink">
+                          <strong>{dept.totalCount}</strong>
+                          <span className="block text-[10px] text-ed-ink-4">
+                            {dept.externalCount} public
+                          </span>
+                        </td>
+                        <td className="px-4 py-3.5 text-right align-top">
+                          <Link
+                            to={`/offices/${dept.slug}`}
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-ed-navy no-underline hover:underline"
+                          >
+                            Services
+                            <ArrowRight className="h-3.5 w-3.5" />
+                          </Link>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
             </div>
 
             {filteredDepartments.length === 0 && (
-              <div className="border border-ed-rule bg-ed-paper-2 p-10 text-center text-sm text-ed-ink-2">
-                No offices match &ldquo;{query}&rdquo;. Try clearing your filter.
+              <div className="mt-4 border border-ed-rule bg-ed-paper-2 p-8 text-center text-sm text-ed-ink-2">
+                No offices match &ldquo;{query}&rdquo;.
               </div>
             )}
           </>

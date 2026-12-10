@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ExternalLink, FileText, Search } from 'lucide-react';
+import { ExternalLink, Search } from 'lucide-react';
 import SEO from '../components/SEO';
 import Container from '../components/ui/Container';
 import Section from '../components/ui/Section';
@@ -57,25 +57,25 @@ export default function Ordinances() {
             City Ordinances &amp; Local Codes
           </h1>
           <p className="mt-4 max-w-[760px] text-lg leading-relaxed text-ed-ink-2 max-md:text-base">
-            Curated index of recent Sangguniang Panlungsod enactments and
-            codified municipal laws governing Butuan City. Full PDF copies and
-            session journals are hosted on the official SP portal.
+            Curated tabular index of recent Sangguniang Panlungsod enactments
+            and codified municipal laws governing Butuan City. Full PDF copies
+            and session journals are hosted on the official SP portal.
           </p>
         </Container>
       </section>
 
       <Section>
-        <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-wrap gap-2">
+        <div className="mb-5 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-wrap gap-1.5">
             {CATEGORIES.map(category => (
               <button
                 key={category}
                 type="button"
                 onClick={() => setSelectedCategory(category)}
-                className={`border px-3.5 py-2 text-xs font-semibold transition-colors ${
+                className={`border px-3 py-1.5 font-mono text-xs font-semibold transition-colors ${
                   selectedCategory === category
                     ? 'border-ed-navy bg-ed-navy text-white'
-                    : 'border-ed-rule bg-ed-paper text-ed-ink-2 hover:border-ed-navy hover:text-ed-navy'
+                    : 'border-ed-rule-strong bg-ed-paper text-ed-ink-2 hover:border-ed-navy hover:text-ed-navy'
                 }`}
               >
                 {category}
@@ -96,42 +96,78 @@ export default function Ordinances() {
           </div>
         </div>
 
-        <div className="divide-y divide-ed-rule border border-ed-rule bg-ed-paper">
-          {filtered.map(ord => (
-            <article
-              key={ord.title}
-              className="flex flex-col justify-between gap-4 p-6 md:flex-row md:items-start"
-            >
-              <div className="max-w-[760px]">
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className="eyebrow text-ed-navy">{ord.category}</span>
-                  <span className="font-mono text-xs text-ed-ink-4">
-                    {ord.number} · {ord.year}
-                  </span>
-                </div>
-                <h2 className="mt-2 font-display text-xl font-bold text-ed-ink">
-                  {ord.title}
-                </h2>
-                <p className="mt-2 text-[15px] leading-relaxed text-ed-ink-2">
-                  {ord.summary}
-                </p>
-                <p className="mt-3 font-mono text-xs text-ed-ink-4">
-                  {ord.term}
-                </p>
-              </div>
+        <p className="mb-3 font-mono text-xs text-ed-ink-4">
+          Showing {filtered.length} of {ordinancesList.length} records
+        </p>
 
-              <a
-                href={ord.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center gap-2 border border-ed-navy px-4 py-2.5 text-xs font-semibold text-ed-navy no-underline transition-colors hover:bg-ed-navy hover:text-white"
-              >
-                <FileText className="h-3.5 w-3.5" />
-                Official SP Archive
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
-            </article>
-          ))}
+        <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
+          <table className="w-full min-w-[760px] border-collapse text-left">
+            <thead>
+              <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
+                <th className="w-40 px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                  Reference / Year
+                </th>
+                <th className="px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                  Ordinance / Local Code &amp; Summary
+                </th>
+                <th className="w-40 px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                  Category
+                </th>
+                <th className="w-32 px-4 py-3 text-right font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                  Archive
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {filtered.map(ord => (
+                <tr
+                  key={ord.title}
+                  className="border-b border-ed-rule transition-colors hover:bg-ed-paper-2/60"
+                >
+                  <td className="px-4 py-3.5 align-top font-mono text-xs">
+                    <div className="font-semibold text-ed-ink">{ord.number}</div>
+                    <div className="mt-0.5 text-[11px] text-ed-ink-4">
+                      {ord.year} · {ord.term}
+                    </div>
+                  </td>
+                  <td className="px-4 py-3.5 align-top">
+                    <p className="font-display text-base font-bold leading-snug text-ed-ink">
+                      {ord.title}
+                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-ed-ink-2">
+                      {ord.summary}
+                    </p>
+                  </td>
+                  <td className="px-4 py-3.5 align-top">
+                    <span className="inline-block border border-ed-rule bg-ed-paper-2 px-2 py-0.5 font-mono text-[11px] font-semibold text-ed-navy">
+                      {ord.category}
+                    </span>
+                  </td>
+                  <td className="px-4 py-3.5 align-top text-right">
+                    <a
+                      href={ord.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 whitespace-nowrap font-mono text-xs font-semibold text-ed-navy no-underline hover:underline"
+                    >
+                      SP Portal
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  </td>
+                </tr>
+              ))}
+              {filtered.length === 0 && (
+                <tr>
+                  <td
+                    colSpan={4}
+                    className="px-4 py-8 text-center text-sm text-ed-ink-2"
+                  >
+                    No ordinances match &ldquo;{query}&rdquo;.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
         </div>
 
         <div className="mt-8 border border-ed-rule bg-ed-paper-2 p-6">
