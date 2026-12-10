@@ -279,11 +279,11 @@ export default function Butuan3DRouteMap({
   transferStopId,
   onSelectStop,
 }: Butuan3DRouteMapProps) {
-  const [is3D, setIs3D] = useState(true);
-  const [tilt, setTilt] = useState(44); // rotateX degrees
-  const [yaw, setYaw] = useState(-10); // rotateZ degrees
-  const [zoom, setZoom] = useState(1.06);
-  const [pan, setPan] = useState({ x: 0, y: -12 });
+  const [is3D, setIs3D] = useState(false);
+  const [tilt, setTilt] = useState(0); // rotateX degrees (0 = clean 2D top-down default)
+  const [yaw, setYaw] = useState(0); // rotateZ degrees
+  const [zoom, setZoom] = useState(1);
+  const [pan, setPan] = useState({ x: 0, y: 0 });
   const [hoveredStop, setHoveredStop] = useState<RouteStop | null>(null);
 
   const draggingRef = useRef<{
@@ -357,11 +357,17 @@ export default function Butuan3DRouteMap({
   };
 
   const resetCamera = () => {
-    setIs3D(true);
-    setTilt(44);
-    setYaw(-10);
-    setZoom(1.06);
-    setPan({ x: 0, y: -12 });
+    if (is3D) {
+      setTilt(44);
+      setYaw(-10);
+      setZoom(1.06);
+      setPan({ x: 0, y: -12 });
+    } else {
+      setTilt(0);
+      setYaw(0);
+      setZoom(1);
+      setPan({ x: 0, y: 0 });
+    }
   };
 
   const toggle3D = () => {
@@ -372,7 +378,11 @@ export default function Butuan3DRouteMap({
       setZoom(1);
       setPan({ x: 0, y: 0 });
     } else {
-      resetCamera();
+      setIs3D(true);
+      setTilt(44);
+      setYaw(-10);
+      setZoom(1.06);
+      setPan({ x: 0, y: -12 });
     }
   };
 
@@ -394,8 +404,8 @@ export default function Butuan3DRouteMap({
               : 'border-ed-rule-strong bg-white text-ed-ink hover:border-ed-navy'
           }`}
         >
-          {is3D ? <Box className="h-3.5 w-3.5" /> : <Layers className="h-3.5 w-3.5" />}
-          {is3D ? '3D Isometric' : '2D Top-Down'}
+          {is3D ? <Layers className="h-3.5 w-3.5" /> : <Box className="h-3.5 w-3.5" />}
+          {is3D ? 'Switch to 2D Map' : 'Try 3D Isometric View'}
         </button>
 
         <div className="inline-flex border border-ed-rule-strong bg-white shadow-sm">
@@ -482,7 +492,11 @@ export default function Butuan3DRouteMap({
       {/* Bottom-Right Compass / Interaction Hint */}
       <div className="pointer-events-none absolute right-3 bottom-3 z-20 hidden items-center gap-1.5 border border-ed-rule bg-white/90 px-2.5 py-1 font-mono text-[10px] text-ed-ink-3 md:flex">
         <Compass className="h-3.5 w-3.5 text-ed-navy" />
-        <span>Drag to pan · Shift+Drag to orbit · Click any stop</span>
+        <span>
+          {is3D
+            ? 'Drag to pan · Shift+Drag to orbit · Click any stop'
+            : 'Drag to pan · Click any landmark · Switch to 3D anytime'}
+        </span>
       </div>
 
       {/* Interactive 3D Perspective Stage */}
