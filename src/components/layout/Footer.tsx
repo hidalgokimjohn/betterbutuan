@@ -73,7 +73,10 @@ const Footer: React.FC = () => {
                           {link.label}
                         </a>
                       ) : (
-                        <Link to={link.href} className={linkClass}>
+                        <Link
+                          to={link.href}
+                          className={`${linkClass}${link.href === '/routes' ? ' italic' : ''}`}
+                        >
                           {link.label}
                         </Link>
                       )}

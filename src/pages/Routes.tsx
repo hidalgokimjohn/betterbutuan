@@ -172,8 +172,8 @@ export default function Routes() {
   return (
     <>
       <SEO
-        title="Butuan City PUJ (Multicab) Route Map & Commuter Guide"
-        description="Friendly interactive Butuan City PUJ (Multicab) commuter guide & 2D/3D route map based on City Ordinance No. 7194-2024 (LPTRP, October 2026 update). Plan direct and transfer rides across R1–R7 and R14."
+        title="Lugar lang! — Butuan City Commuter Route Map"
+        description="Lugar lang! — Friendly interactive Butuan City multicab (PUJ) commuter guide & 2D/3D route map based on City Ordinance No. 7194-2024 (LPTRP, October 2026 update)."
       />
 
       {/* Flat Band Navy Friendly Commuter Header */}
@@ -189,20 +189,20 @@ export default function Routes() {
             className="mb-5 text-white/80 [&_a]:text-white/85 [&_span]:text-white"
             items={[
               { label: 'Home', href: '/' },
-              { label: 'PUJ Commuter Routes', href: '/routes' },
+              { label: 'Lugar lang!', href: '/routes' },
             ]}
           />
           <div className="max-w-[820px]">
             <p className="eyebrow text-white/80">
-              City Ordinance No. 7194-2024 (LPTRP) · October 2026 Update
+              Butuan City Commuter Guide · Ordinance No. 7194-2024 (Oct 2026)
             </p>
-            <h1 className="mt-3 font-display text-[clamp(30px,5vw,54px)] font-bold leading-[1.04] tracking-[-0.02em] text-white">
-              Getting Around Butuan City by Multicab
+            <h1 className="mt-3 font-display text-[clamp(34px,5.5vw,58px)] font-bold italic leading-[1.04] tracking-[-0.02em] text-white">
+              Lugar lang!
             </h1>
             <p className="mt-4 max-w-[720px] text-base leading-relaxed text-white/85 md:text-lg">
-              First time in Butuan—or not sure which PUJ route passes your
+              First time in Butuan—or not sure which multicab passes your
               destination? Tell us where you’re starting and where you want to
-              go, and we’ll show you the exact multicab code (
+              go, and we’ll show you the exact route (
               <strong>R1–R7 &amp; R14</strong>) on the interactive map.
             </p>
           </div>

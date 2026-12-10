@@ -42,10 +42,10 @@ const transparencyCards = [
   },
   {
     to: '/routes',
-    eyebrow: '3D Map · R1–R7 & R14',
-    title: '3D PUJ Commuter Routes',
+    eyebrow: 'Commuter Map · R1–R7 & R14',
+    title: 'Lugar lang!',
     description:
-      'Interactive 3D multicab route map & trip planner (LPTRP Oct 2026) — find which route goes to City Hall, SM, Robinsons, CSU, Airport & BMC.',
+      'Interactive Butuan City multicab route map & trip planner (LPTRP Oct 2026) — find which route goes to City Hall, SM, Robinsons, CSU, Airport & BMC.',
     icon: <Bus className="h-6 w-6" />,
   },
   {
