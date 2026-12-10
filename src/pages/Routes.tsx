@@ -180,10 +180,20 @@ export default function Routes() {
       {/* Compact Band Navy Commuter Header */}
       <section className="relative overflow-hidden bg-ed-navy-2 py-5 text-white md:py-7">
         <img
+          src={`${import.meta.env.BASE_URL}images/tourism/magsaysay-bridge.jpg`}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center opacity-30"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#08286e]/95 via-[#0a44bd]/85 to-[#0a44bd]/50"
+        />
+        <img
           src={`${import.meta.env.BASE_URL}images/logos/butuan-city-seal-lg.png`}
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 right-[6%] hidden h-[180px] w-[180px] -translate-y-1/2 select-none object-contain opacity-[0.13] brightness-0 invert md:block lg:right-[11%] lg:h-[210px] lg:w-[210px] xl:right-[13%]"
+          className="pointer-events-none absolute top-1/2 right-[6%] hidden h-[170px] w-[170px] -translate-y-1/2 select-none object-contain opacity-[0.20] md:block lg:right-[11%] lg:h-[200px] lg:w-[200px] xl:right-[13%]"
         />
         <Container className="relative z-10">
           <Breadcrumbs

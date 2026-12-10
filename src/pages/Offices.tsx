@@ -67,8 +67,18 @@ export default function Offices() {
         description="Browse all 29 City Government of Butuan departments and offices, their exact floor/location, emails, phone numbers, satellite health centers, and corresponding 2026 Citizen’s Charter services."
       />
 
-      <section className="bg-ed-navy-2 py-5 text-white md:py-7">
-        <Container>
+      <section className="relative overflow-hidden bg-ed-navy-2 py-5 text-white md:py-7">
+        <img
+          src={`${import.meta.env.BASE_URL}images/tourism/city-hall-night.jpg`}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center opacity-30"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#08286e]/95 via-[#0a44bd]/85 to-[#0a44bd]/50"
+        />
+        <Container className="relative z-10">
           <Breadcrumbs
             className="mb-3 text-white/80 [&_a]:text-white/85 [&_span]:text-white"
             items={[
