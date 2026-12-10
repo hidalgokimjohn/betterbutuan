@@ -253,6 +253,53 @@
 }
 
 /* Clean A4/Letter paper printing for Citizen's Charter checklists */
+/* Leaflet editorial tooltip & barangay label styling */
+.butuan-leaflet-tooltip {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border: 1px solid var(--color-ed-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 4px 12px rgba(12, 27, 51, 0.14) !important;
+  color: var(--color-ed-ink) !important;
+  padding: 6px 10px !important;
+  font-family: var(--font-sans) !important;
+}
+
+.butuan-leaflet-tooltip::before {
+  display: none !important;
+}
+
+.butuan-brgy-label {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  pointer-events: none !important;
+}
+
+.butuan-brgy-label span {
+  display: inline-block;
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  color: #0c1b33;
+  text-shadow:
+    -1px -1px 0 #fff,
+    1px -1px 0 #fff,
+    -1px 1px 0 #fff,
+    1px 1px 0 #fff,
+    0 0 3px #fff;
+  transform: translate(-50%, -50%);
+}
+
+.butuan-brgy-label-selected span {
+  font-size: 11px;
+  color: #c8102e;
+}
+
+.leaflet-container {
+  font-family: var(--font-sans) !important;
+  z-index: 1;
+}
 @media print {
   @page {
     size: A4 portrait;

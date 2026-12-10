@@ -42,6 +42,10 @@ export default function Barangays() {
   const [error, setError] = useState<string | null>(null);
 
   const [selectedSlug, setSelectedSlug] = useState<string | null>('libertad');
+  const [flyRequest, setFlyRequest] = useState<{
+    slug: string;
+    nonce: number;
+  } | null>(null);
   const [metric, setMetric] = useState<ChoroplethMetric>('pop2024');
   const [bottomTab, setBottomTab] = useState<'barangays' | 'election2025'>(
     'barangays'
@@ -111,6 +115,7 @@ export default function Barangays() {
 
   const focusBarangayOnMap = (slug: string) => {
     setSelectedSlug(slug);
+    setFlyRequest({ slug, nonce: Date.now() });
     document
       .getElementById('barangay-map-section')
       ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -202,7 +207,9 @@ export default function Barangays() {
           <ButuanBarangayMap
             geo={geo}
             statsBySlug={statsBySlug}
+            allBarangays={dataset.barangays}
             selectedSlug={selectedSlug}
+            flyRequest={flyRequest}
             onSelect={setSelectedSlug}
             metric={metric}
             onMetricChange={setMetric}

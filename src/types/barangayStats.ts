@@ -81,4 +81,10 @@ export interface BarangayGeoCollection {
   features: BarangayGeoFeature[];
 }
 
-export type ChoroplethMetric = 'pop2024' | 'voters2025' | 'mayor2025' | 'growth';
+export type ChoroplethMetric =
+  | 'pop2024'
+  | 'density'
+  | 'growth'
+  | 'voters2025'
+  | 'mayor2025'
+  | 'turnout';
