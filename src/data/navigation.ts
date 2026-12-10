@@ -8,6 +8,10 @@ interface Category {
 
 export const mainNavigation: NavigationItem[] = [
   {
+    label: 'Charter',
+    href: '/charter',
+  },
+  {
     label: 'Services',
     href: '/services',
     children: (servicesData.categories as Category[]).map(category => ({
@@ -56,9 +60,11 @@ export const footerNavigation = {
     {
       title: 'Citizen Services',
       links: [
-        { label: 'All Services', href: '/services' },
+        { label: 'Citizen’s Charter 2026 (302)', href: '/charter' },
+        { label: '29 Offices & Contacts', href: '/charter?view=offices' },
+        { label: 'All Service Guides', href: '/services' },
         ...(servicesData.categories as Category[])
-          .slice(0, 4)
+          .slice(0, 3)
           .map(category => ({
             label: category.category,
             href: `/services/${category.slug}`,

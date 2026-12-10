@@ -1,6 +1,7 @@
 import {
   AlertTriangle,
   Building2,
+  ClipboardList,
   FileSpreadsheet,
   Hammer,
   MapPin,
@@ -18,11 +19,19 @@ import { cityProfile } from '../data/butuan';
 
 const transparencyCards = [
   {
+    to: '/charter',
+    eyebrow: '2026 Charter · 302 Services',
+    title: 'Citizen’s Charter 2026',
+    description:
+      'Search all 302 official Butuan City services across 29 departments—requirements checklists, fees, processing times, office floors, and emails.',
+    icon: <ClipboardList className="h-6 w-6" />,
+  },
+  {
     to: '/officials',
     eyebrow: '2025–2028 Term',
-    title: 'City Officials & Departments',
+    title: 'City Officials & 29 Departments',
     description:
-      'City Mayor Hon. Law Fortun, Vice Mayor Hon. Reyn Desiata, Rep. Joboy Aquino II, 17th Sangguniang Panlungsod councilors, and City Hall offices.',
+      'City Mayor Hon. Law Fortun, Vice Mayor Hon. Reyn Desiata, Rep. Joboy Aquino II, 17th Sangguniang Panlungsod councilors, and official office directory.',
     icon: <Users className="h-6 w-6" />,
   },
   {

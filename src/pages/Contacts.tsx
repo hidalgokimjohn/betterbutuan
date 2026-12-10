@@ -1,10 +1,21 @@
-import { AlertTriangle, Building2, ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
+import { Link } from 'react-router';
+import {
+  AlertTriangle,
+  Building2,
+  ExternalLink,
+  HeartPulse,
+  Mail,
+  MapPin,
+  MessageSquareWarning,
+  Phone,
+} from 'lucide-react';
 import SEO from '../components/SEO';
 import Container from '../components/ui/Container';
 import Section from '../components/ui/Section';
 import SectionHeader from '../components/ui/SectionHeader';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import { cityProfile, emergencyHotlines } from '../data/butuan';
+import { charterOffices, feedbackMechanism } from '../data/charterOffices';
 
 export default function Contacts() {
   const emergencyGroups = emergencyHotlines.filter(
@@ -182,6 +193,88 @@ export default function Contacts() {
                 </li>
               ))}
             </ul>
+          </div>
+        </div>
+      </Section>
+      <Section>
+        <SectionHeader
+          index="03"
+          label="2026 Charter Health & Social Satellites"
+          title="Main Health Centers, OSCA & PDAO"
+          description="Direct barangay-accessible satellite offices from Pages 1538–1540 of the 2026 Citizen’s Charter."
+        />
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            ...(charterOffices.chd.satellites ?? []),
+            ...(charterOffices.cswdd.satellites ?? []),
+          ].map(sat => (
+            <div
+              key={sat.name}
+              className="border border-ed-rule bg-ed-paper p-5"
+            >
+              <div className="flex items-center gap-2 text-ed-navy">
+                <HeartPulse className="h-4 w-4" />
+                <span className="eyebrow text-[10px]">Satellite Office</span>
+              </div>
+              <h3 className="mt-2 font-display text-base font-bold text-ed-ink">
+                {sat.name}
+              </h3>
+              <p className="mt-1.5 text-xs text-ed-ink-2">{sat.address}</p>
+              {sat.contact && (
+                <p className="mt-2 font-mono text-xs font-semibold text-ed-ink">
+                  {sat.contact}
+                </p>
+              )}
+              {sat.email && (
+                <a
+                  href={`mailto:${sat.email}`}
+                  className="mt-2 inline-block font-mono text-xs text-ed-navy underline"
+                >
+                  {sat.email}
+                </a>
+              )}
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-8 border border-ed-rule bg-ed-paper-2 p-6 md:p-8">
+          <div className="flex items-center gap-2 text-ed-navy">
+            <MessageSquareWarning className="h-5 w-5" />
+            <span className="eyebrow">
+              Citizen’s Charter Feedback &amp; Complaints (ARTA / RA 11032)
+            </span>
+          </div>
+          <h3 className="mt-2 font-display text-2xl font-bold text-ed-ink">
+            File Feedback or Report Service Delays
+          </h3>
+          <p className="mt-2 max-w-[760px] text-sm leading-relaxed text-ed-ink-2">
+            {feedbackMechanism.howToSendFeedback}{' '}
+            {feedbackMechanism.processingSla}
+          </p>
+          <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
+            {feedbackMechanism.nationalHotlines.map(item => (
+              <div
+                key={item.agency}
+                className="border border-ed-rule bg-ed-paper p-4"
+              >
+                <p className="eyebrow text-[10px] text-ed-navy">
+                  {item.agency}
+                </p>
+                <p className="mt-1 font-mono text-sm font-bold text-ed-ink">
+                  {item.contact}
+                </p>
+                <p className="mt-1 text-xs text-ed-ink-2">{item.detail}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-6">
+            <Link
+              to="/charter?view=offices"
+              className="inline-flex items-center gap-2 border border-ed-navy bg-ed-paper px-4 py-2.5 text-xs font-semibold text-ed-navy no-underline transition-colors hover:bg-ed-navy hover:text-white"
+            >
+              View All 29 City Offices &amp; Emails →
+            </Link>
           </div>
         </div>
       </Section>

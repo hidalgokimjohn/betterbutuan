@@ -4,6 +4,7 @@ import Container from '../components/ui/Container';
 import Section from '../components/ui/Section';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import { cityProfile } from '../data/butuan';
+import { charterVisionMission } from '../data/charterOffices';
 
 export default function About() {
   return (
@@ -83,6 +84,42 @@ export default function About() {
               Bisaya/Butuanon translations—via Pull Requests on GitHub.
             </p>
           </div>
+        </div>
+
+        <div className="mt-10 border border-ed-rule bg-ed-paper p-6 md:p-8">
+          <span className="eyebrow text-ed-navy">
+            {charterVisionMission.edition} · “{charterVisionMission.thrust}”
+          </span>
+          <h2 className="mt-2 font-display text-2xl font-bold text-ed-ink">
+            Butuan City Official Vision, Mission &amp; Five Sectoral Goals
+          </h2>
+          <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div className="border-l-4 border-ed-navy bg-ed-paper-2 p-4">
+              <h3 className="eyebrow text-ed-navy">Vision</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ed-ink">
+                {charterVisionMission.vision}
+              </p>
+            </div>
+            <div className="border-l-4 border-ed-navy bg-ed-paper-2 p-4">
+              <h3 className="eyebrow text-ed-navy">Mission</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ed-ink">
+                {charterVisionMission.mission}
+              </p>
+            </div>
+          </div>
+          <ol className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {charterVisionMission.sectoralGoals.map((goal, idx) => (
+              <li
+                key={goal}
+                className="border border-ed-rule bg-ed-paper-2 p-3.5 text-xs leading-relaxed text-ed-ink-2"
+              >
+                <span className="font-mono text-[11px] font-bold text-ed-navy">
+                  0{idx + 1}
+                </span>
+                <p className="mt-1 font-medium text-ed-ink">{goal}</p>
+              </li>
+            ))}
+          </ol>
         </div>
 
         <div className="mt-10 border border-ed-rule bg-ed-paper-2 p-6 md:p-8">

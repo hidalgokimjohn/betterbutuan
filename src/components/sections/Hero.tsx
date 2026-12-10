@@ -31,17 +31,23 @@ export default function Hero() {
 
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              to="/officials"
+              to="/charter"
               className="inline-flex items-center gap-2 bg-white px-5 py-3 text-sm font-semibold text-ed-navy-ink no-underline transition-colors hover:bg-ed-navy-tint"
             >
-              View City Officials
+              Browse 302 Citizen’s Charter Services
               <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              to="/officials"
+              className="inline-flex items-center gap-2 border border-white/40 px-5 py-3 text-sm font-semibold text-white no-underline transition-colors hover:border-white hover:bg-white/10"
+            >
+              City Officials &amp; Offices
             </Link>
             <Link
               to="/budget"
               className="inline-flex items-center gap-2 border border-white/40 px-5 py-3 text-sm font-semibold text-white no-underline transition-colors hover:border-white hover:bg-white/10"
             >
-              Explore FY 2026 Budget
+              FY 2026 Budget
             </Link>
             <Link
               to="/contacts"

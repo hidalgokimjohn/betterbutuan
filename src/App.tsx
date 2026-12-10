@@ -16,6 +16,8 @@ import Barangays from './pages/Barangays';
 import Contacts from './pages/Contacts';
 import About from './pages/About';
 import Accessibility from './pages/Accessibility';
+import Charter from './pages/Charter';
+import CharterService from './pages/CharterService';
 import { isMeilisearchEnabled } from './lib/meilisearch';
 import { BrowserRouter as Router, Routes, Route } from 'react-router';
 
@@ -29,6 +31,11 @@ function App() {
             <ScrollToTop />
             <Routes>
               <Route path="/" element={<Home />} />
+              <Route path="/charter" element={<Charter />} />
+              <Route
+                path="/charter/:deptSlug/:serviceSlug"
+                element={<CharterService />}
+              />
               <Route path="/officials" element={<Officials />} />
               <Route path="/budget" element={<Budget />} />
               <Route path="/projects" element={<Projects />} />

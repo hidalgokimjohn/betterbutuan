@@ -1,11 +1,22 @@
 import { useMemo, useState } from 'react';
-import { Building2, ExternalLink, MapPin, Phone, Search, Users } from 'lucide-react';
+import { Link } from 'react-router';
+import {
+  ArrowRight,
+  Building2,
+  ExternalLink,
+  Mail,
+  MapPin,
+  Phone,
+  Search,
+  Users,
+} from 'lucide-react';
 import SEO from '../components/SEO';
 import Container from '../components/ui/Container';
 import Section from '../components/ui/Section';
 import SectionHeader from '../components/ui/SectionHeader';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
-import { cityDepartments, cityOfficials, cityProfile } from '../data/butuan';
+import { cityOfficials, cityProfile } from '../data/butuan';
+import { charterOfficeList } from '../data/charterOffices';
 
 export default function Officials() {
   const [deptQuery, setDeptQuery] = useState('');
@@ -17,12 +28,14 @@ export default function Officials() {
 
   const filteredDepartments = useMemo(() => {
     const q = deptQuery.trim().toLowerCase();
-    if (!q) return cityDepartments;
-    return cityDepartments.filter(
+    if (!q) return charterOfficeList;
+    return charterOfficeList.filter(
       d =>
         d.name.toLowerCase().includes(q) ||
         d.acronym.toLowerCase().includes(q) ||
-        d.mandate.toLowerCase().includes(q)
+        d.address.toLowerCase().includes(q) ||
+        d.topic.toLowerCase().includes(q) ||
+        (d.email && d.email.toLowerCase().includes(q))
     );
   }, [deptQuery]);
 
@@ -151,9 +164,9 @@ export default function Officials() {
       <Section>
         <SectionHeader
           index="03"
-          label="City Hall Directory"
-          title="Key City Departments & Offices"
-          description="Core offices located primarily at the Butuan City Hall Complex, J.P. Rosales Avenue, Barangay Doongan."
+          label="2026 Citizen’s Charter Directory"
+          title="All 30 City Offices, Satellite Units & Contacts"
+          description="Official office locations, @butuan.gov.ph emails, contact numbers, and satellite health centers from the 2026 Citizen’s Charter."
         />
 
         <div className="mb-6 max-w-md">
@@ -167,7 +180,7 @@ export default function Officials() {
               type="search"
               value={deptQuery}
               onChange={e => setDeptQuery(e.target.value)}
-              placeholder="Search department, acronym, or service…"
+              placeholder="Search office, acronym, floor, or email…"
               className="w-full border border-ed-rule-strong bg-ed-paper py-2.5 pr-4 pl-10 text-sm text-ed-ink placeholder:text-ed-ink-4 focus:border-ed-navy focus:outline-none"
             />
           </div>
@@ -176,7 +189,7 @@ export default function Officials() {
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {filteredDepartments.map(dept => (
             <article
-              key={dept.acronym}
+              key={dept.slug}
               className="flex flex-col justify-between border border-ed-rule bg-ed-paper p-5"
             >
               <div>
@@ -187,22 +200,42 @@ export default function Officials() {
                 <h3 className="mt-2 font-display text-lg font-bold text-ed-ink">
                   {dept.name}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ed-ink-2">
-                  {dept.mandate}
+                <p className="mt-1 font-mono text-[11px] text-ed-ink-4">
+                  {dept.topic}
                 </p>
               </div>
-              <div className="mt-5 space-y-1.5 border-t border-ed-rule pt-3 text-xs text-ed-ink-3">
+              <div className="mt-4 space-y-2 border-t border-ed-rule pt-3 text-xs text-ed-ink-3">
                 <div className="flex items-start gap-2">
                   <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ed-ink-4" />
-                  <span>{dept.location}</span>
+                  <span>{dept.address}</span>
                 </div>
-                {dept.contact && (
+                {dept.email && (
+                  <div className="flex items-center gap-2">
+                    <Mail className="h-3.5 w-3.5 shrink-0 text-ed-navy" />
+                    <a
+                      href={`mailto:${dept.email}`}
+                      className="font-mono text-ed-navy underline"
+                    >
+                      {dept.email}
+                    </a>
+                  </div>
+                )}
+                {dept.phone && (
                   <div className="flex items-start gap-2">
                     <Phone className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ed-navy" />
-                    <span className="font-medium text-ed-ink">
-                      {dept.contact}
+                    <span className="font-mono font-medium text-ed-ink">
+                      {dept.phone}
                     </span>
                   </div>
+                )}
+                {dept.slug !== 'ocm' && (
+                  <Link
+                    to={`/charter?dept=${dept.slug}`}
+                    className="mt-2 inline-flex items-center gap-1 pt-1 font-semibold text-ed-navy no-underline hover:underline"
+                  >
+                    View Charter Services
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
                 )}
               </div>
             </article>

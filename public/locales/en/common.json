@@ -23,7 +23,8 @@
     "copyright": "© 2026 BetterButuan — Independent civic portal under the BetterGov.ph initiative. All original content is public domain."
   },
   "navbar": {
-    "services": "Services",
+    "charter": "Citizen’s Charter",
+    "services": "Guides",
     "officials": "Officials",
     "budget": "Budget",
     "projects": "Projects",
