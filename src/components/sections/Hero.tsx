@@ -18,53 +18,52 @@ export default function Hero() {
   const { t } = useTranslation();
 
   return (
-    <section className="bg-ed-navy-2 py-14 text-white md:py-20">
-      <Container>
-        <div className="flex items-start justify-between gap-8">
-          <div className="max-w-[820px] animate-fade-in">
-            <p className="eyebrow text-white/80">{eyebrow}</p>
-            <h1 className="mt-5 font-display text-[clamp(36px,6vw,70px)] font-bold leading-[1.02] tracking-[-0.02em] text-white">
-              {t('hero.title', cityProfile.name)}
-            </h1>
-            <p className="mt-5 max-w-[740px] text-lg leading-relaxed text-white/85 max-md:text-base">
-              {t('hero.subtitle')}
-            </p>
+    <section className="relative overflow-hidden bg-ed-navy-2 py-14 text-white md:py-20">
+      {/* Oversized faded City of Butuan seal watermark blending into Band Navy */}
+      <img
+        src={`${import.meta.env.BASE_URL}images/logos/butuan-city-seal-lg.png`}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-12 -right-16 hidden h-[420px] w-[420px] select-none object-contain opacity-[0.13] brightness-0 invert md:block lg:-top-16 lg:-right-8 lg:h-[520px] lg:w-[520px]"
+      />
+      <Container className="relative z-10">
+        <div className="max-w-[820px] animate-fade-in">
+          <p className="eyebrow text-white/80">{eyebrow}</p>
+          <h1 className="mt-5 font-display text-[clamp(36px,6vw,70px)] font-bold leading-[1.02] tracking-[-0.02em] text-white">
+            {t('hero.title', cityProfile.name)}
+          </h1>
+          <p className="mt-5 max-w-[740px] text-lg leading-relaxed text-white/85 max-md:text-base">
+            {t('hero.subtitle')}
+          </p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                to="/charter"
-                className="inline-flex items-center gap-2 bg-white px-5 py-3 text-sm font-semibold text-ed-navy-ink no-underline transition-colors hover:bg-ed-navy-tint"
-              >
-                Browse 302 Citizen’s Charter Services
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                to="/officials"
-                className="inline-flex items-center gap-2 border border-white/40 px-5 py-3 text-sm font-semibold text-white no-underline transition-colors hover:border-white hover:bg-white/10"
-              >
-                City Officials &amp; Offices
-              </Link>
-              <Link
-                to="/budget"
-                className="inline-flex items-center gap-2 border border-white/40 px-5 py-3 text-sm font-semibold text-white no-underline transition-colors hover:border-white hover:bg-white/10"
-              >
-                FY 2026 Budget
-              </Link>
-              <Link
-                to="/contacts"
-                className="inline-flex items-center gap-2 border border-white/40 px-5 py-3 text-sm font-semibold text-white no-underline transition-colors hover:border-white hover:bg-white/10"
-              >
-                <Phone className="h-4 w-4" />
-                Emergency Hotlines
-              </Link>
-            </div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              to="/charter"
+              className="inline-flex items-center gap-2 bg-white px-5 py-3 text-sm font-semibold text-ed-navy-ink no-underline transition-colors hover:bg-ed-navy-tint"
+            >
+              Browse 302 Citizen’s Charter Services
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              to="/officials"
+              className="inline-flex items-center gap-2 border border-white/40 px-5 py-3 text-sm font-semibold text-white no-underline transition-colors hover:border-white hover:bg-white/10"
+            >
+              City Officials &amp; Offices
+            </Link>
+            <Link
+              to="/budget"
+              className="inline-flex items-center gap-2 border border-white/40 px-5 py-3 text-sm font-semibold text-white no-underline transition-colors hover:border-white hover:bg-white/10"
+            >
+              FY 2026 Budget
+            </Link>
+            <Link
+              to="/contacts"
+              className="inline-flex items-center gap-2 border border-white/40 px-5 py-3 text-sm font-semibold text-white no-underline transition-colors hover:border-white hover:bg-white/10"
+            >
+              <Phone className="h-4 w-4" />
+              Emergency Hotlines
+            </Link>
           </div>
-
-          <img
-            src={`${import.meta.env.BASE_URL}images/logos/butuan-city-seal-sm.png`}
-            alt="City of Butuan Official Seal"
-            className="hidden h-36 w-36 shrink-0 rounded-full bg-white p-1.5 shadow-lg lg:block"
-          />
         </div>
 
         <dl className="mt-12 grid grid-cols-2 gap-6 border-t border-white/20 pt-8 md:grid-cols-4">

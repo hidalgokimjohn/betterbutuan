@@ -193,8 +193,15 @@ export default function Officials() {
         description={`Official portraits and directory of elected officials (2025–2028 term), 17th Sangguniang Panlungsod councilors, 27 standing committees, and all 30 City Hall offices of ${cityProfile.name}.`}
       />
 
-      <section className="border-b border-ed-rule bg-ed-paper-2 py-10 md:py-14">
-        <Container>
+      <section className="relative overflow-hidden border-b border-ed-rule bg-ed-paper-2 py-10 md:py-14">
+        {/* Oversized faded City of Butuan seal watermark blending into the banner */}
+        <img
+          src={`${import.meta.env.BASE_URL}images/logos/butuan-city-seal-lg.png`}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-10 -right-12 hidden h-[360px] w-[360px] select-none object-contain opacity-[0.13] mix-blend-multiply md:block lg:-top-14 lg:-right-6 lg:h-[430px] lg:w-[430px]"
+        />
+        <Container className="relative z-10">
           <Breadcrumbs
             className="mb-6"
             items={[
@@ -202,38 +209,31 @@ export default function Officials() {
               { label: 'Officials & Departments', href: '/officials' },
             ]}
           />
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
-            <div className="max-w-[740px]">
-              <p className="eyebrow text-ed-navy">
-                {cityProfile.term} Term · {cityProfile.spNumber}
-              </p>
-              <h1 className="mt-3 font-display text-[clamp(32px,5vw,56px)] font-bold leading-[1.05] tracking-[-0.02em] text-ed-ink">
-                City Officials &amp; Departments
-              </h1>
-              <p className="mt-4 text-lg leading-relaxed text-ed-ink-2 max-md:text-base">
-                Complete roster of Butuan City’s elected executive, legislative,
-                and congressional officials, all 27 Sangguniang Panlungsod
-                standing committees, and 30 City Hall offices.
-              </p>
-              <p className="mt-3 font-mono text-xs text-ed-ink-4">
-                Official portraits, city seal, and committee assignments sourced
-                from{' '}
-                <a
-                  href="https://www.butuan.gov.ph/city-officials/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-ed-navy underline"
-                >
-                  butuan.gov.ph/city-officials
-                </a>
-                .
-              </p>
-            </div>
-            <img
-              src={`${import.meta.env.BASE_URL}images/logos/butuan-city-seal-sm.png`}
-              alt="City of Butuan Official Seal"
-              className="hidden h-28 w-28 shrink-0 object-contain md:block"
-            />
+          <div className="max-w-[740px]">
+            <p className="eyebrow text-ed-navy">
+              {cityProfile.term} Term · {cityProfile.spNumber}
+            </p>
+            <h1 className="mt-3 font-display text-[clamp(32px,5vw,56px)] font-bold leading-[1.05] tracking-[-0.02em] text-ed-ink">
+              City Officials &amp; Departments
+            </h1>
+            <p className="mt-4 text-lg leading-relaxed text-ed-ink-2 max-md:text-base">
+              Complete roster of Butuan City’s elected executive, legislative,
+              and congressional officials, all 27 Sangguniang Panlungsod
+              standing committees, and 30 City Hall offices.
+            </p>
+            <p className="mt-3 font-mono text-xs text-ed-ink-4">
+              Official portraits, city seal, and committee assignments sourced
+              from{' '}
+              <a
+                href="https://www.butuan.gov.ph/city-officials/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-ed-navy underline"
+              >
+                butuan.gov.ph/city-officials
+              </a>
+              .
+            </p>
           </div>
         </Container>
       </section>
