@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router';
+import { Link, useNavigate, useSearchParams } from 'react-router';
 import {
   ArrowRight,
   CheckCircle2,
@@ -19,6 +19,7 @@ import {
   charterOffices,
   feedbackMechanism,
 } from '../data/charterOffices';
+import { handleRowClick, handleRowKeyDown } from '../lib/tableRow';
 
 const POPULAR_SEARCHES = [
   { label: 'Business Permit', query: 'business permit' },
@@ -32,6 +33,7 @@ const POPULAR_SEARCHES = [
 const isFreeFee = (fee: string) => /^none\b|free/i.test(fee.trim());
 
 export default function Charter() {
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const [data, setData] = useState<CharterIndex | null>(null);
   const [loading, setLoading] = useState(true);
@@ -400,10 +402,15 @@ export default function Charter() {
                     <tbody className="divide-y divide-ed-rule">
                       {filteredServices.map(service => {
                         const free = isFreeFee(service.totalFee);
+                        const href = `/charter/${service.departmentSlug}/${service.slug}`;
                         return (
                           <tr
                             key={service.id}
-                            className="transition-colors hover:bg-ed-paper-2/80"
+                            role="link"
+                            tabIndex={0}
+                            onClick={e => handleRowClick(e, () => navigate(href))}
+                            onKeyDown={e => handleRowKeyDown(e, () => navigate(href))}
+                            className="cursor-pointer transition-colors hover:bg-ed-paper-2/80"
                           >
                             <td className="px-4 py-3 align-top">
                               <Link
@@ -506,7 +513,15 @@ export default function Charter() {
                       return (
                         <tr
                           key={dept.slug}
-                          className="transition-colors hover:bg-ed-paper-2/80"
+                          role="button"
+                          tabIndex={0}
+                          onClick={e =>
+                            handleRowClick(e, () => updateDeptFilter(dept.slug))
+                          }
+                          onKeyDown={e =>
+                            handleRowKeyDown(e, () => updateDeptFilter(dept.slug))
+                          }
+                          className="cursor-pointer transition-colors hover:bg-ed-paper-2/80"
                         >
                           <td className="px-4 py-3 align-top font-mono text-xs font-bold text-ed-navy">
                             {dept.acronym}

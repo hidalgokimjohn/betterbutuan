@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import {
   ArrowRight,
   ChevronDown,
@@ -21,6 +21,7 @@ import {
   standingCommittees,
   type OfficialProfile,
 } from '../data/officialsData';
+import { handleRowClick, handleRowKeyDown } from '../lib/tableRow';
 
 function OfficialRow({
   person,
@@ -33,7 +34,23 @@ function OfficialRow({
   const extraCount = person.viceChairs.length + person.memberships.length;
 
   return (
-    <tr className="border-b border-ed-rule transition-colors hover:bg-ed-paper-2/60">
+    <tr
+      role={extraCount > 0 ? 'button' : undefined}
+      tabIndex={extraCount > 0 ? 0 : undefined}
+      onClick={
+        extraCount > 0
+          ? e => handleRowClick(e, () => setExpanded(prev => !prev))
+          : undefined
+      }
+      onKeyDown={
+        extraCount > 0
+          ? e => handleRowKeyDown(e, () => setExpanded(prev => !prev))
+          : undefined
+      }
+      className={`border-b border-ed-rule transition-colors hover:bg-ed-paper-2/80${
+        extraCount > 0 ? ' cursor-pointer' : ''
+      }`}
+    >
       <td className="px-4 py-3.5 align-top">
         <div className="flex items-start gap-3.5">
           <img
@@ -126,6 +143,7 @@ function OfficialRow({
 }
 
 export default function Officials() {
+  const navigate = useNavigate();
   const [councilFilter, setCouncilFilter] = useState<'all' | 'elected' | 'exofficio'>('all');
   const [deptQuery, setDeptQuery] = useState('');
   const [committeeQuery, setCommitteeQuery] = useState('');
@@ -440,7 +458,16 @@ export default function Officials() {
               {filteredCommittees.map((comm, idx) => (
                 <tr
                   key={comm.title}
-                  className="border-b border-ed-rule transition-colors hover:bg-ed-paper-2/60"
+                  role="button"
+                  tabIndex={0}
+                  onClick={e =>
+                    handleRowClick(e, () => setCommitteeQuery(comm.chairman))
+                  }
+                  onKeyDown={e =>
+                    handleRowKeyDown(e, () => setCommitteeQuery(comm.chairman))
+                  }
+                  title={`Filter committees chaired or joined by ${comm.chairman}`}
+                  className="cursor-pointer border-b border-ed-rule transition-colors hover:bg-ed-paper-2/80"
                 >
                   <td className="px-4 py-3 align-top font-mono text-xs text-ed-ink-4">
                     {String(idx + 1).padStart(2, '0')}
@@ -515,10 +542,24 @@ export default function Officials() {
               </tr>
             </thead>
             <tbody>
-              {filteredDepartments.map(dept => (
+              {filteredDepartments.map(dept => {
+                const href = dept.slug !== 'ocm' ? `/offices/${dept.slug}` : null;
+                return (
                 <tr
                   key={dept.slug}
-                  className="border-b border-ed-rule transition-colors hover:bg-ed-paper-2/60"
+                  role={href ? 'link' : undefined}
+                  tabIndex={href ? 0 : undefined}
+                  onClick={
+                    href ? e => handleRowClick(e, () => navigate(href)) : undefined
+                  }
+                  onKeyDown={
+                    href
+                      ? e => handleRowKeyDown(e, () => navigate(href))
+                      : undefined
+                  }
+                  className={`border-b border-ed-rule transition-colors hover:bg-ed-paper-2/80${
+                    href ? ' cursor-pointer' : ''
+                  }`}
                 >
                   <td className="px-4 py-3 align-top">
                     <span className="inline-block border border-ed-rule bg-ed-paper-2 px-2 py-0.5 font-mono text-xs font-bold text-ed-navy">
@@ -561,9 +602,9 @@ export default function Officials() {
                     )}
                   </td>
                   <td className="px-4 py-3 align-top text-right">
-                    {dept.slug !== 'ocm' ? (
+                    {href ? (
                       <Link
-                        to={`/offices/${dept.slug}`}
+                        to={href}
                         className="inline-flex items-center gap-1 whitespace-nowrap font-mono text-xs font-semibold text-ed-navy no-underline hover:underline"
                       >
                         Open
@@ -576,7 +617,8 @@ export default function Officials() {
                     )}
                   </td>
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </table>
         </div>

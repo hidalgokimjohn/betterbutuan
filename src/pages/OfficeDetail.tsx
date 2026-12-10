@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
 import {
   ArrowLeft,
   ArrowRight,
@@ -16,10 +16,12 @@ import Section from '../components/ui/Section';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import type { CharterDepartmentBundle } from '../types/charter';
 import { charterOffices, feedbackMechanism } from '../data/charterOffices';
+import { handleRowClick, handleRowKeyDown } from '../lib/tableRow';
 
 const isFreeFee = (fee: string) => /^none\b|free/i.test(fee.trim());
 
 export default function OfficeDetail() {
+  const navigate = useNavigate();
   const { officeSlug } = useParams();
   const [bundle, setBundle] = useState<CharterDepartmentBundle | null>(null);
   const [loading, setLoading] = useState(true);
@@ -282,7 +284,23 @@ export default function OfficeDetail() {
                   return (
                     <tr
                       key={service.id}
-                      className="transition-colors hover:bg-ed-paper-2/80"
+                      role="link"
+                      tabIndex={0}
+                      onClick={e =>
+                        handleRowClick(e, () =>
+                          navigate(
+                            `/charter/${service.departmentSlug}/${service.slug}`
+                          )
+                        )
+                      }
+                      onKeyDown={e =>
+                        handleRowKeyDown(e, () =>
+                          navigate(
+                            `/charter/${service.departmentSlug}/${service.slug}`
+                          )
+                        )
+                      }
+                      className="cursor-pointer transition-colors hover:bg-ed-paper-2/80"
                     >
                       <td className="px-4 py-3 align-top">
                         <Link

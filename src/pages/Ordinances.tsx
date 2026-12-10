@@ -9,6 +9,11 @@ import {
   ordinancesList,
   type OrdinanceRecord,
 } from '../data/butuan';
+import {
+  handleRowClick,
+  handleRowKeyDown,
+  openExternal,
+} from '../lib/tableRow';
 
 const CATEGORIES: Array<'All' | OrdinanceRecord['category']> = [
   'All',
@@ -117,7 +122,13 @@ export default function Ordinances() {
               {filtered.map(ord => (
                 <tr
                   key={ord.title}
-                  className="border-b border-ed-rule transition-colors hover:bg-ed-paper-2/60"
+                  role="link"
+                  tabIndex={0}
+                  onClick={e => handleRowClick(e, () => openExternal(ord.url))}
+                  onKeyDown={e =>
+                    handleRowKeyDown(e, () => openExternal(ord.url))
+                  }
+                  className="cursor-pointer border-b border-ed-rule transition-colors hover:bg-ed-paper-2/80"
                 >
                   <td className="px-4 py-3.5 align-top font-mono text-xs">
                     <div className="font-semibold text-ed-ink">{ord.number}</div>

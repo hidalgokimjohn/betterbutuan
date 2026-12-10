@@ -1,10 +1,15 @@
 import { useMemo, useState } from 'react';
-import { Search } from 'lucide-react';
+import { ExternalLink, Search } from 'lucide-react';
 import SEO from '../components/SEO';
 import Container from '../components/ui/Container';
 import Section from '../components/ui/Section';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import { butuanBarangays, cityProfile } from '../data/butuan';
+import {
+  handleRowClick,
+  handleRowKeyDown,
+  openExternal,
+} from '../lib/tableRow';
 
 type FilterType = 'All' | 'Poblacion (Urban)' | 'Non-Poblacion';
 
@@ -108,13 +113,26 @@ export default function Barangays() {
                 <th className="w-40 px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
                   Poblacion No.
                 </th>
+                <th className="w-24 px-4 py-3 text-right font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                  Map
+                </th>
               </tr>
             </thead>
             <tbody>
-              {filtered.map((brgy, idx) => (
+              {filtered.map((brgy, idx) => {
+                const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                  `Barangay ${brgy.name}, Butuan City, Agusan del Norte`
+                )}`;
+                return (
                 <tr
                   key={`${brgy.name}-${brgy.poblacionNo ?? 'rural'}`}
-                  className="border-b border-ed-rule transition-colors hover:bg-ed-paper-2/60"
+                  role="link"
+                  tabIndex={0}
+                  onClick={e => handleRowClick(e, () => openExternal(mapUrl))}
+                  onKeyDown={e =>
+                    handleRowKeyDown(e, () => openExternal(mapUrl))
+                  }
+                  className="cursor-pointer border-b border-ed-rule transition-colors hover:bg-ed-paper-2/80"
                 >
                   <td className="px-4 py-2.5 font-mono text-xs text-ed-ink-4">
                     {String(idx + 1).padStart(2, '0')}
@@ -136,12 +154,24 @@ export default function Barangays() {
                   <td className="px-4 py-2.5 font-mono text-xs text-ed-ink-3">
                     {brgy.poblacionNo ? `Barangay ${brgy.poblacionNo}` : '—'}
                   </td>
+                  <td className="px-4 py-2.5 text-right">
+                    <a
+                      href={mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 whitespace-nowrap font-mono text-xs font-semibold text-ed-navy no-underline hover:underline"
+                    >
+                      Map
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  </td>
                 </tr>
-              ))}
+                );
+              })}
               {filtered.length === 0 && (
                 <tr>
                   <td
-                    colSpan={4}
+                    colSpan={5}
                     className="px-4 py-8 text-center text-sm text-ed-ink-2"
                   >
                     No barangays match &ldquo;{query}&rdquo;.

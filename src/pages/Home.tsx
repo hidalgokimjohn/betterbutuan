@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import {
   AlertTriangle,
   ArrowRight,
@@ -17,6 +17,7 @@ import Section from '../components/ui/Section';
 import SectionHeader from '../components/ui/SectionHeader';
 import { cityProfile } from '../data/butuan';
 import { charterOffices } from '../data/charterOffices';
+import { handleRowClick, handleRowKeyDown } from '../lib/tableRow';
 
 const featuredOffices = [
   { slug: 'cbpld', count: 12, summary: 'Business permits, renewals & clearances' },
@@ -98,6 +99,8 @@ const transparencyRows = [
 ];
 
 const Home: React.FC = () => {
+  const navigate = useNavigate();
+
   return (
     <>
       <SEO
@@ -136,7 +139,11 @@ const Home: React.FC = () => {
                 {transparencyRows.map(row => (
                   <tr
                     key={row.to}
-                    className="border-b border-ed-rule transition-colors hover:bg-ed-paper-2/60"
+                    role="link"
+                    tabIndex={0}
+                    onClick={e => handleRowClick(e, () => navigate(row.to))}
+                    onKeyDown={e => handleRowKeyDown(e, () => navigate(row.to))}
+                    className="cursor-pointer border-b border-ed-rule transition-colors hover:bg-ed-paper-2/80"
                   >
                     <td className="px-4 py-2.5">
                       <Link
@@ -231,10 +238,15 @@ const Home: React.FC = () => {
               <tbody>
                 {featuredOffices.map(item => {
                   const office = charterOffices[item.slug];
+                  const href = `/offices/${item.slug}`;
                   return (
                     <tr
                       key={item.slug}
-                      className="border-b border-ed-rule transition-colors hover:bg-ed-paper-2/60"
+                      role="link"
+                      tabIndex={0}
+                      onClick={e => handleRowClick(e, () => navigate(href))}
+                      onKeyDown={e => handleRowKeyDown(e, () => navigate(href))}
+                      className="cursor-pointer border-b border-ed-rule transition-colors hover:bg-ed-paper-2/80"
                     >
                       <td className="px-4 py-2.5">
                         <span className="inline-block border border-ed-rule bg-ed-paper-2 px-1.5 py-0.5 font-mono text-[11px] font-bold text-ed-navy">

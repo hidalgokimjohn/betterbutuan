@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { useQueryState } from 'nuqs';
 import { ArrowRight, Search as SearchIcon } from 'lucide-react';
 import { searchClient, SEARCH_INDEX } from '../lib/meilisearch';
@@ -7,8 +7,10 @@ import type { SearchHit } from '../lib/meilisearch';
 import Container from '../components/ui/Container';
 import Badge from '../components/ui/Badge';
 import Notice from '../components/ui/Notice';
+import { handleRowClick, handleRowKeyDown } from '../lib/tableRow';
 
 export default function Search() {
+  const navigate = useNavigate();
   const [query, setQuery] = useQueryState('q', { defaultValue: '' });
   const [results, setResults] = useState<SearchHit[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -109,7 +111,13 @@ export default function Search() {
                   {results.map(hit => (
                     <tr
                       key={hit.id}
-                      className="border-b border-ed-rule transition-colors hover:bg-ed-paper-2/60"
+                      role="link"
+                      tabIndex={0}
+                      onClick={e => handleRowClick(e, () => navigate(hit.url))}
+                      onKeyDown={e =>
+                        handleRowKeyDown(e, () => navigate(hit.url))
+                      }
+                      className="cursor-pointer border-b border-ed-rule transition-colors hover:bg-ed-paper-2/80"
                     >
                       <td className="px-4 py-3.5 align-top">
                         <Badge

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { ArrowRight, Mail, Search, X } from 'lucide-react';
 import SEO from '../components/SEO';
 import Container from '../components/ui/Container';
@@ -7,8 +7,10 @@ import Section from '../components/ui/Section';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import type { CharterIndex } from '../types/charter';
 import { CHARTER_TOPICS, charterOffices } from '../data/charterOffices';
+import { handleRowClick, handleRowKeyDown } from '../lib/tableRow';
 
 export default function Offices() {
+  const navigate = useNavigate();
   const [data, setData] = useState<CharterIndex | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -182,11 +184,16 @@ export default function Offices() {
                 <tbody className="divide-y divide-ed-rule">
                   {filteredDepartments.map(dept => {
                     const contact = charterOffices[dept.slug];
+                    const href = `/offices/${dept.slug}`;
 
                     return (
                       <tr
                         key={dept.slug}
-                        className="transition-colors hover:bg-ed-paper-2/80"
+                        role="link"
+                        tabIndex={0}
+                        onClick={e => handleRowClick(e, () => navigate(href))}
+                        onKeyDown={e => handleRowKeyDown(e, () => navigate(href))}
+                        className="cursor-pointer transition-colors hover:bg-ed-paper-2/80"
                       >
                         <td className="px-4 py-2.5 align-top">
                           <span className="inline-block bg-ed-navy-tint px-2 py-0.5 font-mono text-[11px] font-bold text-ed-navy">

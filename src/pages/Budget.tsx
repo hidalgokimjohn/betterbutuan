@@ -5,6 +5,11 @@ import Section from '../components/ui/Section';
 import SectionHeader from '../components/ui/SectionHeader';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import { budgetHighlights, budgetPortals, cityProfile } from '../data/butuan';
+import {
+  handleRowClick,
+  handleRowKeyDown,
+  openExternal,
+} from '../lib/tableRow';
 
 const fundingChannels = [
   {
@@ -176,7 +181,15 @@ export default function Budget() {
               {budgetPortals.map(portal => (
                 <tr
                   key={portal.title}
-                  className="border-b border-ed-rule transition-colors hover:bg-ed-paper-2/60"
+                  role="link"
+                  tabIndex={0}
+                  onClick={e =>
+                    handleRowClick(e, () => openExternal(portal.url))
+                  }
+                  onKeyDown={e =>
+                    handleRowKeyDown(e, () => openExternal(portal.url))
+                  }
+                  className="cursor-pointer border-b border-ed-rule transition-colors hover:bg-ed-paper-2/80"
                 >
                   <td className="px-4 py-3.5 align-top">
                     <a

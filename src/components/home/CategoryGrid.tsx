@@ -1,6 +1,7 @@
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import * as LucideIcons from 'lucide-react';
 import { ArrowRight } from 'lucide-react';
+import { handleRowClick, handleRowKeyDown } from '../../lib/tableRow';
 
 export interface CategoryGridItem {
   category: string;
@@ -23,6 +24,8 @@ export default function CategoryGrid({
   categories: CategoryGridItem[];
   basePath: string;
 }) {
+  const navigate = useNavigate();
+
   return (
     <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
       <table className="w-full min-w-[640px] border-collapse text-left">
@@ -40,11 +43,17 @@ export default function CategoryGrid({
           </tr>
         </thead>
         <tbody>
-          {categories.map(category => (
-            <tr
-              key={category.slug}
-              className="border-b border-ed-rule transition-colors hover:bg-ed-paper-2/60"
-            >
+          {categories.map(category => {
+            const href = `${basePath}/${category.slug}`;
+            return (
+              <tr
+                key={category.slug}
+                role="link"
+                tabIndex={0}
+                onClick={e => handleRowClick(e, () => navigate(href))}
+                onKeyDown={e => handleRowKeyDown(e, () => navigate(href))}
+                className="cursor-pointer border-b border-ed-rule transition-colors hover:bg-ed-paper-2/80"
+              >
               <td className="px-4 py-3.5 align-top">
                 <Link
                   to={`${basePath}/${category.slug}`}
@@ -59,7 +68,7 @@ export default function CategoryGrid({
               </td>
               <td className="px-4 py-3.5 align-top text-right">
                 <Link
-                  to={`${basePath}/${category.slug}`}
+                  to={href}
                   className="inline-flex items-center gap-1 whitespace-nowrap font-mono text-xs font-semibold text-ed-navy no-underline hover:underline"
                 >
                   Open
@@ -67,7 +76,8 @@ export default function CategoryGrid({
                 </Link>
               </td>
             </tr>
-          ))}
+            );
+          })}
         </tbody>
       </table>
     </div>

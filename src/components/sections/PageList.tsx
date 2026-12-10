@@ -1,6 +1,7 @@
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import type { Subcategory } from '../../data/yamlLoader';
+import { handleRowClick, handleRowKeyDown } from '../../lib/tableRow';
 
 interface PageListProps {
   pages: Subcategory[];
@@ -16,6 +17,8 @@ export default function PageList({
   basePath,
   eyebrow,
 }: PageListProps) {
+  const navigate = useNavigate();
+
   return (
     <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
       <table className="w-full min-w-[600px] border-collapse text-left">
@@ -40,11 +43,19 @@ export default function PageList({
           </tr>
         </thead>
         <tbody>
-          {pages.map((page, i) => (
-            <tr
-              key={page.slug ?? i}
-              className="border-b border-ed-rule transition-colors hover:bg-ed-paper-2/60"
-            >
+          {pages.map((page, i) => {
+            const href = basePath && page.slug ? `${basePath}/${page.slug}` : null;
+            return (
+              <tr
+                key={page.slug ?? i}
+                role={href ? 'link' : undefined}
+                tabIndex={href ? 0 : undefined}
+                onClick={href ? e => handleRowClick(e, () => navigate(href)) : undefined}
+                onKeyDown={href ? e => handleRowKeyDown(e, () => navigate(href)) : undefined}
+                className={`border-b border-ed-rule transition-colors hover:bg-ed-paper-2/80${
+                  href ? ' cursor-pointer' : ''
+                }`}
+              >
               {eyebrow && (
                 <td className="px-4 py-3.5 align-top font-mono text-[11px] font-semibold text-ed-navy">
                   {eyebrow}
@@ -69,9 +80,9 @@ export default function PageList({
               </td>
               {basePath && (
                 <td className="px-4 py-3.5 align-top text-right">
-                  {page.slug ? (
+                  {href ? (
                     <Link
-                      to={`${basePath}/${page.slug}`}
+                      to={href}
                       className="inline-flex items-center gap-1 whitespace-nowrap font-mono text-xs font-semibold text-ed-navy no-underline hover:underline"
                     >
                       Open
@@ -83,7 +94,8 @@ export default function PageList({
                 </td>
               )}
             </tr>
-          ))}
+            );
+          })}
         </tbody>
       </table>
     </div>

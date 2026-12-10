@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import {
   AlertTriangle,
   ExternalLink,
@@ -14,8 +14,20 @@ import SectionHeader from '../components/ui/SectionHeader';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import { cityProfile, emergencyHotlines } from '../data/butuan';
 import { charterOffices, feedbackMechanism } from '../data/charterOffices';
+import {
+  handleRowClick,
+  handleRowKeyDown,
+  openExternal,
+} from '../lib/tableRow';
+
+function toTelHref(raw: string): string {
+  const first = raw.split('/')[0].trim();
+  const digits = first.replace(/[^+\d]/g, '');
+  return `tel:${digits}`;
+}
 
 export default function Contacts() {
+  const navigate = useNavigate();
   const emergencyRows = emergencyHotlines
     .filter(g => g.category !== 'City Hall')
     .flatMap(group =>
@@ -57,10 +69,12 @@ export default function Contacts() {
     ...(charterOffices.chd.satellites ?? []).map(s => ({
       ...s,
       parent: 'City Health Department (CHD)',
+      officeHref: '/offices/chd',
     })),
     ...(charterOffices.cswdd.satellites ?? []).map(s => ({
       ...s,
       parent: 'City Social Welfare (CSWDD)',
+      officeHref: '/offices/cswdd',
     })),
   ];
 
@@ -124,7 +138,21 @@ export default function Contacts() {
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b border-ed-rule bg-ed-red/5">
+              <tr
+                role="link"
+                tabIndex={0}
+                onClick={e =>
+                  handleRowClick(e, () => {
+                    window.location.href = 'tel:911';
+                  })
+                }
+                onKeyDown={e =>
+                  handleRowKeyDown(e, () => {
+                    window.location.href = 'tel:911';
+                  })
+                }
+                className="cursor-pointer border-b border-ed-rule bg-ed-red/5 transition-colors hover:bg-ed-red/10"
+              >
                 <td className="px-4 py-3 font-mono text-xs font-bold uppercase text-ed-red">
                   National
                 </td>
@@ -135,17 +163,34 @@ export default function Contacts() {
                   All Emergencies (Police, Fire, Medical, Rescue)
                 </td>
                 <td className="px-4 py-3 font-mono text-sm font-bold text-ed-red">
-                  <span className="inline-flex items-center gap-1.5">
+                  <a
+                    href="tel:911"
+                    className="inline-flex items-center gap-1.5 text-ed-red no-underline hover:underline"
+                  >
                     <Phone className="h-3.5 w-3.5" />
                     911
-                  </span>
+                  </a>
                 </td>
                 <td className="px-4 py-3 font-mono text-xs text-ed-ink-4">—</td>
               </tr>
-              {emergencyRows.map(row => (
+              {emergencyRows.map(row => {
+                const telHref = toTelHref(row.number);
+                return (
                 <tr
                   key={`${row.agency}-${row.label}`}
-                  className="border-b border-ed-rule transition-colors hover:bg-ed-paper-2/60"
+                  role="link"
+                  tabIndex={0}
+                  onClick={e =>
+                    handleRowClick(e, () => {
+                      window.location.href = telHref;
+                    })
+                  }
+                  onKeyDown={e =>
+                    handleRowKeyDown(e, () => {
+                      window.location.href = telHref;
+                    })
+                  }
+                  className="cursor-pointer border-b border-ed-rule transition-colors hover:bg-ed-paper-2/80"
                 >
                   <td className="px-4 py-3 align-top">
                     <span className="inline-block border border-ed-red/30 bg-ed-red/5 px-2 py-0.5 font-mono text-[11px] font-semibold text-ed-red-ink">
@@ -159,10 +204,13 @@ export default function Contacts() {
                     {row.label}
                   </td>
                   <td className="px-4 py-3 align-top font-mono text-sm font-semibold text-ed-ink">
-                    <span className="inline-flex items-center gap-1.5">
+                    <a
+                      href={telHref}
+                      className="inline-flex items-center gap-1.5 text-ed-ink no-underline hover:text-ed-red hover:underline"
+                    >
                       <Phone className="h-3.5 w-3.5 shrink-0 text-ed-red" />
                       {row.number}
-                    </span>
+                    </a>
                   </td>
                   <td className="px-4 py-3 align-top text-xs">
                     {row.email ? (
@@ -178,7 +226,8 @@ export default function Contacts() {
                     )}
                   </td>
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </table>
         </div>
@@ -260,7 +309,13 @@ export default function Contacts() {
               {officialPortals.map(item => (
                 <tr
                   key={item.href}
-                  className="border-b border-ed-rule transition-colors hover:bg-ed-paper-2/60"
+                  role="link"
+                  tabIndex={0}
+                  onClick={e => handleRowClick(e, () => openExternal(item.href))}
+                  onKeyDown={e =>
+                    handleRowKeyDown(e, () => openExternal(item.href))
+                  }
+                  className="cursor-pointer border-b border-ed-rule transition-colors hover:bg-ed-paper-2/80"
                 >
                   <td className="px-4 py-3 font-display text-sm font-bold text-ed-ink">
                     {item.name}
@@ -315,7 +370,15 @@ export default function Contacts() {
               {satellites.map(sat => (
                 <tr
                   key={sat.name}
-                  className="border-b border-ed-rule transition-colors hover:bg-ed-paper-2/60"
+                  role="link"
+                  tabIndex={0}
+                  onClick={e =>
+                    handleRowClick(e, () => navigate(sat.officeHref))
+                  }
+                  onKeyDown={e =>
+                    handleRowKeyDown(e, () => navigate(sat.officeHref))
+                  }
+                  className="cursor-pointer border-b border-ed-rule transition-colors hover:bg-ed-paper-2/80"
                 >
                   <td className="px-4 py-3 align-top font-display text-sm font-bold text-ed-ink">
                     {sat.name}

@@ -28,6 +28,7 @@ import {
   stopById,
   type RouteStop,
 } from '../data/pujRoutes';
+import { handleRowClick, handleRowKeyDown } from '../lib/tableRow';
 
 const FIRST_TIMER_GUIDES = [
   {
@@ -365,7 +366,23 @@ export default function Routes() {
                           return (
                             <tr
                               key={opt.route.id}
-                              className="border-b border-ed-rule hover:bg-ed-paper-2/50"
+                              role="button"
+                              tabIndex={0}
+                              onClick={e =>
+                                handleRowClick(e, () =>
+                                  setSelectedRouteId(
+                                    isFocused ? null : opt.route.id
+                                  )
+                                )
+                              }
+                              onKeyDown={e =>
+                                handleRowKeyDown(e, () =>
+                                  setSelectedRouteId(
+                                    isFocused ? null : opt.route.id
+                                  )
+                                )
+                              }
+                              className="cursor-pointer border-b border-ed-rule transition-colors hover:bg-ed-paper-2/80"
                             >
                               <td className="px-3 py-2 align-top">
                                 <span
@@ -431,7 +448,24 @@ export default function Routes() {
                       </thead>
                       <tbody>
                         {tripPlan.transfers.map((tr, i) => (
-                          <tr key={i} className="border-b border-ed-rule">
+                          <tr
+                            key={i}
+                            role="button"
+                            tabIndex={0}
+                            onClick={e =>
+                              handleRowClick(e, () => {
+                                setSelectedRouteId(null);
+                                setSelectedStop(tr.transferStop);
+                              })
+                            }
+                            onKeyDown={e =>
+                              handleRowKeyDown(e, () => {
+                                setSelectedRouteId(null);
+                                setSelectedStop(tr.transferStop);
+                              })
+                            }
+                            className="cursor-pointer border-b border-ed-rule transition-colors hover:bg-ed-paper-2/80"
+                          >
                             <td className="px-3 py-2">
                               <span
                                 className="inline-block px-2 py-0.5 font-mono text-xs font-extrabold text-white"
@@ -690,8 +724,20 @@ export default function Routes() {
                   return (
                     <tr
                       key={item.id}
-                      className={`border-b border-ed-rule transition-colors ${
-                        active ? 'bg-ed-navy-tint/50' : 'hover:bg-ed-paper-2/60'
+                      role="button"
+                      tabIndex={0}
+                      onClick={e =>
+                        handleRowClick(e, () =>
+                          applyQuickTrip(item.from, item.to, true)
+                        )
+                      }
+                      onKeyDown={e =>
+                        handleRowKeyDown(e, () =>
+                          applyQuickTrip(item.from, item.to, true)
+                        )
+                      }
+                      className={`cursor-pointer border-b border-ed-rule transition-colors ${
+                        active ? 'bg-ed-navy-tint/50' : 'hover:bg-ed-paper-2/80'
                       }`}
                     >
                       <td className="px-4 py-2.5 align-top">
@@ -750,11 +796,21 @@ export default function Routes() {
               <tbody>
                 {pujRoutes.map(route => {
                   const active = selectedRouteId === route.id;
+                  const toggleRoute = () => {
+                    setSelectedRouteId(active ? null : route.id);
+                    document
+                      .getElementById('commuter-planner')
+                      ?.scrollIntoView({ behavior: 'smooth' });
+                  };
                   return (
                     <tr
                       key={route.id}
-                      className={`border-b border-ed-rule transition-colors ${
-                        active ? 'bg-ed-navy-tint/50' : 'hover:bg-ed-paper-2/60'
+                      role="button"
+                      tabIndex={0}
+                      onClick={e => handleRowClick(e, toggleRoute)}
+                      onKeyDown={e => handleRowKeyDown(e, toggleRoute)}
+                      className={`cursor-pointer border-b border-ed-rule transition-colors ${
+                        active ? 'bg-ed-navy-tint/50' : 'hover:bg-ed-paper-2/80'
                       }`}
                     >
                       <td className="px-4 py-2.5 align-top">
