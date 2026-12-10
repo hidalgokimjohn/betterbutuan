@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   CheckSquare,
   Clock,
+  Eye,
   FileText,
   Mail,
   MapPin,
@@ -14,10 +15,12 @@ import {
   Printer,
   Square,
   Users,
+  X,
 } from 'lucide-react';
 import SEO from '../components/SEO';
 import Container from '../components/ui/Container';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
+import PrintableChecklist from '../components/charter/PrintableChecklist';
 import type {
   CharterDepartmentBundle,
   CharterServiceDetail,
@@ -32,6 +35,7 @@ export default function CharterService() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [checkedReqs, setCheckedReqs] = useState<Record<number, boolean>>({});
+  const [showPrintPreview, setShowPrintPreview] = useState(false);
 
   useEffect(() => {
     if (!deptSlug) return;
@@ -121,6 +125,17 @@ export default function CharterService() {
         description={`Official 2026 Citizen’s Charter guide for ${service.title} (${service.department}): requirements checklist, fees (${service.totalFee}), processing time (${service.totalProcessingTime}), and office contacts.`}
       />
 
+      {/* Dedicated Print-Only Paper Worksheet (Hidden on Screen, Only Thing That Prints) */}
+      <div className="hidden print:block">
+        <PrintableChecklist
+          service={service}
+          office={office}
+          checkedReqs={checkedReqs}
+        />
+      </div>
+
+      {/* Screen-Only Interactive Web View */}
+      <div className="print:hidden">
       {/* Editorial Service Header */}
       <section className="border-b border-ed-rule bg-ed-paper-2 py-8 md:py-12">
         <Container>
@@ -232,16 +247,24 @@ export default function CharterService() {
                     Checklist of Requirements
                   </h2>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-2 print:hidden">
                   {checkableIndices.length > 0 && (
-                    <span className="font-mono text-xs font-semibold text-ed-navy">
+                    <span className="mr-1 font-mono text-xs font-semibold text-ed-navy">
                       {checkedCount} / {checkableIndices.length} ready
                     </span>
                   )}
                   <button
                     type="button"
+                    onClick={() => setShowPrintPreview(true)}
+                    className="inline-flex items-center gap-1.5 border border-ed-rule-strong bg-ed-paper px-3 py-1.5 text-xs font-semibold text-ed-ink-2 transition-colors hover:border-ed-navy hover:text-ed-navy"
+                  >
+                    <Eye className="h-3.5 w-3.5" />
+                    Preview Sheet
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => window.print()}
-                    className="inline-flex items-center gap-1.5 border border-ed-rule-strong px-3 py-1.5 text-xs font-semibold text-ed-ink-2 transition-colors hover:border-ed-navy hover:text-ed-navy print:hidden"
+                    className="inline-flex items-center gap-1.5 border border-ed-navy bg-ed-navy px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-ed-navy-ink"
                   >
                     <Printer className="h-3.5 w-3.5" />
                     Print Checklist
@@ -562,6 +585,58 @@ export default function CharterService() {
           </aside>
         </div>
       </Container>
+      </div>
+
+      {/* On-Screen Print Sheet Preview Modal */}
+      {showPrintPreview && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 print:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Printable Checklist Preview"
+        >
+          <div className="flex max-h-[90vh] w-full max-w-[840px] flex-col border border-ed-rule-strong bg-ed-paper-2 shadow-2xl">
+            <div className="flex items-center justify-between gap-4 border-b border-ed-rule bg-ed-paper px-5 py-3.5">
+              <div>
+                <span className="eyebrow text-[10px] text-ed-navy">
+                  Paper Worksheet Preview (A4)
+                </span>
+                <p className="text-xs text-ed-ink-2">
+                  This clean, fillable checklist is what prints—no menus or
+                  website clutter.
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="inline-flex items-center gap-1.5 bg-ed-navy px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-ed-navy-ink"
+                >
+                  <Printer className="h-3.5 w-3.5" />
+                  Print Now
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowPrintPreview(false)}
+                  aria-label="Close preview"
+                  className="border border-ed-rule-strong bg-ed-paper p-2 text-ed-ink hover:border-ed-navy"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+            <div className="overflow-y-auto p-4 md:p-6">
+              <div className="mx-auto border border-neutral-300 bg-white p-6 shadow-sm md:p-8">
+                <PrintableChecklist
+                  service={service}
+                  office={office}
+                  checkedReqs={checkedReqs}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }

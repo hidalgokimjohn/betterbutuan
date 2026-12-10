@@ -139,3 +139,16 @@
 .sticky-table tbody tr:hover td:first-child {
   background-color: var(--color-ed-paper-2);
 }
+
+/* Clean A4/Letter paper printing for Citizen's Charter checklists */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}

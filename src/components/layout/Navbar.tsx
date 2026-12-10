@@ -97,7 +97,7 @@ const Navbar: React.FC = () => {
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-50 border-b border-ed-rule bg-ed-paper"
+      className="sticky top-0 z-50 border-b border-ed-rule bg-ed-paper print:hidden"
     >
       {/* Utility strip */}
       <div className="bg-ed-navy-ink text-white">
