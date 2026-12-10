@@ -72,11 +72,11 @@ export default function Offices() {
           src={`${import.meta.env.BASE_URL}images/tourism/city-hall-night.jpg`}
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center opacity-30"
+          className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-[center_45%] opacity-60 brightness-110"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#08286e]/95 via-[#0a44bd]/85 to-[#0a44bd]/50"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#08286e]/90 via-[#0a44bd]/65 to-[#0a44bd]/25"
         />
         <Container className="relative z-10">
           <Breadcrumbs
