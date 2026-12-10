@@ -30,6 +30,10 @@ export const mainNavigation: NavigationItem[] = [
     href: '/routes',
   },
   {
+    label: 'Tourism',
+    href: '/tourism',
+  },
+  {
     label: 'Officials',
     href: '/officials',
   },
@@ -73,6 +77,7 @@ export const footerNavigation = {
         { label: 'Citizen’s Charter 2026 (302)', href: '/charter' },
         { label: 'All 29 City Offices', href: '/offices' },
         { label: 'Lugar lang!', href: '/routes' },
+        { label: 'Discover Butuan (Tourism)', href: '/tourism' },
         { label: 'Business Permits (CBPLD)', href: '/offices/cbpld' },
         { label: 'Civil Registry (CCRD)', href: '/offices/ccrd' },
         { label: 'Health & Hospital (CHD / BMC)', href: '/offices/chd' },

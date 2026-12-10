@@ -5,6 +5,7 @@ import {
   Building2,
   Bus,
   ClipboardList,
+  Compass,
   FileSpreadsheet,
   Hammer,
   MapPin,
@@ -46,6 +47,14 @@ const transparencyRows = [
     italic: true,
     description: 'Interactive Butuan multicab route map & trip planner.',
     icon: <Bus className="h-4 w-4 text-ed-navy" />,
+  },
+  {
+    to: '/tourism',
+    scope: '14 Spots · 4 Festivals',
+    title: 'Tourism & Heritage',
+    italic: false,
+    description: 'Museums, Mt. Mayapay, festivals, palagsing & travel guides.',
+    icon: <Compass className="h-4 w-4 text-ed-navy" />,
   },
   {
     to: '/officials',
