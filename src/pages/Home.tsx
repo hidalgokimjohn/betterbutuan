@@ -13,7 +13,7 @@ import {
   Users,
 } from 'lucide-react';
 import Hero from '../components/sections/Hero';
-import CityDemographicsSection from '../components/sections/CityDemographicsSection';
+import ButuanStoryDeck from '../components/sections/ButuanStoryDeck';
 import SEO from '../components/SEO';
 import Section from '../components/ui/Section';
 import SectionHeader from '../components/ui/SectionHeader';
@@ -121,7 +121,7 @@ const Home: React.FC = () => {
       <main className="flex-grow">
         <Hero />
 
-        <CityDemographicsSection />
+        <ButuanStoryDeck />
 
         <Section tone="tint">
           <SectionHeader
