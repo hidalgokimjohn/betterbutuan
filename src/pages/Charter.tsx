@@ -23,16 +23,10 @@ import {
 const POPULAR_SEARCHES = [
   { label: 'Business Permit', query: 'business permit' },
   { label: 'Birth Certificate', query: 'live birth' },
-  { label: 'Marriage License', query: 'marriage' },
-  { label: 'Senior / OSCA ID', query: 'OSCA' },
+  { label: 'OSCA / Senior ID', query: 'OSCA' },
   { label: 'PWD ID', query: 'Persons with Disabilities' },
   { label: 'Building Permit', query: 'building permit' },
   { label: 'Real Property Tax', query: 'real property tax' },
-  { label: 'Vaccines', query: 'immunization' },
-  { label: 'CT Scan / BMC', query: 'CT Scan' },
-  { label: 'Anti-Rabies', query: 'rabies' },
-  { label: 'Scholarships', query: 'scholar' },
-  { label: 'Motorela / MTOP', query: 'motorela' },
 ];
 
 const isFreeFee = (fee: string) => /^none\b|free/i.test(fee.trim());
@@ -139,37 +133,31 @@ export default function Charter() {
         description="Search all 302 official City Government of Butuan Citizen’s Charter 2026 services across 29 departments—requirements checklists, fees, processing times, and office contacts."
       />
 
-      {/* Flat Band Navy Search Header */}
-      <section className="bg-ed-navy-2 py-10 text-white md:py-14">
+      {/* Compact Band Navy Search Header */}
+      <section className="bg-ed-navy-2 py-5 text-white md:py-7">
         <Container>
           <Breadcrumbs
-            className="mb-5 text-white/80 [&_a]:text-white/85 [&_span]:text-white"
+            className="mb-3 text-white/80 [&_a]:text-white/85 [&_span]:text-white"
             items={[
               { label: 'Home', href: '/' },
               { label: 'Citizen’s Charter 2026', href: '/charter' },
             ]}
           />
-          <div className="max-w-[860px]">
-            <p className="eyebrow text-white/80">
-              City Government of Butuan · Citizen’s Charter 2026 (1st Edition)
+          <div className="max-w-[760px]">
+            <p className="eyebrow text-[11px] text-white/75">
+              2026 Citizen’s Charter · {data?.totalServices ?? 302} Services ·{' '}
+              {data?.totalDepartments ?? 29} Offices
             </p>
-            <h1 className="mt-3 font-display text-[clamp(30px,5vw,52px)] font-bold leading-[1.05] tracking-[-0.02em] text-white">
-              What city service do you need today?
+            <h1 className="mt-1.5 font-display text-[clamp(24px,3.2vw,34px)] font-bold leading-[1.08] tracking-[-0.02em] text-white">
+              Citizen’s Charter Directory
             </h1>
-            <p className="mt-3 max-w-[720px] text-base leading-relaxed text-white/85">
-              Search all{' '}
-              <strong>{data?.totalServices ?? 302} official services</strong>{' '}
-              across <strong>{data?.totalDepartments ?? 29} departments</strong>
-              —requirements checklists, fees, processing times, and office
-              contacts.
-            </p>
 
-            <div className="mt-6 max-w-[680px]">
+            <div className="mt-3.5 max-w-[620px]">
               <label htmlFor="charter-search" className="sr-only">
                 Search Butuan City Citizen’s Charter services
               </label>
               <div className="relative">
-                <Search className="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-ed-ink-4" />
+                <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-ed-ink-4" />
                 <input
                   id="charter-search"
                   type="search"
@@ -178,15 +166,15 @@ export default function Charter() {
                     setQuery(e.target.value);
                     setViewMode('services');
                   }}
-                  placeholder="Search e.g. birth certificate, business permit, OSCA, PWD, rabies, CT scan…"
-                  className="w-full bg-white py-3 pr-11 pl-12 text-sm text-ed-ink shadow-sm placeholder:text-ed-ink-4 focus:outline-none md:text-base"
+                  placeholder="Search service, permit, ID, or office…"
+                  className="w-full bg-white py-2.5 pr-10 pl-10 text-sm text-ed-ink shadow-sm placeholder:text-ed-ink-4 focus:outline-none"
                 />
                 {query && (
                   <button
                     type="button"
                     onClick={() => setQuery('')}
                     aria-label="Clear search"
-                    className="absolute top-1/2 right-3 -translate-y-1/2 p-1 text-ed-ink-4 hover:text-ed-ink"
+                    className="absolute top-1/2 right-2.5 -translate-y-1/2 p-1 text-ed-ink-4 hover:text-ed-ink"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -194,10 +182,10 @@ export default function Charter() {
               </div>
             </div>
 
-            <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
-              <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.12em] text-white/75">
+            <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+              <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.12em] text-white/70">
                 <Sparkles className="h-3 w-3" />
-                Popular:
+                Quick:
               </span>
               {POPULAR_SEARCHES.map(item => (
                 <button
@@ -210,7 +198,7 @@ export default function Charter() {
                     setScope('external');
                     setViewMode('services');
                   }}
-                  className="border border-white/25 bg-white/10 px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-white hover:text-ed-navy-ink"
+                  className="border border-white/25 bg-white/10 px-2 py-0.5 text-[11px] font-medium text-white transition-colors hover:bg-white hover:text-ed-navy-ink"
                 >
                   {item.label}
                 </button>
@@ -221,7 +209,7 @@ export default function Charter() {
       </section>
 
       {/* Compact Filters + Clean Tabular Results */}
-      <Section id="charter-results" className="py-8 md:py-10">
+      <Section id="charter-results" className="py-6 md:py-7">
         {loading && (
           <div className="border border-ed-rule bg-ed-paper-2 p-8 text-center text-sm text-ed-ink-2">
             Loading all 302 official Butuan City Citizen’s Charter services…

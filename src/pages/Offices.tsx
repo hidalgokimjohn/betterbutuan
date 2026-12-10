@@ -65,48 +65,43 @@ export default function Offices() {
         description="Browse all 29 City Government of Butuan departments and offices, their exact floor/location, emails, phone numbers, satellite health centers, and corresponding 2026 Citizen’s Charter services."
       />
 
-      <section className="bg-ed-navy-2 py-10 text-white md:py-14">
+      <section className="bg-ed-navy-2 py-5 text-white md:py-7">
         <Container>
           <Breadcrumbs
-            className="mb-5 text-white/80 [&_a]:text-white/85 [&_span]:text-white"
+            className="mb-3 text-white/80 [&_a]:text-white/85 [&_span]:text-white"
             items={[
               { label: 'Home', href: '/' },
               { label: 'City Offices', href: '/offices' },
             ]}
           />
-          <div className="max-w-[840px]">
-            <p className="eyebrow text-white/80">
-              City Government of Butuan · 29 Departments &amp; Satellite Offices
+          <div className="max-w-[720px]">
+            <p className="eyebrow text-[11px] text-white/75">
+              Butuan City Hall · 29 Departments
             </p>
-            <h1 className="mt-3 font-display text-[clamp(30px,5vw,52px)] font-bold leading-[1.05] tracking-[-0.02em] text-white">
-              City Offices &amp; Their Services
+            <h1 className="mt-1.5 font-display text-[clamp(24px,3.2vw,34px)] font-bold leading-[1.08] tracking-[-0.02em] text-white">
+              City Offices &amp; Services
             </h1>
-            <p className="mt-3 max-w-[740px] text-base leading-relaxed text-white/85">
-              Select any Butuan City Hall office to view its location, official
-              email, contact numbers, satellite offices, and all corresponding
-              2026 Citizen’s Charter services.
-            </p>
 
-            <div className="mt-6 max-w-[640px]">
+            <div className="mt-3.5 max-w-[560px]">
               <label htmlFor="office-search" className="sr-only">
                 Search city offices or services
               </label>
               <div className="relative">
-                <Search className="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-ed-ink-4" />
+                <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-ed-ink-4" />
                 <input
                   id="office-search"
                   type="search"
                   value={query}
                   onChange={e => setQuery(e.target.value)}
-                  placeholder="Search office name, acronym (CBPLD, CCRD, CHD), or service…"
-                  className="w-full bg-white py-3 pr-11 pl-12 text-sm text-ed-ink shadow-sm placeholder:text-ed-ink-4 focus:outline-none md:text-base"
+                  placeholder="Search office, code (CBPLD, CCRD, CHD), or service…"
+                  className="w-full bg-white py-2.5 pr-10 pl-10 text-sm text-ed-ink shadow-sm placeholder:text-ed-ink-4 focus:outline-none"
                 />
                 {query && (
                   <button
                     type="button"
                     onClick={() => setQuery('')}
                     aria-label="Clear search"
-                    className="absolute top-1/2 right-3 -translate-y-1/2 p-1 text-ed-ink-4 hover:text-ed-ink"
+                    className="absolute top-1/2 right-2.5 -translate-y-1/2 p-1 text-ed-ink-4 hover:text-ed-ink"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -117,7 +112,7 @@ export default function Offices() {
         </Container>
       </section>
 
-      <Section className="py-8 md:py-10">
+      <Section className="py-6 md:py-7">
         {/* Compact Topic Filter Chips */}
         <div className="mb-5 flex flex-wrap gap-1.5 border-b border-ed-rule pb-4">
           <button
@@ -172,18 +167,14 @@ export default function Offices() {
               <table className="w-full min-w-[860px] border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-ed-ink bg-ed-paper-2 font-mono text-[11px] uppercase tracking-wider text-ed-ink-3">
-                    <th className="w-24 px-4 py-3 font-semibold">Code</th>
-                    <th className="px-3 py-3 font-semibold">
-                      Office &amp; Sample Services
-                    </th>
-                    <th className="w-60 px-3 py-3 font-semibold">Location</th>
-                    <th className="w-56 px-3 py-3 font-semibold">
-                      Email &amp; Phone
-                    </th>
-                    <th className="w-28 px-3 py-3 text-center font-semibold">
+                    <th className="w-20 px-4 py-2.5 font-semibold">Code</th>
+                    <th className="px-3 py-2.5 font-semibold">Office</th>
+                    <th className="w-56 px-3 py-2.5 font-semibold">Location</th>
+                    <th className="w-52 px-3 py-2.5 font-semibold">Contact</th>
+                    <th className="w-24 px-3 py-2.5 text-center font-semibold">
                       Services
                     </th>
-                    <th className="w-28 px-4 py-3 text-right font-semibold">
+                    <th className="w-24 px-4 py-2.5 text-right font-semibold">
                       Open
                     </th>
                   </tr>
@@ -191,84 +182,62 @@ export default function Offices() {
                 <tbody className="divide-y divide-ed-rule">
                   {filteredDepartments.map(dept => {
                     const contact = charterOffices[dept.slug];
-                    const deptServices = servicesByDept.get(dept.slug) || [];
-                    const sample = (
-                      deptServices.filter(s => s.scope === 'external').length > 0
-                        ? deptServices.filter(s => s.scope === 'external')
-                        : deptServices
-                    ).slice(0, 2);
 
                     return (
                       <tr
                         key={dept.slug}
                         className="transition-colors hover:bg-ed-paper-2/80"
                       >
-                        <td className="px-4 py-3.5 align-top">
-                          <span className="inline-block bg-ed-navy-tint px-2 py-0.5 font-mono text-xs font-bold text-ed-navy">
+                        <td className="px-4 py-2.5 align-top">
+                          <span className="inline-block bg-ed-navy-tint px-2 py-0.5 font-mono text-[11px] font-bold text-ed-navy">
                             {dept.acronym}
                           </span>
                         </td>
-                        <td className="px-3 py-3.5 align-top">
+                        <td className="px-3 py-2.5 align-top">
                           <Link
                             to={`/offices/${dept.slug}`}
-                            className="font-display text-[15px] font-bold text-ed-ink no-underline hover:text-ed-navy hover:underline"
+                            className="font-display text-sm font-bold text-ed-ink no-underline hover:text-ed-navy hover:underline"
                           >
                             {dept.name}
                           </Link>
                           <span className="mt-0.5 block font-mono text-[10px] text-ed-ink-4">
                             {dept.topic}
                           </span>
-                          {sample.length > 0 && (
-                            <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-ed-ink-3">
-                              {sample.map(svc => (
-                                <Link
-                                  key={svc.id}
-                                  to={`/charter/${svc.departmentSlug}/${svc.slug}`}
-                                  className="max-w-[280px] truncate text-ed-ink-2 no-underline hover:text-ed-navy hover:underline"
-                                >
-                                  • {svc.title}
-                                </Link>
-                              ))}
-                            </div>
-                          )}
                         </td>
-                        <td className="px-3 py-3.5 align-top text-xs leading-relaxed text-ed-ink-2">
-                          {contact?.address}
+                        <td className="px-3 py-2.5 align-top text-xs text-ed-ink-2">
+                          <span className="line-clamp-2">{contact?.address}</span>
                           {contact?.satellites && contact.satellites.length > 0 && (
-                            <span className="mt-1 block font-mono text-[10px] text-ed-navy">
-                              +{contact.satellites.length} satellite office
+                            <span className="mt-0.5 block font-mono text-[10px] text-ed-navy">
+                              +{contact.satellites.length} satellite
                               {contact.satellites.length > 1 ? 's' : ''}
                             </span>
                           )}
                         </td>
-                        <td className="px-3 py-3.5 align-top text-xs">
+                        <td className="px-3 py-2.5 align-top text-xs">
                           {contact?.email && (
                             <a
                               href={`mailto:${contact.email}`}
-                              className="inline-flex items-center gap-1 font-mono text-ed-navy underline"
+                              className="inline-flex items-center gap-1 font-mono text-[11px] text-ed-navy underline"
                             >
                               <Mail className="h-3 w-3 shrink-0" />
                               {contact.email}
                             </a>
                           )}
                           {contact?.phone && (
-                            <span className="mt-1 block font-mono text-[11px] text-ed-ink-3">
+                            <span className="mt-0.5 block font-mono text-[11px] text-ed-ink-3">
                               {contact.phone}
                             </span>
                           )}
                         </td>
-                        <td className="px-3 py-3.5 text-center align-top font-mono text-xs text-ed-ink">
+                        <td className="px-3 py-2.5 text-center align-top font-mono text-xs text-ed-ink">
                           <strong>{dept.totalCount}</strong>
-                          <span className="block text-[10px] text-ed-ink-4">
-                            {dept.externalCount} public
-                          </span>
                         </td>
-                        <td className="px-4 py-3.5 text-right align-top">
+                        <td className="px-4 py-2.5 text-right align-top">
                           <Link
                             to={`/offices/${dept.slug}`}
                             className="inline-flex items-center gap-1 text-xs font-semibold text-ed-navy no-underline hover:underline"
                           >
-                            Services
+                            View
                             <ArrowRight className="h-3.5 w-3.5" />
                           </Link>
                         </td>

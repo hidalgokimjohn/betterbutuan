@@ -44,15 +44,15 @@ export default function Search() {
 
   return (
     <main className="flex-grow">
-      <section className="bg-ed-navy-2 py-12 text-white md:py-16">
+      <section className="bg-ed-navy-2 py-5 text-white md:py-7">
         <Container>
-          <p className="eyebrow text-white/75">Search</p>
-          <h1 className="mt-4 font-display text-[clamp(32px,5vw,56px)] font-bold leading-none tracking-[-0.02em] text-white">
+          <p className="eyebrow text-[11px] text-white/75">Search</p>
+          <h1 className="mt-1.5 font-display text-[clamp(24px,3.2vw,34px)] font-bold leading-[1.08] tracking-[-0.02em] text-white">
             Find a service or office
           </h1>
-          <div className="mt-8 flex max-w-2xl items-center border-[1.5px] border-white bg-ed-paper">
+          <div className="mt-4 flex max-w-xl items-center border border-white bg-ed-paper">
             <SearchIcon
-              className="ml-4 h-5 w-5 shrink-0 text-ed-ink-4"
+              className="ml-3.5 h-4 w-4 shrink-0 text-ed-ink-4"
               aria-hidden
             />
             <input
@@ -61,7 +61,7 @@ export default function Search() {
               onChange={e => setQuery(e.target.value || null)}
               placeholder="Try: business permit"
               aria-label="Search services, departments, guides"
-              className="min-w-0 flex-1 border-0 bg-transparent px-4 py-4 font-display text-xl text-ed-ink outline-none placeholder:italic placeholder:text-ed-ink-4 max-md:py-3 max-md:text-lg"
+              className="min-w-0 flex-1 border-0 bg-transparent px-3 py-2.5 text-sm text-ed-ink outline-none placeholder:italic placeholder:text-ed-ink-4"
               autoFocus
             />
           </div>

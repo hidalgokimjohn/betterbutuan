@@ -35,26 +35,21 @@ export default function Budget() {
         description={`FY 2026 annual budget overview (${cityProfile.fy2026Budget}), mandatory statutory funds, COA audit links, DBM releases, and PhilGEPS procurement records for ${cityProfile.name}.`}
       />
 
-      <section className="border-b border-ed-rule bg-ed-paper-2 py-10 md:py-14">
+      <section className="border-b border-ed-rule bg-ed-paper-2 py-5 md:py-7">
         <Container>
           <Breadcrumbs
-            className="mb-6"
+            className="mb-3"
             items={[
               { label: 'Home', href: '/' },
               { label: 'Budget & Transparency', href: '/budget' },
             ]}
           />
-          <p className="eyebrow text-ed-navy">
-            Fiscal Transparency · Public Finance
+          <p className="eyebrow text-[11px] text-ed-navy">
+            Fiscal Transparency · {cityProfile.fy2026Budget}
           </p>
-          <h1 className="mt-3 font-display text-[clamp(32px,5vw,56px)] font-bold leading-[1.05] tracking-[-0.02em] text-ed-ink">
-            Butuan City Budget &amp; Financial Records
+          <h1 className="mt-1.5 font-display text-[clamp(24px,3.2vw,34px)] font-bold leading-[1.08] tracking-[-0.02em] text-ed-ink">
+            Butuan City Budget &amp; Audit Records
           </h1>
-          <p className="mt-4 max-w-[760px] text-lg leading-relaxed text-ed-ink-2 max-md:text-base">
-            Access annual appropriations, statutory development and calamity
-            fund rules, and direct links to verified financial disclosures from
-            the City Budget Office, Commission on Audit (COA), DBM, and DILG.
-          </p>
         </Container>
       </section>
 
@@ -63,7 +58,6 @@ export default function Budget() {
           index="01"
           label="Fiscal Snapshot"
           title="Key Budget & Statutory Highlights"
-          description="Every figure below cites official public sources from the City Government of Butuan, DBM, and COA."
         />
 
         <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
@@ -112,9 +106,8 @@ export default function Budget() {
       <Section tone="tint">
         <SectionHeader
           index="02"
-          label="How Local Funds Work"
-          title="Revenue & Expenditure Cycle (RA 7160)"
-          description="How Philippine Highly Urbanized Cities finance public services and report expenditures."
+          label="RA 7160"
+          title="Revenue & Expenditure Cycle"
         />
 
         <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
@@ -158,8 +151,7 @@ export default function Budget() {
         <SectionHeader
           index="03"
           label="Primary Sources"
-          title="Official Financial Disclosure & Audit Portals"
-          description="Verify raw budget releases, audit findings, and active procurement notices directly from official repositories."
+          title="Official Disclosure & Audit Portals"
         />
 
         <div className="overflow-x-auto border border-ed-rule bg-ed-paper">

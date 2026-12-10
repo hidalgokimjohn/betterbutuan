@@ -45,14 +45,11 @@ function OfficialRow({
             } shrink-0 border border-ed-rule bg-ed-paper-2 object-cover object-top`}
           />
           <div className="min-w-0">
-            <p className="font-display text-base font-bold leading-snug text-ed-ink">
+            <p className="font-display text-sm font-bold leading-snug text-ed-ink">
               {person.name}
             </p>
             <p className="mt-0.5 font-mono text-[11px] font-semibold uppercase tracking-wide text-ed-navy">
               {person.title}
-            </p>
-            <p className="mt-1 text-xs leading-relaxed text-ed-ink-2">
-              {person.roleDetail}
             </p>
           </div>
         </div>
@@ -187,74 +184,56 @@ export default function Officials() {
         description={`Official portraits and directory of elected officials (2025–2028 term), 17th Sangguniang Panlungsod councilors, 27 standing committees, and all 30 City Hall offices of ${cityProfile.name}.`}
       />
 
-      <section className="relative overflow-hidden border-b border-ed-rule bg-ed-paper-2 py-10 md:py-14">
+      <section className="relative overflow-hidden border-b border-ed-rule bg-ed-paper-2 py-5 md:py-7">
         <Container className="relative">
           {/* Evenly centered faded City of Butuan seal watermark aligned with container */}
           <img
             src={`${import.meta.env.BASE_URL}images/logos/butuan-city-seal-lg.png`}
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 right-[6%] hidden h-[330px] w-[330px] -translate-y-1/2 select-none object-contain opacity-[0.14] mix-blend-multiply md:block lg:right-[11%] lg:h-[390px] lg:w-[390px] xl:right-[13%]"
+            className="pointer-events-none absolute top-1/2 right-[6%] hidden h-[180px] w-[180px] -translate-y-1/2 select-none object-contain opacity-[0.14] mix-blend-multiply md:block lg:right-[11%] lg:h-[210px] lg:w-[210px] xl:right-[13%]"
           />
           <div className="relative z-10">
             <Breadcrumbs
-              className="mb-6"
+              className="mb-3"
               items={[
                 { label: 'Home', href: '/' },
                 { label: 'Officials & Departments', href: '/officials' },
               ]}
             />
-            <div className="max-w-[740px]">
-              <p className="eyebrow text-ed-navy">
+            <div className="max-w-[700px]">
+              <p className="eyebrow text-[11px] text-ed-navy">
                 {cityProfile.term} Term · {cityProfile.spNumber}
               </p>
-              <h1 className="mt-3 font-display text-[clamp(32px,5vw,56px)] font-bold leading-[1.05] tracking-[-0.02em] text-ed-ink">
+              <h1 className="mt-1.5 font-display text-[clamp(24px,3.2vw,34px)] font-bold leading-[1.08] tracking-[-0.02em] text-ed-ink">
                 City Officials &amp; Departments
               </h1>
-              <p className="mt-4 text-lg leading-relaxed text-ed-ink-2 max-md:text-base">
-                Complete tabular roster of Butuan City’s elected executive,
-                legislative, and congressional officials, all 27 Sangguniang
-                Panlungsod standing committees, and 30 City Hall offices.
-              </p>
-              <div className="mt-5 flex flex-wrap gap-2">
+              <div className="mt-3 flex flex-wrap gap-1.5">
                 <a
                   href="#executive"
-                  className="border border-ed-rule-strong bg-ed-paper px-3 py-1.5 font-mono text-xs font-medium text-ed-ink no-underline transition-colors hover:border-ed-navy hover:text-ed-navy"
+                  className="border border-ed-rule-strong bg-ed-paper px-2.5 py-1 font-mono text-[11px] font-medium text-ed-ink no-underline transition-colors hover:border-ed-navy hover:text-ed-navy"
                 >
-                  01 Executive &amp; District ({topLeaders.length})
+                  01 Executive ({topLeaders.length})
                 </a>
                 <a
                   href="#council"
-                  className="border border-ed-rule-strong bg-ed-paper px-3 py-1.5 font-mono text-xs font-medium text-ed-ink no-underline transition-colors hover:border-ed-navy hover:text-ed-navy"
+                  className="border border-ed-rule-strong bg-ed-paper px-2.5 py-1 font-mono text-[11px] font-medium text-ed-ink no-underline transition-colors hover:border-ed-navy hover:text-ed-navy"
                 >
                   02 City Council ({councilors.length + exOfficio.length})
                 </a>
                 <a
                   href="#committees"
-                  className="border border-ed-rule-strong bg-ed-paper px-3 py-1.5 font-mono text-xs font-medium text-ed-ink no-underline transition-colors hover:border-ed-navy hover:text-ed-navy"
+                  className="border border-ed-rule-strong bg-ed-paper px-2.5 py-1 font-mono text-[11px] font-medium text-ed-ink no-underline transition-colors hover:border-ed-navy hover:text-ed-navy"
                 >
-                  03 Standing Committees ({standingCommittees.length})
+                  03 Committees ({standingCommittees.length})
                 </a>
                 <a
                   href="#departments"
-                  className="border border-ed-rule-strong bg-ed-paper px-3 py-1.5 font-mono text-xs font-medium text-ed-ink no-underline transition-colors hover:border-ed-navy hover:text-ed-navy"
+                  className="border border-ed-rule-strong bg-ed-paper px-2.5 py-1 font-mono text-[11px] font-medium text-ed-ink no-underline transition-colors hover:border-ed-navy hover:text-ed-navy"
                 >
                   04 City Offices ({charterOfficeList.length})
                 </a>
               </div>
-              <p className="mt-3 font-mono text-xs text-ed-ink-4">
-                Official portraits, city seal, and committee assignments sourced
-                from{' '}
-                <a
-                  href="https://www.butuan.gov.ph/city-officials/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-ed-navy underline"
-                >
-                  butuan.gov.ph/city-officials
-                </a>
-                .
-              </p>
             </div>
           </div>
         </Container>
@@ -266,7 +245,6 @@ export default function Officials() {
           index="01"
           label="Executive & Congressional"
           title="Chief Executive & District Leadership"
-          description="Elected for the 2025–2028 term serving Butuan City and the 1st District of Agusan del Norte."
         />
         <div className="overflow-x-auto border border-ed-rule bg-ed-paper">
           <table className="w-full min-w-[680px] border-collapse text-left">
@@ -336,7 +314,6 @@ export default function Officials() {
           index="02"
           label={cityProfile.spNumber}
           title="Sangguniang Panlungsod (City Council)"
-          description="All 12 elected City Councilors and 2 Ex-Officio members presided over by City Vice Mayor Hon. Reynante B. Desiata."
         />
 
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -415,7 +392,6 @@ export default function Officials() {
           index="03"
           label="Legislative Oversight"
           title={`All ${standingCommittees.length} Standing Committees`}
-          description="Find which City Council committee handles appropriations, health, traffic, housing, environment, or local ordinances."
         />
 
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -492,9 +468,8 @@ export default function Officials() {
       <Section id="departments" tone="tint">
         <SectionHeader
           index="04"
-          label="2026 Citizen’s Charter Directory"
-          title="All 30 City Offices, Satellite Units & Contacts"
-          description="Official office locations, @butuan.gov.ph emails, contact numbers, and direct links to each office’s Citizen’s Charter services."
+          label="2026 Citizen’s Charter"
+          title="All 30 City Offices & Contacts"
         />
 
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">

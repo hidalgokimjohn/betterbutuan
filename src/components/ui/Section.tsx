@@ -19,7 +19,7 @@ export default function Section({
   tone?: keyof typeof tones;
 }) {
   return (
-    <section className={cn('py-12 md:py-16', tones[tone], className)} id={id}>
+    <section className={cn('py-7 md:py-9', tones[tone], className)} id={id}>
       <Container>{children}</Container>
     </section>
   );

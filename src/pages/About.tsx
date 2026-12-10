@@ -32,24 +32,22 @@ export default function About() {
         description="About BetterButuan — an independent, open-source civic transparency portal for Butuan City built under the BetterGov.ph initiative."
       />
 
-      <section className="border-b border-ed-rule bg-ed-paper-2 py-10 md:py-14">
+      <section className="border-b border-ed-rule bg-ed-paper-2 py-5 md:py-7">
         <Container>
           <Breadcrumbs
-            className="mb-6"
+            className="mb-3"
             items={[
               { label: 'Home', href: '/' },
               { label: 'About BetterButuan', href: '/about' },
             ]}
           />
-          <p className="eyebrow text-ed-navy">BetterGov.ph Civic Initiative</p>
-          <h1 className="mt-3 font-display text-[clamp(32px,5vw,56px)] font-bold leading-[1.05] tracking-[-0.02em] text-ed-ink">
+          <p className="eyebrow text-[11px] text-ed-navy">BetterGov.ph Civic Initiative</p>
+          <h1 className="mt-1.5 font-display text-[clamp(24px,3.2vw,34px)] font-bold leading-[1.08] tracking-[-0.02em] text-ed-ink">
             About BetterButuan
           </h1>
-          <p className="mt-4 max-w-[760px] text-lg leading-relaxed text-ed-ink-2 max-md:text-base">
-            BetterButuan is an independent, community-maintained digital
-            transparency and public services portal for {cityProfile.name},{' '}
-            {cityProfile.region} — built using the open-source BetterGov.ph LGU
-            starter kit.
+          <p className="mt-1.5 max-w-[680px] text-sm text-ed-ink-2">
+            Independent, open-source digital transparency and public services
+            portal for {cityProfile.name}.
           </p>
         </Container>
       </section>

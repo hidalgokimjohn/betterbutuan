@@ -31,28 +31,22 @@ export default function Barangays() {
         description={`Complete searchable directory of all ${cityProfile.barangayCount} barangays of ${cityProfile.name} (${cityProfile.poblacionCount} Poblacion and ${cityProfile.nonPoblacionCount} Non-Poblacion barangays).`}
       />
 
-      <section className="border-b border-ed-rule bg-ed-paper-2 py-10 md:py-14">
+      <section className="border-b border-ed-rule bg-ed-paper-2 py-5 md:py-7">
         <Container>
           <Breadcrumbs
-            className="mb-6"
+            className="mb-3"
             items={[
               { label: 'Home', href: '/' },
               { label: 'Barangays', href: '/barangays' },
             ]}
           />
-          <p className="eyebrow text-ed-navy">
-            PSGC Subdivision · {cityProfile.barangayCount} Barangays
+          <p className="eyebrow text-[11px] text-ed-navy">
+            {cityProfile.barangayCount} Barangays · {cityProfile.poblacionCount}{' '}
+            Poblacion · {cityProfile.nonPoblacionCount} Non-Poblacion
           </p>
-          <h1 className="mt-3 font-display text-[clamp(32px,5vw,56px)] font-bold leading-[1.05] tracking-[-0.02em] text-ed-ink">
+          <h1 className="mt-1.5 font-display text-[clamp(24px,3.2vw,34px)] font-bold leading-[1.08] tracking-[-0.02em] text-ed-ink">
             All 86 Barangays of Butuan City
           </h1>
-          <p className="mt-4 max-w-[760px] text-lg leading-relaxed text-ed-ink-2 max-md:text-base">
-            Butuan City is politically subdivided into{' '}
-            <strong>{cityProfile.barangayCount} barangays</strong> spanning{' '}
-            {cityProfile.landAreaSqKm}: {cityProfile.poblacionCount} Poblacion
-            (Barangays 1–27) and {cityProfile.nonPoblacionCount} non-poblacion
-            urban and rural barangays.
-          </p>
         </Container>
       </section>
 

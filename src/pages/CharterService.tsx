@@ -136,11 +136,11 @@ export default function CharterService() {
 
       {/* Screen-Only Interactive Web View */}
       <div className="print:hidden">
-      {/* Editorial Service Header */}
-      <section className="border-b border-ed-rule bg-ed-paper-2 py-8 md:py-12">
+      {/* Compact Editorial Service Header */}
+      <section className="border-b border-ed-rule bg-ed-paper-2 py-5 md:py-7">
         <Container>
           <Breadcrumbs
-            className="mb-5"
+            className="mb-3"
             items={[
               { label: 'Home', href: '/' },
               { label: 'City Offices', href: '/offices' },
@@ -155,54 +155,54 @@ export default function CharterService() {
             ]}
           />
 
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="bg-ed-navy px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-white">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="bg-ed-navy px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-white">
               {service.departmentAcronym}
             </span>
-            <span className="border border-ed-rule-strong bg-ed-paper px-2.5 py-1 font-mono text-[11px] text-ed-ink-2">
+            <span className="border border-ed-rule-strong bg-ed-paper px-2 py-0.5 font-mono text-[11px] text-ed-ink-2">
               {service.classification}
             </span>
-            <span className="border border-ed-rule-strong bg-ed-paper px-2.5 py-1 font-mono text-[11px] text-ed-ink-2">
+            <span className="border border-ed-rule-strong bg-ed-paper px-2 py-0.5 font-mono text-[11px] text-ed-ink-2">
               {service.scope === 'internal'
                 ? 'Internal CGB Service'
                 : service.transactionLabel}
             </span>
             <span className="font-mono text-[11px] text-ed-ink-4">
-              2026 Charter · Page {service.pdfPage}
+              Page {service.pdfPage}
             </span>
           </div>
 
-          <h1 className="mt-4 max-w-[920px] font-display text-[clamp(26px,4vw,44px)] font-bold leading-[1.08] tracking-[-0.02em] text-ed-ink">
+          <h1 className="mt-2.5 max-w-[880px] font-display text-[clamp(22px,3vw,32px)] font-bold leading-[1.12] tracking-[-0.02em] text-ed-ink">
             {service.title}
           </h1>
 
-          <p className="mt-4 max-w-[820px] text-base leading-relaxed text-ed-ink-2 md:text-lg">
+          <p className="mt-2 max-w-[780px] text-sm leading-relaxed text-ed-ink-2">
             {service.description}
           </p>
 
           {/* At-a-Glance Citizen Summary Strip */}
-          <dl className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="border border-ed-rule bg-ed-paper p-4">
+          <dl className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            <div className="border border-ed-rule bg-ed-paper px-3.5 py-2.5">
               <dt className="eyebrow flex items-center gap-1.5 text-[10px] text-ed-ink-4">
-                <Clock className="h-3.5 w-3.5 text-ed-navy" />
-                Total Processing Time
+                <Clock className="h-3 w-3 text-ed-navy" />
+                Processing Time
               </dt>
-              <dd className="mt-1.5 font-display text-lg font-bold text-ed-ink">
+              <dd className="mt-1 font-display text-sm font-bold text-ed-ink md:text-base">
                 {service.totalProcessingTime}
               </dd>
             </div>
 
-            <div className="border border-ed-rule bg-ed-paper p-4">
+            <div className="border border-ed-rule bg-ed-paper px-3.5 py-2.5">
               <dt className="eyebrow flex items-center gap-1.5 text-[10px] text-ed-ink-4">
                 {free ? (
-                  <CheckCircle2 className="h-3.5 w-3.5 text-ed-sage" />
+                  <CheckCircle2 className="h-3 w-3 text-ed-sage" />
                 ) : (
                   <span className="font-mono font-bold text-ed-navy">₱</span>
                 )}
-                Fees to be Paid
+                Fees
               </dt>
               <dd
-                className={`mt-1.5 font-display text-lg font-bold ${
+                className={`mt-1 font-display text-sm font-bold md:text-base ${
                   free ? 'text-ed-sage' : 'text-ed-ink'
                 }`}
               >
@@ -210,22 +210,22 @@ export default function CharterService() {
               </dd>
             </div>
 
-            <div className="border border-ed-rule bg-ed-paper p-4">
+            <div className="border border-ed-rule bg-ed-paper px-3.5 py-2.5">
               <dt className="eyebrow flex items-center gap-1.5 text-[10px] text-ed-ink-4">
-                <Users className="h-3.5 w-3.5 text-ed-navy" />
+                <Users className="h-3 w-3 text-ed-navy" />
                 Who May Avail
               </dt>
-              <dd className="mt-1.5 text-sm font-medium leading-snug text-ed-ink">
+              <dd className="mt-1 line-clamp-2 text-xs font-medium leading-snug text-ed-ink">
                 {service.whoMayAvail}
               </dd>
             </div>
 
-            <div className="border border-ed-rule bg-ed-paper p-4">
+            <div className="border border-ed-rule bg-ed-paper px-3.5 py-2.5">
               <dt className="eyebrow flex items-center gap-1.5 text-[10px] text-ed-ink-4">
-                <Building2 className="h-3.5 w-3.5 text-ed-navy" />
-                Responsible Office
+                <Building2 className="h-3 w-3 text-ed-navy" />
+                Office
               </dt>
-              <dd className="mt-1.5 text-sm font-medium leading-snug text-ed-ink">
+              <dd className="mt-1 line-clamp-2 text-xs font-medium leading-snug text-ed-ink">
                 {service.officeOrDivision}
               </dd>
             </div>

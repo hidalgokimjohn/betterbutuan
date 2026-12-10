@@ -42,26 +42,21 @@ export default function Projects() {
         description={`Track ongoing and multi-phase local government and DPWH Butuan City District Engineering Office infrastructure and social programs in ${cityProfile.name}.`}
       />
 
-      <section className="border-b border-ed-rule bg-ed-paper-2 py-10 md:py-14">
+      <section className="border-b border-ed-rule bg-ed-paper-2 py-5 md:py-7">
         <Container>
           <Breadcrumbs
-            className="mb-6"
+            className="mb-3"
             items={[
               { label: 'Home', href: '/' },
               { label: 'Public Projects', href: '/projects' },
             ]}
           />
-          <p className="eyebrow text-ed-navy">
-            FY 2025–2026 Infrastructure &amp; Convergence
+          <p className="eyebrow text-[11px] text-ed-navy">
+            FY 2025–2026 · City Government &amp; DPWH Region XIII
           </p>
-          <h1 className="mt-3 font-display text-[clamp(32px,5vw,56px)] font-bold leading-[1.05] tracking-[-0.02em] text-ed-ink">
+          <h1 className="mt-1.5 font-display text-[clamp(24px,3.2vw,34px)] font-bold leading-[1.08] tracking-[-0.02em] text-ed-ink">
             Public Projects in Butuan City
           </h1>
-          <p className="mt-4 max-w-[760px] text-lg leading-relaxed text-ed-ink-2 max-md:text-base">
-            Tabular tracker of major local development projects and national
-            convergence works implemented by the City Government of Butuan,
-            DPWH Region XIII, and the Butuan City District Engineering Office.
-          </p>
         </Container>
       </section>
 

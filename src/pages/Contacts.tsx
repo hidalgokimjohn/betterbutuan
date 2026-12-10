@@ -72,29 +72,24 @@ export default function Contacts() {
       />
 
       {/* Alert Red reserved strictly for emergency services */}
-      <section className="bg-ed-red py-10 text-white md:py-12">
+      <section className="bg-ed-red py-5 text-white md:py-7">
         <Container>
           <Breadcrumbs
-            className="mb-6 text-white/80 [&_a]:text-white/85 [&_span]:text-white"
+            className="mb-3 text-white/80 [&_a]:text-white/85 [&_span]:text-white"
             items={[
               { label: 'Home', href: '/' },
               { label: 'Contacts & Emergency Hotlines', href: '/contacts' },
             ]}
           />
-          <div className="flex items-start gap-4">
-            <AlertTriangle className="mt-1 h-8 w-8 shrink-0" aria-hidden />
+          <div className="flex items-center gap-3">
+            <AlertTriangle className="h-6 w-6 shrink-0" aria-hidden />
             <div>
-              <p className="eyebrow text-white/85">
-                24/7 Emergency Response · Butuan City
+              <p className="eyebrow text-[11px] text-white/85">
+                24/7 Emergency Response · National Hotline: 911
               </p>
-              <h1 className="mt-2 font-display text-[clamp(30px,5vw,52px)] font-bold leading-[1.05] tracking-[-0.02em] text-white">
+              <h1 className="mt-1 font-display text-[clamp(24px,3.2vw,34px)] font-bold leading-[1.08] tracking-[-0.02em] text-white">
                 Emergency Hotlines &amp; City Contacts
               </h1>
-              <p className="mt-3 max-w-[720px] text-base leading-relaxed text-white/90">
-                Save these verified numbers for immediate disaster, medical,
-                fire, or police assistance anywhere in Butuan City. National
-                Emergency Hotline: <strong>911</strong>.
-              </p>
             </div>
           </div>
         </Container>
@@ -105,7 +100,6 @@ export default function Contacts() {
           index="01"
           label="Emergency Services"
           title="Disaster, Medical, Fire & Police Hotlines"
-          description="Sourced from official City Government of Butuan (butuan.gov.ph) public directories."
         />
 
         <div className="overflow-x-auto border border-ed-rule border-t-4 border-t-ed-red bg-ed-paper">
@@ -193,9 +187,8 @@ export default function Contacts() {
       <Section tone="tint">
         <SectionHeader
           index="02"
-          label="City Government Offices"
+          label="City Government"
           title="Butuan City Hall & Verified Portals"
-          description="For permits, civil registry, tax payments, and non-emergency city services (Mon–Fri, 8:00 AM – 5:00 PM)."
         />
 
         <div className="mb-6 overflow-x-auto border border-ed-rule bg-ed-paper">
@@ -296,9 +289,8 @@ export default function Contacts() {
       <Section>
         <SectionHeader
           index="03"
-          label="2026 Charter Health & Social Satellites"
+          label="Satellite Units"
           title="Main Health Centers, OSCA & PDAO"
-          description="Direct barangay-accessible satellite offices from Pages 1538–1540 of the 2026 Citizen’s Charter."
         />
 
         <div className="overflow-x-auto border border-ed-rule bg-ed-paper">

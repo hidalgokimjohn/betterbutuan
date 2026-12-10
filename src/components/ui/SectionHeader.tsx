@@ -9,8 +9,7 @@ interface SectionHeaderProps {
 }
 
 /**
- * Broadsheet-style section opener: an optional figure and mono label sitting
- * on an ink rule, followed by the section title and lede.
+ * Compact broadsheet-style section header: crisp eyebrow + title with minimal vertical height.
  */
 export default function SectionHeader({
   title,
@@ -20,26 +19,19 @@ export default function SectionHeader({
   className,
 }: SectionHeaderProps) {
   return (
-    <div className={cn('mb-10 max-md:mb-8', className)}>
+    <div className={cn('mb-4 border-b border-ed-rule pb-3', className)}>
       {(index || label) && (
-        <div className="flex items-baseline gap-4 border-b border-ed-ink pb-4">
-          {index && (
-            <span className="font-display text-[clamp(32px,4vw,48px)] font-bold leading-none text-ed-navy">
-              {index}
-            </span>
-          )}
-          {label && (
-            <span className="eyebrow tracking-[0.2em] text-ed-ink-3">
-              {label}
-            </span>
-          )}
+        <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-ed-navy">
+          {index && <span>{index}</span>}
+          {index && label && <span className="text-ed-ink-4">·</span>}
+          {label && <span className="text-ed-ink-3">{label}</span>}
         </div>
       )}
-      <h2 className="mt-6 max-w-[850px] font-display text-[clamp(26px,3.5vw,40px)] font-bold leading-[1.1] tracking-[-0.02em] text-ed-ink">
+      <h2 className="mt-1 font-display text-xl font-bold leading-snug tracking-[-0.015em] text-ed-ink md:text-2xl">
         {title}
       </h2>
       {description && (
-        <p className="mt-3 max-w-[720px] text-lg leading-relaxed text-ed-ink-2 max-md:text-base">
+        <p className="mt-1 max-w-[680px] text-sm leading-relaxed text-ed-ink-2">
           {description}
         </p>
       )}

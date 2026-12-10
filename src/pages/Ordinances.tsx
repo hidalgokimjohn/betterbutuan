@@ -43,24 +43,19 @@ export default function Ordinances() {
         description={`City ordinances, codified local laws, and 17th Sangguniang Panlungsod legislative records for ${cityProfile.name}.`}
       />
 
-      <section className="border-b border-ed-rule bg-ed-paper-2 py-10 md:py-14">
+      <section className="border-b border-ed-rule bg-ed-paper-2 py-5 md:py-7">
         <Container>
           <Breadcrumbs
-            className="mb-6"
+            className="mb-3"
             items={[
               { label: 'Home', href: '/' },
               { label: 'Ordinances & Resolutions', href: '/ordinances' },
             ]}
           />
-          <p className="eyebrow text-ed-navy">{cityProfile.spNumber}</p>
-          <h1 className="mt-3 font-display text-[clamp(32px,5vw,56px)] font-bold leading-[1.05] tracking-[-0.02em] text-ed-ink">
+          <p className="eyebrow text-[11px] text-ed-navy">{cityProfile.spNumber}</p>
+          <h1 className="mt-1.5 font-display text-[clamp(24px,3.2vw,34px)] font-bold leading-[1.08] tracking-[-0.02em] text-ed-ink">
             City Ordinances &amp; Local Codes
           </h1>
-          <p className="mt-4 max-w-[760px] text-lg leading-relaxed text-ed-ink-2 max-md:text-base">
-            Curated tabular index of recent Sangguniang Panlungsod enactments
-            and codified municipal laws governing Butuan City. Full PDF copies
-            and session journals are hosted on the official SP portal.
-          </p>
         </Container>
       </section>
 

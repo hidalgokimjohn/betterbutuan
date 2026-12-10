@@ -3,7 +3,6 @@ import { Link, useParams } from 'react-router';
 import {
   ArrowLeft,
   ArrowRight,
-  Building2,
   CheckCircle2,
   Mail,
   MapPin,
@@ -106,10 +105,10 @@ export default function OfficeDetail() {
         description={`Official office location, contact email, phone numbers, satellite offices, and all corresponding 2026 Citizen’s Charter services of ${office?.name ?? 'Butuan City Office'}.`}
       />
 
-      <section className="border-b border-ed-rule bg-ed-paper-2 py-8 md:py-12">
+      <section className="border-b border-ed-rule bg-ed-paper-2 py-5 md:py-7">
         <Container>
           <Breadcrumbs
-            className="mb-5"
+            className="mb-3"
             items={[
               { label: 'Home', href: '/' },
               { label: 'City Offices', href: '/offices' },
@@ -120,57 +119,44 @@ export default function OfficeDetail() {
             ]}
           />
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-center">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="bg-ed-navy px-2.5 py-0.5 font-mono text-xs font-bold uppercase text-white">
+                <span className="bg-ed-navy px-2 py-0.5 font-mono text-[11px] font-bold uppercase text-white">
                   {office?.acronym}
                 </span>
                 {office?.topic && (
                   <span className="font-mono text-xs text-ed-ink-4">
-                    {office.topic}
+                    {office.topic} · {bundle?.services.length ?? '…'} services
                   </span>
                 )}
               </div>
-              <h1 className="mt-2.5 font-display text-[clamp(26px,4vw,44px)] font-bold leading-[1.08] tracking-[-0.02em] text-ed-ink">
+              <h1 className="mt-2 font-display text-[clamp(22px,3vw,32px)] font-bold leading-[1.1] tracking-[-0.02em] text-ed-ink">
                 {office?.name}
               </h1>
-              <p className="mt-3 max-w-[680px] text-sm leading-relaxed text-ed-ink-2 md:text-base">
-                All <strong>{bundle?.services.length ?? '…'} official services</strong>{' '}
-                under the 2026 Citizen’s Charter—click any row for the document
-                checklist, steps, and printable worksheet.
-              </p>
             </div>
 
             {office && (
-              <div className="border-t-4 border-r border-b border-l border-ed-rule border-t-ed-navy bg-ed-paper p-4 text-xs">
-                <span className="eyebrow flex items-center gap-1.5 text-[10px] text-ed-navy">
-                  <Building2 className="h-3.5 w-3.5" />
-                  Office Contact
-                </span>
-                <div className="mt-2.5 space-y-2 text-ed-ink-2">
-                  <div className="flex items-start gap-2">
-                    <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ed-navy" />
-                    <span>{office.address}</span>
-                  </div>
+              <div className="border-l-4 border-ed-navy bg-ed-paper px-3.5 py-2.5 text-xs text-ed-ink-2">
+                <div className="flex items-start gap-2">
+                  <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ed-navy" />
+                  <span>{office.address}</span>
+                </div>
+                <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1">
                   {office.email && (
-                    <div className="flex items-center gap-2">
-                      <Mail className="h-3.5 w-3.5 shrink-0 text-ed-navy" />
-                      <a
-                        href={`mailto:${office.email}`}
-                        className="font-mono font-semibold text-ed-navy underline"
-                      >
-                        {office.email}
-                      </a>
-                    </div>
+                    <a
+                      href={`mailto:${office.email}`}
+                      className="inline-flex items-center gap-1 font-mono font-semibold text-ed-navy underline"
+                    >
+                      <Mail className="h-3 w-3 shrink-0" />
+                      {office.email}
+                    </a>
                   )}
                   {office.phone && (
-                    <div className="flex items-start gap-2">
-                      <Phone className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ed-navy" />
-                      <span className="font-mono font-semibold text-ed-ink">
-                        {office.phone}
-                      </span>
-                    </div>
+                    <span className="inline-flex items-center gap-1 font-mono font-semibold text-ed-ink">
+                      <Phone className="h-3 w-3 shrink-0 text-ed-navy" />
+                      {office.phone}
+                    </span>
                   )}
                 </div>
               </div>
