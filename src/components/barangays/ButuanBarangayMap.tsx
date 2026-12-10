@@ -28,7 +28,7 @@ import {
   getFeatureCenterLatLng,
 } from '../../lib/geoUtils';
 
-type BasemapId = 'light' | 'streets' | 'satellite' | 'minimal';
+type BasemapId = 'topo' | 'streets' | 'satellite' | 'gray' | 'minimal';
 type InspectorTab = 'mayor' | 'vmrep' | 'councilors' | 'centers';
 
 interface Props {
@@ -65,22 +65,26 @@ const MAJOR_LABELS = new Set([
 
 const BASEMAPS: Record<
   BasemapId,
-  { label: string; url?: string; attribution?: string; subdomains?: string }
+  { label: string; url?: string; attribution?: string }
 > = {
-  light: {
-    label: 'Light',
-    url: 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
-    attribution: '&copy; OpenStreetMap &copy; CARTO',
-    subdomains: 'abcd',
+  topo: {
+    label: 'Terrain',
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+    attribution: 'Tiles &copy; Esri',
   },
   streets: {
     label: 'Streets',
-    url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-    attribution: '&copy; OpenStreetMap contributors',
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+    attribution: 'Tiles &copy; Esri',
   },
   satellite: {
     label: 'Satellite',
     url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    attribution: 'Tiles &copy; Esri',
+  },
+  gray: {
+    label: 'Clean',
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
     attribution: 'Tiles &copy; Esri',
   },
   minimal: {
@@ -253,7 +257,7 @@ export default function ButuanBarangayMap({
   const labelLayerRef = useRef<L.LayerGroup | null>(null);
   const gpsMarkerRef = useRef<L.CircleMarker | null>(null);
 
-  const [basemap, setBasemap] = useState<BasemapId>('light');
+  const [basemap, setBasemap] = useState<BasemapId>('topo');
   const [fillOpacity, setFillOpacity] = useState(0.76);
   const [showLabels, setShowLabels] = useState(true);
   const [mapZoom, setMapZoom] = useState(11);
@@ -444,7 +448,6 @@ export default function ButuanBarangayMap({
     if (cfg.url) {
       const tl = L.tileLayer(cfg.url, {
         attribution: cfg.attribution,
-        subdomains: cfg.subdomains ?? 'abc',
         maxZoom: 18,
       });
       tl.addTo(map);
