@@ -62,7 +62,7 @@ export default function Tourism() {
   const [selectedCategory, setSelectedCategory] =
     useState<(typeof CATEGORIES)[number]>('All');
   const [activeTab, setActiveTab] = useState<ActiveTab>('destinations');
-  const [destView, setDestView] = useState<'table' | 'gallery'>('table');
+  const [destView, setDestView] = useState<'table' | 'gallery'>('gallery');
   const [query, setQuery] = useState('');
   const [articleTopic, setArticleTopic] =
     useState<(typeof ARTICLE_TOPICS)[number]>('All');
@@ -237,18 +237,6 @@ export default function Tourism() {
               <div className="inline-flex border border-ed-rule-strong bg-ed-paper p-0.5">
                 <button
                   type="button"
-                  onClick={() => setDestView('table')}
-                  className={`inline-flex items-center gap-1 px-2.5 py-1 font-mono text-[11px] font-semibold ${
-                    destView === 'table'
-                      ? 'bg-ed-ink text-white'
-                      : 'text-ed-ink-2 hover:text-ed-ink'
-                  }`}
-                >
-                  <Table2 className="h-3.5 w-3.5" />
-                  Table
-                </button>
-                <button
-                  type="button"
                   onClick={() => setDestView('gallery')}
                   className={`inline-flex items-center gap-1 px-2.5 py-1 font-mono text-[11px] font-semibold ${
                     destView === 'gallery'
@@ -258,6 +246,18 @@ export default function Tourism() {
                 >
                   <LayoutGrid className="h-3.5 w-3.5" />
                   Photos
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDestView('table')}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 font-mono text-[11px] font-semibold ${
+                    destView === 'table'
+                      ? 'bg-ed-ink text-white'
+                      : 'text-ed-ink-2 hover:text-ed-ink'
+                  }`}
+                >
+                  <Table2 className="h-3.5 w-3.5" />
+                  Table
                 </button>
               </div>
             </div>
