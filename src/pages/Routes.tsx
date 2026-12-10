@@ -101,7 +101,7 @@ export default function Routes() {
           src={`${import.meta.env.BASE_URL}images/logos/butuan-city-seal-lg.png`}
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 right-4 hidden h-[280px] w-[280px] -translate-y-1/2 select-none object-contain opacity-[0.12] brightness-0 invert md:block lg:right-8 lg:h-[340px] lg:w-[340px]"
+          className="pointer-events-none absolute top-1/2 right-[6%] hidden h-[340px] w-[340px] -translate-y-1/2 select-none object-contain opacity-[0.13] brightness-0 invert md:block lg:right-[11%] lg:h-[400px] lg:w-[400px] xl:right-[13%]"
         />
         <Container className="relative z-10">
           <Breadcrumbs

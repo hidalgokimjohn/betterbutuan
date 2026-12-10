@@ -25,7 +25,7 @@ export default function Hero() {
           src={`${import.meta.env.BASE_URL}images/logos/butuan-city-seal-lg.png`}
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 right-4 hidden h-[300px] w-[300px] -translate-y-1/2 select-none object-contain opacity-[0.14] brightness-0 invert md:block lg:right-8 lg:h-[380px] lg:w-[380px]"
+          className="pointer-events-none absolute top-1/2 right-[6%] hidden h-[380px] w-[380px] -translate-y-1/2 select-none object-contain opacity-[0.14] brightness-0 invert md:block lg:right-[10%] lg:h-[460px] lg:w-[460px] xl:right-[12%]"
         />
         <div className="relative z-10 max-w-[820px] animate-fade-in">
           <p className="eyebrow text-white/80">{eyebrow}</p>

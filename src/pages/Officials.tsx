@@ -200,7 +200,7 @@ export default function Officials() {
             src={`${import.meta.env.BASE_URL}images/logos/butuan-city-seal-lg.png`}
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 right-4 hidden h-[240px] w-[240px] -translate-y-1/2 select-none object-contain opacity-[0.14] mix-blend-multiply md:block lg:right-8 lg:h-[290px] lg:w-[290px]"
+            className="pointer-events-none absolute top-1/2 right-[6%] hidden h-[330px] w-[330px] -translate-y-1/2 select-none object-contain opacity-[0.14] mix-blend-multiply md:block lg:right-[11%] lg:h-[390px] lg:w-[390px] xl:right-[13%]"
           />
           <div className="relative z-10">
             <Breadcrumbs
