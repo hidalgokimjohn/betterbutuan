@@ -1,67 +1,20 @@
-# Request Special Collection Services for Hazardous Waste & E-Waste — Lapu-Lapu City
+# Request Special Waste Collection (Hazardous Materials & E-Waste) — Butuan City
 
-Hazardous and electronic wastes (e-waste) cannot be disposed of with regular garbage. The City Environment and Natural Resources Office (CENRO) and barangays coordinate **special collection drives** and drop-off services for these items.
-
----
-
-## 1) What Counts as Hazardous & E-Waste?
-
-| Category                       | Examples                                                                           | Notes                                                       |
-| ------------------------------ | ---------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| **Household Hazardous Waste**  | Batteries, fluorescent bulbs, used paints/solvents, pesticides, cleaning chemicals | Toxic and can pollute soil/water                            |
-| **Electronic Waste (E-Waste)** | Old cellphones, computers, printers, TVs, chargers, cables                         | May contain lead, mercury, cadmium                          |
-| **Medical Waste (Household)**  | Used syringes, sharps, soiled bandages                                             | Should be turned over to health centers for proper disposal |
+Safe handling and coordination guidelines for household hazardous waste, broken electronics (e-waste), used batteries, and bulky debris in Butuan City.
 
 ---
 
-## 2) How to Request Special Collection
+## Items That Require Special Handling
 
-1. **Contact your Barangay Hall**
-   - Ask for the **Barangay Environment Committee** or Solid Waste desk.
-   - Provide details: type of waste, approximate volume, and your address.
+Do **not** mix the following with regular curbside garbage:
 
-2. **Barangay forwards request to CENRO**
-   - CENRO schedules a **special truck pickup** or directs you to the next citywide collection event.
-   - Some barangays coordinate with **accredited junkshops/recyclers**.
+- **Electronic Waste (E-Waste):** Old phones, computers, printers, TVs, and chargers
+- **Household Hazardous Waste:** Used batteries, fluorescent/CFL lamps, paints, solvents, pesticides, and used motor oil
+- **Healthcare / Infectious Waste:** Used syringes, sharps, and clinic waste (must be handled by DENR-EMB accredited TSD haulers)
 
-3. **Prepare items for pickup/drop-off**
-   - Store in sealed, clearly labeled containers or boxes.
-   - Do not mix hazardous waste with household garbage.
+## How to Coordinate Disposal
 
-4. **Follow the scheduled collection**
-   - Place items outside only when instructed, or bring them to the barangay/CENRO drop-off point.
-
----
-
-## 3) Other Disposal Options
-
-- **Barangay E-Waste Drives** — many barangays organize quarterly e-waste collection campaigns.
-- **School/NGO Drives** — occasionally schools or civic groups run e-waste donation drives in coordination with the City.
-- **Accredited Junkshops/Collectors** — some accept electronics for recycling; ask CENRO for the accredited list.
-
----
-
-## 4) Contact Information
-
-- **City Environment and Natural Resources Office (CENRO)**  
-  Lapu-Lapu City Hall, Government Complex, Brgy. Pajo  
-  Phone: (032) 340-0004 (City Hall trunkline, ask for CENRO)  
-  Updates: [Lapu-Lapu City Government Facebook Page](https://www.facebook.com/lapulapucitygovernment)
-
-- **Barangay Halls** — Environment/Solid Waste desk for barangay-level pickup scheduling.
-
----
-
-## 5) Tips for Households
-
-- Keep a **separate box** for batteries, bulbs, and small electronics.
-- Do not break bulbs or dismantle devices — this increases risk of contamination.
-- Join **barangay or school e-waste drives** regularly to avoid stockpiling.
-- Encourage neighbors to **bundle requests together** — barangays often schedule collection faster for group requests.
-
----
-
-### Reminder
-
-✅ Never dispose of hazardous waste or e-waste with your regular garbage.  
-✅ Always coordinate with your **Barangay Hall** or **CENRO** for proper and safe collection.
+1. **Store Safely:** Keep hazardous items sealed in labeled, leak-proof containers away from children and flood-prone ground floors.
+2. **Coordinate with CENRD & Barangay MRF:** Contact the **City Environment and Natural Resources Department (CENRD)** at **Butuan City Hall Complex, J.P. Rosales Avenue, Brgy. Doongan** for scheduled special waste drop-off drives or bulk hauling clearances.
+3. **Commercial & Medical Generators:** Businesses and clinics must engage **DENR-EMB Caraga (Region XIII)** accredited Treatment, Storage, and Disposal (TSD) transporters in accordance with RA 6969.
+4. **Official Information:** Visit [butuan.gov.ph](https://www.butuan.gov.ph) or call City Hall at `(085) 342-3074`.

@@ -1,53 +1,36 @@
 {
-  "site_name": "Lapu Lapu City Portal",
-  "site_description": "A community-run portal for the Lapu Lapu City",
+  "site_name": "BetterButuan",
+  "site_description": "A community-run transparency and public services portal for Butuan City",
   "hero": {
-    "title": "Welcome to BetterGov.ph",
-    "subtitle": "A community-run portal to find information of the Lapu Lapu City Government",
-    "nationalId": "National ID",
-    "birthCertificate": "Birth Certificate",
-    "businessRegistration": "Business Registration"
+    "title": "Butuan City",
+    "subtitle": "An independent, community-maintained portal making Butuan City's officials, annual budgets, public projects, ordinances, barangays, and citizen services easy to find and understand.",
+    "nationalId": "Officials",
+    "birthCertificate": "FY 2026 Budget",
+    "businessRegistration": "Public Services"
   },
   "services": {
-    "title": "Services & Information",
-    "governmentServices": "Government Services",
-    "description": "Access official government services quickly and easily. Find what you need for citizenship, business, education, and more.",
+    "title": "Citizen Services & Guides",
+    "governmentServices": "Butuan City Services",
+    "description": "Step-by-step guides to permits, health care, education, social welfare, waste management, and disaster preparedness in Butuan City.",
     "viewAll": "View All Services",
     "viewAllCategory": "View All"
   },
   "governmentActivity": {
-    "title": "Government Activity",
-    "description": "Stay updated with the latest government activities and announcements."
-  },
-  "weather": {
-    "title": "Weather Updates"
-  },
-  "forex": {
-    "title": "Foreign Exchange Rates"
-  },
-  "news": {
-    "title": "Latest News & Updates"
+    "title": "Local Government & Public Records",
+    "description": "Explore Butuan City departments, legislative ordinances, transparency documents, and civic participation channels."
   },
   "footer": {
-    "copyright": "© 2025 BetterGov. All content is public domain unless otherwise specified."
+    "copyright": "© 2026 BetterButuan — Independent civic portal under the BetterGov.ph initiative. All original content is public domain."
   },
   "navbar": {
-    "government": "Government",
     "services": "Services",
-    "hotlines": "Hotlines",
-    "holidays": "Holidays"
-  },
-  "joinUs": {
-    "stripTitle": "🚀 Join the #CivicTech Revolution",
-    "stripSubtitle": "Help build the future of the Philippines and governance through technology",
-    "joinNow": "Join Now",
-    "discord": "Discord",
-    "bannerTitle": "Join the #CivicTech Revolution",
-    "bannerSubtitle": "Help build the future of the Philippines and governance through technology.",
-    "bannerHighlight": "Volunteer-led. Open source. Community-driven.",
-    "joinMovement": "Join Our Movement",
-    "or": "or",
-    "joinDiscord": "Join Discord",
-    "features": "🚀 Infrastructure • 💡 Mentorship • 🤝 Community • 🏢 Office Space"
+    "officials": "Officials",
+    "budget": "Budget",
+    "projects": "Projects",
+    "ordinances": "Ordinances",
+    "barangays": "Barangays",
+    "contacts": "Contacts & Hotlines",
+    "government": "Departments",
+    "about": "About"
   }
 }

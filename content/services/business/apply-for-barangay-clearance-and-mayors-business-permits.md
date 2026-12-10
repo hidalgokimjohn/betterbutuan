@@ -1,65 +1,54 @@
-# How to Set Up a Business Partnership
+# Apply for Barangay Clearance and Mayor’s Business Permit — Butuan City
 
-## Step 1: Register with SEC
+Step-by-step guide to registering a new business, obtaining a Barangay Business Clearance, securing a Mayor’s Business Permit at the Butuan City Business Permits and Licensing Department (BPLD), and registering with BIR RDO No. 103.
 
-**Prepare documents:**
+---
 
-- Partnership name (check via [SEC eSPARC](https://espac.sec.gov.ph/))
-- Notarized Articles of Partnership
-- IDs/TINs of partners, office address, capital structure
+## Step 1: Register Your Business Name
 
-**File online** through [SEC eSPARC](https://espac.sec.gov.ph/) and pay fees.
+- **Sole Proprietorship:** Register online via [DTI BNRS](https://bnrs.dti.gov.ph/) or visit the DTI Caraga / Agusan del Norte Provincial Office in Butuan City.
+- **Partnership or Corporation:** Register through [SEC eSPARC](https://esparc.sec.gov.ph/).
+- **Cooperative:** Register with the Cooperative Development Authority (CDA) Caraga Extension Office.
 
-**Output:** SEC Certificate of Recording + Approved Business Name
+## Step 2: Secure a Barangay Business Clearance
 
-## Step 2: Apply for Business Permit
+Visit the **Barangay Hall** where your business will operate (one of Butuan City’s 86 barangays) with:
 
-Go to **Lapu-Lapu City BPLO** (Business Permit and Licensing Office).
+- DTI / SEC / CDA Certificate of Registration
+- Valid government-issued ID of the owner or authorized representative
+- Lease Contract or Proof of Ownership of the business premises
+- Community Tax Certificate (Cedula)
 
-**Requirements:**
+## Step 3: Apply at Butuan City BPLD (Business One-Stop Shop)
 
-- Unified Application Form
-- SEC Certificate of Registration + Articles of Partnership
-- Occupancy Permit (if owner) OR Lease Contract (if renting)
-- Community Tax Certificate (CTC)
+Submit your application to the **Business Permits and Licensing Department (BPLD)** at the **Butuan City Hall Complex, J.P. Rosales Avenue, Brgy. Doongan**, or check online filing updates on [butuan.gov.ph](https://www.butuan.gov.ph).
 
-Apply in person or online via [Lapu-Lapu Online Business Permit Portal](https://businesspermit.lapulapucity.gov.ph/).
+**Core Requirements:**
 
-> Note: Inspections may include zoning, sanitary, and fire safety checks.
+- Unified Business Permit Application Form
+- DTI / SEC / CDA Registration Certificate
+- Barangay Business Clearance
+- Contract of Lease (if renting) or Transfer Certificate of Title / Tax Declaration (if owned)
+- Occupancy Permit / Zoning Clearance (City Planning & Development Department)
+- Sanitary Permit (City Health Office) & Fire Safety Inspection Certificate (BFP Butuan)
+- Community Tax Certificate (Cedula)
 
-## Step 3: Register with BIR
+## Step 4: Register with BIR RDO No. 103 (Butuan City)
 
-File at the **BIR Revenue District Office (RDO)** where your office is located.
+Register with **BIR Revenue District Office No. 103 (Butuan City)** using BIR Form 1901 (sole proprietors) or BIR Form 1903 (partnerships/corporations):
 
-- Fill out [BIR Form 1903](https://www.bir.gov.ph/images/1903%20Jan%202024.pdf)
-- Submit SEC Certificate + Articles of Partnership + valid IDs
-- Pay registration fee + Documentary Stamp Tax (DST)
+- Submit DTI/SEC registration, Mayor’s Permit (or proof of application), and valid IDs.
+- Apply for Authority to Print (ATP) invoices/receipts and register Books of Accounts.
+- Authorized Agent Banks in Butuan City include Land Bank of the Philippines and Bank of Commerce branches.
 
-**Within 30 days of receiving BIR Certificate:**
+## Step 5: Register as an Employer (If Hiring Staff)
 
-- Apply for Authority to Print Receipts (Form 1906) OR enroll in e-invoicing
-- Register your Books of Accounts
+Enroll your business and employees with [SSS](https://www.sss.gov.ph/), [PhilHealth](https://www.philhealth.gov.ph/), and [Pag-IBIG Fund](https://www.pagibigfund.gov.ph/) regional/branch offices in Butuan City.
 
-## Step 4: Register as Employer (if hiring)
+## Quick Checklist
 
-Enroll with:
-
-- [SSS](https://www.sss.gov.ph/)
-- [PhilHealth](https://www.philhealth.gov.ph/)
-- [Pag-IBIG](https://www.pagibigfund.gov.ph/)
-
-## Process Flow
-
-1. SEC name check + register via [SEC eSPARC](https://espac.sec.gov.ph/)
-2. Secure Barangay Certification + site/lease documents
-3. Apply for Business Permit at [Lapu-Lapu BPLO](https://businesspermit.lapulapucity.gov.ph/)
-4. File BIR Form 1903 → apply ATP → register books
-
-## Document Checklist
-
-- [ ] SEC Articles of Partnership + SEC Certificate
-- [ ] Lease Contract OR Occupancy/Building docs
-- [ ] Lapu-Lapu BPLO Unified Application Form + CTC
-- [ ] BIR Form 1903, IDs, ATP/Books
-
-With these steps, your partnership in Lapu-Lapu City will be fully compliant and ready to operate!
+- [ ] DTI / SEC / CDA Registration Certificate
+- [ ] Barangay Business Clearance from your Butuan barangay
+- [ ] Unified BPLD Application Form + Cedula
+- [ ] Zoning, Sanitary, and BFP Fire Safety Clearances
+- [ ] BIR RDO No. 103 Certificate of Registration (COR)

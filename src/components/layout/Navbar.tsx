@@ -5,7 +5,7 @@ import {
   ChevronDown,
   Globe,
   Search,
-  CheckCircle2,
+  Landmark,
 } from 'lucide-react';
 import { mainNavigation } from '../../data/navigation';
 import type { LanguageType } from '../../types/index';
@@ -14,16 +14,17 @@ import { useTranslation } from 'react-i18next';
 import { LANGUAGES } from '../../i18n/languages';
 import { isMeilisearchEnabled } from '../../lib/meilisearch';
 import Container from '../ui/Container';
+import { cityProfile } from '../../data/butuan';
 
 const utilityLinks = [
-  { label: 'Join Us', href: 'https://bettergov.ph/join-us' },
-  { label: 'About BetterGov', href: 'https://bettergov.ph/about' },
-  { label: 'Official Gov.ph', href: 'https://www.gov.ph' },
-  { label: 'Hotlines', href: 'https://bettergov.ph/philippines/hotlines' },
+  { label: 'BetterLGU Directory', href: 'https://lgu.bettergov.ph' },
+  { label: 'Official butuan.gov.ph', href: cityProfile.officialWebsite },
+  { label: 'SP Ordinances', href: cityProfile.spWebsite },
+  { label: 'Join BetterGov', href: 'https://bettergov.ph/join-us' },
 ];
 
 const navLinkClass =
-  'inline-flex items-center gap-1.5 whitespace-nowrap px-5 py-3 font-display text-base font-semibold text-ed-ink-2 no-underline transition-colors hover:bg-ed-navy-tint hover:text-ed-navy';
+  'inline-flex items-center gap-1.5 whitespace-nowrap px-4 py-3 font-display text-[15px] font-semibold text-ed-ink-2 no-underline transition-colors hover:bg-ed-navy-tint hover:text-ed-navy';
 
 const mobileLinkClass =
   'flex w-full items-center justify-between px-4 py-3 font-display text-base font-semibold text-ed-ink-2 hover:bg-ed-navy-tint hover:text-ed-navy';
@@ -34,8 +35,6 @@ const Navbar: React.FC = () => {
   const { t, i18n } = useTranslation('common');
   const headerRef = useRef<HTMLElement>(null);
 
-  // Publish the sticky header's height so in-page anchors and sticky
-  // sidebars can clear it (see --header-height in index.css).
   useEffect(() => {
     const header = headerRef.current;
     if (!header) return;
@@ -51,7 +50,9 @@ const Navbar: React.FC = () => {
   }, []);
 
   const navLabel = (label: string) =>
-    t(`navbar.${label.replace(' ', '').toLowerCase()}`);
+    t(`navbar.${label.replace(/\s+/g, '').toLowerCase()}`, {
+      defaultValue: label,
+    });
 
   const toggleMenu = () => {
     setIsOpen(!isOpen);
@@ -73,14 +74,19 @@ const Navbar: React.FC = () => {
     i18n.changeLanguage(newLanguage);
   };
 
+  const languageEntries = Object.entries(LANGUAGES).filter(
+    (entry): entry is [string, NonNullable<(typeof LANGUAGES)[LanguageType]>] =>
+      Boolean(entry[1])
+  );
+
   const languageSelect = (className: string) => (
     <select
-      value={i18n.language}
+      value={i18n.language.split('-')[0]}
       onChange={e => changeLanguage(e.target.value as LanguageType)}
       aria-label="Language"
       className={className}
     >
-      {Object.entries(LANGUAGES).map(([code, lang]) => (
+      {languageEntries.map(([code, lang]) => (
         <option key={code} value={code} className="text-ed-ink">
           {lang.nativeName}
         </option>
@@ -94,26 +100,26 @@ const Navbar: React.FC = () => {
       className="sticky top-0 z-50 border-b border-ed-rule bg-ed-paper"
     >
       {/* Utility strip */}
-      <div className="bg-ed-navy-2 text-white">
-        <Container className="flex h-9 items-center justify-between gap-4">
-          <span className="eyebrow hidden text-[10px] text-white/80 md:block">
-            Republic of the Philippines
+      <div className="bg-ed-navy-ink text-white">
+        <Container className="flex min-h-9 items-center justify-between gap-4 py-1.5">
+          <span className="eyebrow hidden shrink-0 whitespace-nowrap text-[10px] text-white/80 lg:block">
+            BetterGov.ph Civic Network · Caraga (Region XIII)
           </span>
-          <div className="flex min-w-0 items-center gap-5 overflow-x-auto whitespace-nowrap text-xs">
+          <div className="flex min-w-0 flex-1 items-center justify-end gap-4 overflow-x-auto whitespace-nowrap text-xs md:overflow-visible">
             {utilityLinks.map(link => (
               <a
                 key={link.href}
                 href={link.href}
                 target="_blank"
                 rel="noreferrer"
-                className="text-white/85 no-underline hover:text-white hover:underline"
+                className="shrink-0 text-white/85 no-underline hover:text-white hover:underline"
               >
                 {link.label}
               </a>
             ))}
-            <div className="hidden md:block">
+            <div className="hidden shrink-0 md:block">
               {languageSelect(
-                'border border-white/30 bg-transparent px-2 py-0.5 text-xs text-white hover:border-white focus:border-white'
+                'border border-white/30 bg-ed-navy-ink px-2 py-0.5 text-xs text-white hover:border-white focus:border-white'
               )}
             </div>
           </div>
@@ -121,35 +127,47 @@ const Navbar: React.FC = () => {
       </div>
 
       {/* Masthead */}
-      <Container className="flex items-center justify-between gap-6 py-4">
+      <Container className="flex items-center justify-between gap-6 py-3.5">
         <div className="flex items-center gap-6">
           <Link
             to="/"
             className="flex items-center gap-3 no-underline"
             onClick={closeMenu}
           >
-            <CheckCircle2
-              className="h-10 w-10 shrink-0 text-ed-navy max-md:h-8 max-md:w-8"
-              aria-hidden
-            />
-            <span className="font-display text-xl font-bold leading-tight tracking-[-0.01em] text-ed-ink max-md:text-lg">
-              {import.meta.env.VITE_GOVERNMENT_NAME}
-            </span>
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-ed-navy-2 text-white max-md:h-8 max-md:w-8">
+              <Landmark className="h-5 w-5" aria-hidden />
+            </div>
+            <div>
+              <span className="block font-display text-xl font-bold leading-tight tracking-[-0.01em] text-ed-ink max-md:text-lg">
+                {cityProfile.portalName}
+              </span>
+              <span className="block font-mono text-[10px] uppercase tracking-[0.12em] text-ed-ink-4">
+                Butuan City · Caraga
+              </span>
+            </div>
           </Link>
-          <p className="eyebrow hidden max-w-[300px] border-l border-ed-rule pl-6 text-[10px] leading-tight tracking-[0.16em] text-ed-ink-3 xl:block">
+          <p className="eyebrow hidden max-w-[320px] border-l border-ed-rule pl-6 text-[10px] leading-tight tracking-[0.14em] text-ed-ink-3 xl:block">
             {t('site_description')}
           </p>
         </div>
 
-        {isMeilisearchEnabled && (
+        <div className="hidden items-center gap-3 lg:flex">
           <Link
-            to="/search"
-            className="hidden h-11 items-center gap-2.5 border border-ed-navy px-5 text-sm font-medium text-ed-navy no-underline transition-colors hover:bg-ed-navy hover:text-white lg:inline-flex"
+            to="/contacts"
+            className="inline-flex h-10 items-center gap-2 border border-ed-red px-4 text-xs font-semibold text-ed-red no-underline transition-colors hover:bg-ed-red hover:text-white"
           >
-            <Search className="h-4 w-4" aria-hidden />
-            Search
+            Emergency Hotlines
           </Link>
-        )}
+          {isMeilisearchEnabled && (
+            <Link
+              to="/search"
+              className="inline-flex h-10 items-center gap-2 border border-ed-navy px-4 text-sm font-medium text-ed-navy no-underline transition-colors hover:bg-ed-navy hover:text-white"
+            >
+              <Search className="h-4 w-4" aria-hidden />
+              Search
+            </Link>
+          )}
+        </div>
 
         {/* Mobile menu button */}
         <button
@@ -198,7 +216,7 @@ const Navbar: React.FC = () => {
             </div>
           ))}
           <Link to="/about" className={navLinkClass}>
-            About
+            {navLabel('About')}
           </Link>
         </Container>
       </nav>
@@ -225,7 +243,7 @@ const Navbar: React.FC = () => {
                   />
                 </button>
                 {activeMenu === item.label && (
-                  <div className="space-y-1 border-l-2 border-ed-navy bg-ed-paper-2 py-2 ml-4">
+                  <div className="ml-4 space-y-1 border-l-2 border-ed-navy bg-ed-paper-2 py-2">
                     {item.children.map(child => (
                       <Link
                         key={child.label}
@@ -251,13 +269,8 @@ const Navbar: React.FC = () => {
             )
           )}
           <Link to="/about" onClick={closeMenu} className={mobileLinkClass}>
-            About
+            {navLabel('About')}
           </Link>
-          {isMeilisearchEnabled && (
-            <Link to="/search" onClick={closeMenu} className={mobileLinkClass}>
-              Search
-            </Link>
-          )}
           <div className="mt-2 flex items-center gap-2 border-t border-ed-rule px-4 pt-4">
             <Globe className="h-5 w-5 text-ed-ink-2" aria-hidden />
             {languageSelect(

@@ -1,15 +1,9 @@
 import type { NavigationItem } from '../types';
 import { serviceCategories as servicesData } from './yamlLoader';
 
-interface Subcategory {
-  name: string;
-  slug: string;
-}
-
 interface Category {
   category: string;
   slug: string;
-  subcategories: Subcategory[];
 }
 
 export const mainNavigation: NavigationItem[] = [
@@ -22,58 +16,68 @@ export const mainNavigation: NavigationItem[] = [
     })),
   },
   {
-    label: 'Government',
-    href: '/government/departments',
+    label: 'Officials',
+    href: '/officials',
+  },
+  {
+    label: 'Budget',
+    href: '/budget',
+  },
+  {
+    label: 'Projects',
+    href: '/projects',
+  },
+  {
+    label: 'Ordinances',
+    href: '/ordinances',
+  },
+  {
+    label: 'Barangays',
+    href: '/barangays',
+  },
+  {
+    label: 'Contacts',
+    href: '/contacts',
   },
 ];
 
 export const footerNavigation = {
   mainSections: [
     {
-      title: 'About',
+      title: 'Transparency',
       links: [
-        { label: 'About the Portal', href: '/about' },
-        // { label: 'Privacy Policy', href: '/privacy' },
-        // { label: 'Terms of Use', href: '/terms' },
-        { label: 'Accessibility', href: '/accessibility' },
-        { label: 'Contact Us', href: '/about' },
-        { label: 'Community Discord', href: '/discord' },
+        { label: 'Officials & Departments', href: '/officials' },
+        { label: 'Budget & Financial Records', href: '/budget' },
+        { label: 'Public Projects', href: '/projects' },
+        { label: 'Ordinances & Local Codes', href: '/ordinances' },
+        { label: '86 Barangays Directory', href: '/barangays' },
       ],
     },
     {
-      title: 'Services',
+      title: 'Citizen Services',
       links: [
         { label: 'All Services', href: '/services' },
         ...(servicesData.categories as Category[])
-          .slice(0, 6)
+          .slice(0, 4)
           .map(category => ({
             label: category.category,
             href: `/services/${category.slug}`,
           })),
-        { label: 'Hotlines', href: '/philippines/hotlines' },
-        { label: 'Holidays', href: '/philippines/holidays' },
+        { label: 'Emergency Hotlines', href: '/contacts' },
       ],
     },
     {
-      title: 'Government',
+      title: 'Official Sources',
       links: [
-        { label: 'Open Data', href: 'https://data.gov.ph' },
-        { label: 'Freedom of Information', href: 'https://www.foi.gov.ph' },
-        {
-          label: 'Contact Center',
-          href: 'https://contactcenterngbayan.gov.ph',
-        },
-        {
-          label: 'Official Gazette',
-          href: 'https://www.officialgazette.gov.ph',
-        },
+        { label: 'Butuan City Official Portal', href: 'https://www.butuan.gov.ph' },
+        { label: 'Sangguniang Panlungsod', href: 'https://sp.butuan.gov.ph' },
+        { label: 'BetterLGU Directory', href: 'https://lgu.bettergov.ph' },
+        { label: 'Freedom of Information (eFOI)', href: 'https://www.foi.gov.ph' },
+        { label: 'Commission on Audit (COA)', href: 'https://www.coa.gov.ph' },
       ],
     },
   ],
   socialLinks: [
-    { label: 'Facebook', href: 'https://facebook.com/govph' },
-    { label: 'Twitter', href: 'https://twitter.com/govph' },
-    { label: 'Instagram', href: 'https://instagram.com/govph' },
-    { label: 'YouTube', href: 'https://youtube.com/govph' },
+    { label: 'Facebook', href: 'https://www.facebook.com/butuancitypio' },
   ],
 };

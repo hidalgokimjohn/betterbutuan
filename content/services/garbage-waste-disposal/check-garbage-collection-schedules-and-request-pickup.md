@@ -1,74 +1,23 @@
-# Check Garbage Collection Schedules and Request Pickup — Lapu-Lapu City
+# Check Garbage Collection Schedules and Request Pickup — Butuan City
 
-The City Government of Lapu-Lapu manages **regular garbage collection** through the **City Environment and Natural Resources Office (CENRO)** and barangays. Residents and business owners are encouraged to follow the schedule and proper segregation rules.
-
----
-
-## 1) Regular Garbage Collection
-
-**How it works**
-
-- Collection schedules vary **by barangay** (usually **every other day** or **3 times per week**).
-- Trucks assigned to barangays cover **household waste**, **biodegradable**, and **residual/non-recyclable** garbage.
-- Segregation at source is **mandatory** — separate biodegradable, recyclable, residual, and special/hazardous waste.
-
-**Where to check schedules**
-
-1. **Barangay Hall** — each barangay posts its official collection schedule.
-2. **Barangay Facebook Pages** — most update residents when trucks are delayed or rescheduled.
-3. **City Information Office (CIO)** or **CENRO** announcements for citywide advisories (e.g., during holidays or typhoon disruptions).
-
-> Tip: Post the collection calendar on your fridge or gate to remind the household which days to take bins out.
+How Butuan City households and commercial establishments can verify solid waste collection routes, follow the "No Segregation, No Collection" policy, and report missed pickups to CENRD.
 
 ---
 
-## 2) Special Garbage Pickup (Bulk or Non-Routine Waste)
+## Collection Framework in Butuan City
 
-For **bulk waste** (e.g., furniture, appliances, construction debris, yard trimmings), collection is not part of the regular schedule.
+Solid waste collection in Butuan City is managed jointly by the **City Environment and Natural Resources Department (CENRD)** and each of the city’s **86 barangays** under RA 9003 (Ecological Solid Waste Management Act) and the **Butuan City Environment and Solid Waste Management Code**.
 
-**How to request**
+- **Poblacion & Major Thoroughfares (Brgys. 1–27 & Commercial Corridors):** Scheduled curbside collection along designated routes for biodegradable and residual wastes.
+- **Barangay Material Recovery Facilities (MRFs):** Non-poblacion and clustered barangays coordinate localized collection and sorting through barangay MRFs before city hauling.
 
-1. Visit your **Barangay Hall** or contact the **Barangay Environment Committee**.
-2. Provide details: type of waste, estimated volume, and address.
-3. Barangay coordinates with **CENRO** for scheduling a **special truck pickup**.
-4. Some barangays may require a **minimal fee** for bulk or special disposal.
+## Before Putting Out Waste
 
-**Items usually needing special pickup**
+1. Segregate waste cleanly into **Biodegradable**, **Recyclable**, and **Residual** bags/bins.
+2. Place tied bags at designated collection points only during your barangay’s posted schedule window.
+3. Never dump waste into drainage canals or tributaries of the Agusan River, as blocked outfalls worsen urban flooding.
 
-- Large furniture, mattresses, appliances, e-waste
-- Construction/demolition debris
-- Hazardous household waste (paints, chemicals, batteries)
+## Missed Pickup or Route Inquiries
 
----
-
-## 3) Contact Information
-
-- **City Environment and Natural Resources Office (CENRO)**  
-  Lapu-Lapu City Hall, Government Complex, Brgy. Pajo  
-  Phone: (032) 340-0004 (City Hall trunkline, ask for CENRO)  
-  Updates: via **City Information Office** FB page
-
-- **Barangay Halls** — each barangay has an Environment/ Solid Waste desk for local schedules and pickup requests.
-
----
-
-## 4) Quick Tips for Residents
-
-- Put garbage out **only on collection day**, early morning or night before.
-- Use durable, closed containers to prevent animal scattering.
-- For recyclables, check if your barangay has a **Materials Recovery Facility (MRF)** or partner junkshop.
-- During **rainy season/typhoons**, expect **schedule adjustments** — follow CIO or barangay announcements.
-- Avoid burning waste (strictly prohibited under RA 9003 / Clean Air Act).
-
----
-
-## 5) Businesses & Establishments
-
-- Businesses must comply with **segregation** and may need to contract **accredited private haulers** for bulk/industrial waste.
-- Keep proof of disposal (receipts/hauling contracts) for compliance inspections by CENRO.
-
----
-
-### Key Reminder
-
-Following your barangay’s **garbage collection schedule** and properly requesting **special pickups** keeps the city clean and prevents flooding, pests, and health risks.
+- Contact your **Barangay Hall** for barangay-managed collection days.
+- For main-route hauling concerns, coordinate with the **City Environment and Natural Resources Department (CENRD)**, Butuan City Hall Complex, J.P. Rosales Avenue, Brgy. Doongan, or check advisories at [butuan.gov.ph](https://www.butuan.gov.ph).

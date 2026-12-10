@@ -1,49 +1,25 @@
-# Access Maternal Care & Child Immunization — Lapu-Lapu City
+# Access Maternal Care and Child Immunization — Butuan City
 
-The City Health Office (CHO) and barangay health centers provide **prenatal care**, **family planning**, and **free routine child immunization** for residents.
-
----
-
-## Maternal Care (Prenatal & Related Services)
-
-| Service                                                             | Where                       | Schedule                                                               | Requirements                                    | Cost                                                       |
-| ------------------------------------------------------------------- | --------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------- | ---------------------------------------------------------- |
-| Prenatal check-ups (by midwife/nurse; physician referral as needed) | **Barangay Health Centers** | Mon–Fri (typical clinic hours; varies by center)                       | Prenatal record (issued/updated at first visit) | **Free**                                                   |
-| Family Planning counseling & methods                                | **Barangay Health Centers** | Mon–Fri **8:00 AM–4:00 PM**; Sat **8:00 AM–1:00 PM** (except holidays) | Personal appearance for counseling              | **Free** counseling (methods per DOH program availability) |
-
-**Tip:** Bring any previous prenatal card/records and a valid ID. If you’re new, staff will register you and issue the needed record at the health center.
+Free prenatal check-ups, maternal nutrition supplements, safe delivery referrals, and routine childhood immunizations available through the Butuan City Health Office (CHO) and Barangay Health Stations.
 
 ---
 
-## Child Immunization (EPI)
+## Services Offered
 
-Routine childhood vaccines are provided **free** under the Expanded Program on Immunization (EPI).
+- **Prenatal & Postnatal Check-Ups:** Blood pressure monitoring, tetanus toxoid immunization, iron/folic acid supplementation, and high-risk pregnancy referrals to **Butuan Medical Center (BMC)**.
+- **Expanded Program on Immunization (EPI):** Free routine vaccines for infants and children (BCG, Hepatitis B, Pentavalent, OPV/IPV, PCV, MMR) following the DOH immunization schedule.
+- **Lactation & Nutrition Counseling:** Growth monitoring, Vitamin A supplementation, and infant feeding support.
 
-| Age/Visit                          | Vaccines (examples)                                                        | Where                       | Regular Day/Time                                  | Requirements                          | Cost     |
-| ---------------------------------- | -------------------------------------------------------------------------- | --------------------------- | ------------------------------------------------- | ------------------------------------- | -------- |
-| Birth–12 months (per DOH schedule) | **BCG**, **Pentavalent**, **OPV/IPV**, **MMR**, **Hepatitis B**, **PCV13** | **Barangay Health Centers** | **Wednesdays, 8:00 AM–4:00 PM** (except holidays) | **ECCD card** (issued on first visit) | **Free** |
+## Where to Go
 
-> First time? The health worker will **issue an ECCD card** and guide you on next-dose return dates.
+1. **Your Nearest Barangay Health Station (BHS):** Available across Butuan City’s 86 barangays on scheduled maternal/immunization days.
+2. **Butuan City Health Office (CHO):** Main public health hub for specialized consultations, laboratory referrals, and city-wide vaccination drives.
+3. **Butuan Medical Center (BMC):** Km. 5, Baan Highway — city-owned PhilHealth-accredited hospital for facility-based deliveries and obstetric emergencies.
 
----
+## What to Bring
 
-## How to Avail (Quick Steps)
+- Mother and Child Book (or Baby Book / Immunization Card)
+- Valid ID or proof of Butuan City residency
+- PhilHealth ID / Member Data Record (MDR), if enrolled
 
-1. **Go to your Barangay Health Center** during clinic hours (or the posted EPI day for vaccines).
-2. **Register/Update your record:** Prenatal record for mothers, **ECCD card** for children (issued if first time).
-3. **Receive service:** Prenatal assessment, counseling (and TT vaccine/supplements per program), or child vaccination per EPI schedule.
-4. **Book your return date** for follow-ups and next vaccine doses as advised by the health staff.
-
----
-
-## Notes & Extras
-
-- **Medical consultations** at health centers are **free** (Mon–Fri, 8:00 AM–5:00 PM; center schedules apply). Useful if you need a doctor’s assessment alongside prenatal care.
-- The CHO and health centers also run **mother’s classes** and promote **facility-based delivery**; ask your midwife for schedules.
-
----
-
-**References**
-
-- [Lapu-Lapu City Government – Services](https://lapulapucity.gov.ph)
-- [Department of Health – Expanded Program on Immunization](https://doh.gov.ph)
+For emergency obstetric or medical transport, contact **CDRRMD Emergency & Medical Hotline: `0921-768-7287`**.

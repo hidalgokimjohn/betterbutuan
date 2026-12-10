@@ -1,7 +1,8 @@
 {
-  "name": "betterlocalgov",
+  "name": "betterbutuan",
   "private": true,
-  "version": "0.3.0",
+  "version": "1.0.0",
+  "description": "BetterButuan — Community-run digital transparency and public services portal for Butuan City under the BetterGov.ph initiative.",
   "type": "module",
   "scripts": {
     "dev": "vite",

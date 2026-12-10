@@ -1,0 +1,36 @@
+{
+  "site_name": "BetterButuan",
+  "site_description": "Portal ng komunidad para sa transparency at pampublikong serbisyo ng Lungsod ng Butuan",
+  "hero": {
+    "title": "Lungsod ng Butuan",
+    "subtitle": "Isang malayang portal na pinamamahalaan ng komunidad upang gawing madaling mahanap at maunawaan ang mga opisyal, taunang badyet, proyekto, ordinansa, barangay, at serbisyo publiko ng Butuan City.",
+    "nationalId": "Mga Opisyal",
+    "birthCertificate": "Badyet 2026",
+    "businessRegistration": "Mga Serbisyo"
+  },
+  "services": {
+    "title": "Mga Serbisyo at Gabay para sa Mamamayan",
+    "governmentServices": "Mga Serbisyo ng Lungsod ng Butuan",
+    "description": "Mga hakbang-hakbang na gabay para sa business permit, kalusugan, edukasyon, tulong panlipunan, pamamahala ng basura, at kahandaan sa sakuna sa Butuan City.",
+    "viewAll": "Tingnan Lahat ng Serbisyo",
+    "viewAllCategory": "Tingnan Lahat"
+  },
+  "governmentActivity": {
+    "title": "Lokal na Pamahalaan at Pampublikong Tala",
+    "description": "Tuklasin ang mga departamento ng City Hall, mga ordinansa ng Sangguniang Panlungsod, at mga dokumento ng transparency."
+  },
+  "footer": {
+    "copyright": "© 2026 BetterButuan — Malayang civic portal sa ilalim ng inisyatibo ng BetterGov.ph. Pampublikong domain ang orihinal na nilalaman."
+  },
+  "navbar": {
+    "services": "Mga Serbisyo",
+    "officials": "Mga Opisyal",
+    "budget": "Badyet",
+    "projects": "Mga Proyekto",
+    "ordinances": "Mga Ordinansa",
+    "barangays": "Mga Barangay",
+    "contacts": "Kontak at Hotline",
+    "government": "Mga Departamento",
+    "about": "Tungkol"
+  }
+}

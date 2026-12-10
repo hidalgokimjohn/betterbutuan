@@ -1,78 +1,26 @@
-# Enroll Children in LGU Daycare or Preschool Programs — Lapu-Lapu City
+# Enroll Children in Daycare and Early Childhood Programs — Butuan City
 
-The Lapu-Lapu City Government, through the **City Social Welfare and Development Office (CSWDO)** and barangays, operates **daycare centers** and supports **public preschool education**.
-
----
-
-## 1) LGU Daycare Programs
-
-**What’s offered**
-
-- Early childhood care and development for children aged **3–4 years old**.
-- Daily activities on socialization, basic learning skills, play-based lessons, and health/nutrition monitoring.
-- Free or minimal-cost supplementary feeding (depending on barangay program).
-
-**Who can join**
-
-- Children aged **3–4 years old** who are residents of the barangay.
-- Priority is often given to **indigent families** or those referred by barangay officials.
-
-**Requirements (typical)**
-
-- Child’s **birth certificate** (PSA copy or local civil registrar copy).
-- **Barangay clearance** or proof of residency.
-- 1×1 ID photo of the child (for records).
-- Filled-out **Daycare Enrollment Form** (available at the center).
-
-**How to enroll**
-
-1. Visit your **Barangay Daycare Center** or **Barangay Hall** to ask for the enrollment schedule.
-2. Submit required documents and fill out the enrollment form.
-3. Attend the orientation session for parents/guardians (usually held before classes start).
-
-**Cost:** Free (LGU-funded), though some barangays may request voluntary contributions for class materials.
+How parents in Butuan City can enroll children ages 3 to 4 in barangay Child Development Centers (daycare centers) managed in partnership with the City Social Welfare and Development Office (CSWDO).
 
 ---
 
-## 2) Public Preschool (Kindergarten)
+## About Butuan City Child Development Centers
 
-**What’s offered**
+Every barangay in Butuan City operates community **Child Development Centers (CDCs)** providing early childhood care, social development, basic literacy/numeracy readiness, and supplemental feeding programs prior to DepEd Kindergarten.
 
-- Department of Education (DepEd) **Kindergarten Program** for **5-year-old children**, implemented in public elementary schools.
-- Focus on school readiness: literacy, numeracy, and social skills.
+## Eligibility & Requirements
 
-**Who can join**
+- **Age:** Typically 3 to 4 years old at the start of the school year (5-year-olds enroll directly in DepEd public Kindergarten)
+- **Documents Needed:**
+  - Photocopy of the child’s PSA or Local Civil Registrar Birth Certificate
+  - Child’s Immunization Card / Health Record
+  - Barangay Certificate of Residency
+  - Parent or guardian’s valid ID and emergency contact number
 
-- Children aged **5 years old** by the opening of the school year.
-- Priority for residents within the school’s catchment area.
+## How to Enroll
 
-**Requirements (typical DepEd)**
+1. **Visit Your Barangay Child Development Center or Barangay Hall:** Enrollment typically opens ahead of the DepEd school calendar.
+2. **Meet the Barangay Child Development Worker (CDW):** Fill out the child intake and parent consent form.
+3. **Attend Parent Orientation:** Receive class session schedules (morning/afternoon shifts) and nutrition program details.
 
-- Child’s **birth certificate** (PSA).
-- Proof of residency (Barangay Certificate).
-- 2×2 ID photo of the child.
-- Accomplished **DepEd Kindergarten Registration Form** (given at school).
-
-**How to enroll**
-
-1. Proceed to the **nearest public elementary school** during the announced **DepEd early registration** or regular enrollment period.
-2. Submit required documents to the school registrar.
-3. Attend orientation for parents and guardians.
-
-**Cost:** Free (government-funded).
-
----
-
-## Contact & Updates
-
-- **Barangay Daycare Centers** — Enrollment schedules and requirements are usually announced by barangay officials.
-- **City Social Welfare and Development Office (CSWDO)** — Oversees daycare programs.
-- **DepEd Lapu-Lapu City Division** — Manages public kindergarten enrollment.
-
----
-
-### Quick Tips
-
-- Enroll early — daycare and preschool slots may be limited per barangay/school.
-- Keep copies of your child’s **birth certificate** and **barangay certificate** ready.
-- Attend parent orientations to understand your role in supporting your child’s early education.
+For city-wide Early Childhood Care and Development (ECCD) inquiries, contact the **CSWDO** at **Butuan City Hall Complex, Brgy. Doongan**.

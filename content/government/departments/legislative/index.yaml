@@ -1,9 +1,31 @@
-# legislative Department Pages
-# This file contains all the pages/governments/departments/legislative available under the Department
-#
+# 17th Sangguniang Panlungsod — Butuan City (2025–2028)
 layout: grid
-title: 'Legislative Department'
-description: 'Page Description'
+title: '17th Sangguniang Panlungsod (Legislative Department)'
+description: 'Presided over by City Vice Mayor Hon. Reynante B. "Reyn" Desiata. Official ordinances and resolutions are published at sp.butuan.gov.ph.'
 pages:
-  - name: 'Councilor A'
-    description: 'Description'
+  - name: 'Hon. Reynante B. "Reyn" Desiata'
+    description: 'City Vice Mayor & Presiding Officer, 17th Sangguniang Panlungsod (2025–2028).'
+  - name: 'Hon. Glenn C. Carampatana'
+    description: 'City Councilor, Lone District of Butuan — 17th Sangguniang Panlungsod.'
+  - name: 'Hon. Ferdinand E. Nalcot'
+    description: 'City Councilor, Lone District of Butuan — 17th Sangguniang Panlungsod.'
+  - name: 'Hon. Rema D. Erigbuagas-Burdeos'
+    description: 'City Councilor, Lone District of Butuan — 17th Sangguniang Panlungsod.'
+  - name: 'Hon. Gian Carlo M. Sanchez'
+    description: 'City Councilor, Lone District of Butuan — 17th Sangguniang Panlungsod.'
+  - name: 'Hon. Victor Vicente G. Plaza'
+    description: 'City Councilor, Lone District of Butuan — 17th Sangguniang Panlungsod.'
+  - name: 'Hon. Dennis M. Bacala'
+    description: 'City Councilor, Lone District of Butuan — 17th Sangguniang Panlungsod.'
+  - name: 'Hon. Arturo P. Gado'
+    description: 'City Councilor, Lone District of Butuan — 17th Sangguniang Panlungsod.'
+  - name: 'Hon. Clint T. Dabalos'
+    description: 'City Councilor, Lone District of Butuan — 17th Sangguniang Panlungsod.'
+  - name: 'Hon. Dendo G. Udarbe'
+    description: 'City Councilor, Lone District of Butuan — 17th Sangguniang Panlungsod.'
+  - name: 'Hon. Ronaldo C. Montero'
+    description: 'City Councilor, Lone District of Butuan — 17th Sangguniang Panlungsod.'
+  - name: 'Hon. Gemma P. Tabada'
+    description: 'Ex-Officio SP Member — President, Liga ng mga Barangay (Barangay Affairs Committee Chairperson).'
+  - name: 'Hon. Joseph Manuel L. Morcilla'
+    description: 'Ex-Officio SP Member — President, Sangguniang Kabataan (SK) Federation (Youth, Sports & Recreation Chairperson).'

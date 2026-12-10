@@ -1,10 +1,9 @@
-# Department Pages
-# This file contains all the pages/governments available under the Department
+# Department Pages — Butuan City
 
 pages:
-  - name: 'Executive'
+  - name: 'Executive Department'
     slug: 'executive'
-    description: "Find out about your Mayor and Vice Mayor, including upcoming events, the Mayor's Community Assistance Program, mayoral history, and information about other historic roles in the local government unit."
-  - name: 'Legislative'
+    description: 'Office of City Mayor Hon. Lawrence Lemuel H. "Law" Fortun and Vice Mayor Hon. Reynante B. "Reyn" Desiata (2025–2028 term), executive programs, and City Hall contact details.'
+  - name: 'Legislative Department (17th Sangguniang Panlungsod)'
     slug: 'legislative'
-    description: 'As of the 2025–2028 term, the Sangguniang Panlungsod (City Council) of Lapu-Lapu City has 12 elected councilors, with the Vice Mayor as the presiding officer of the council.'
+    description: 'The 17th Sangguniang Panlungsod of Butuan City (2025–2028), presided over by Vice Mayor Reynante B. Desiata, with 10 elected city councilors and ex-officio Liga ng mga Barangay and SK Federation representatives.'

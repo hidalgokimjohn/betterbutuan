@@ -1,27 +1,70 @@
+import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import { ArrowRight, Phone } from 'lucide-react';
 import Container from '../ui/Container';
+import { cityProfile } from '../../data/butuan';
 
-const env = import.meta.env;
-const eyebrow =
-  [env.VITE_GOVERNMENT_TYPE, env.VITE_PROVINCE, env.VITE_REGION]
-    .filter(Boolean)
-    .join(' · ') || 'Local government portal';
+const eyebrow = `${cityProfile.classification} · ${cityProfile.province} · ${cityProfile.region}`;
+
+const keyStats = [
+  { label: 'Population (2024 PSA)', value: cityProfile.population2024 },
+  { label: 'Barangays', value: `${cityProfile.barangayCount} (27 Poblacion)` },
+  { label: 'Land Area', value: cityProfile.landAreaSqKm },
+  { label: 'FY 2026 Budget', value: cityProfile.fy2026Budget },
+];
 
 // Band Navy masthead: flat colour, never a gradient.
 export default function Hero() {
   const { t } = useTranslation();
+
   return (
-    <section className="bg-ed-navy-2 py-16 text-white md:py-24">
+    <section className="bg-ed-navy-2 py-14 text-white md:py-20">
       <Container>
-        <div className="max-w-[850px] animate-fade-in">
-          <p className="eyebrow text-white/75">{eyebrow}</p>
-          <h1 className="mt-6 font-display text-[clamp(36px,6vw,72px)] font-bold leading-[1.02] tracking-[-0.02em] text-white">
-            {import.meta.env.VITE_GOVERNMENT_NAME}
+        <div className="max-w-[880px] animate-fade-in">
+          <p className="eyebrow text-white/80">{eyebrow}</p>
+          <h1 className="mt-5 font-display text-[clamp(36px,6vw,70px)] font-bold leading-[1.02] tracking-[-0.02em] text-white">
+            {t('hero.title', cityProfile.name)}
           </h1>
-          <p className="mt-5 max-w-[720px] text-lg leading-relaxed text-white/85 max-md:text-base">
+          <p className="mt-5 max-w-[740px] text-lg leading-relaxed text-white/85 max-md:text-base">
             {t('hero.subtitle')}
           </p>
+
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              to="/officials"
+              className="inline-flex items-center gap-2 bg-white px-5 py-3 text-sm font-semibold text-ed-navy-ink no-underline transition-colors hover:bg-ed-navy-tint"
+            >
+              View City Officials
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              to="/budget"
+              className="inline-flex items-center gap-2 border border-white/40 px-5 py-3 text-sm font-semibold text-white no-underline transition-colors hover:border-white hover:bg-white/10"
+            >
+              Explore FY 2026 Budget
+            </Link>
+            <Link
+              to="/contacts"
+              className="inline-flex items-center gap-2 border border-white/40 px-5 py-3 text-sm font-semibold text-white no-underline transition-colors hover:border-white hover:bg-white/10"
+            >
+              <Phone className="h-4 w-4" />
+              Emergency Hotlines
+            </Link>
+          </div>
         </div>
+
+        <dl className="mt-12 grid grid-cols-2 gap-6 border-t border-white/20 pt-8 md:grid-cols-4">
+          {keyStats.map(stat => (
+            <div key={stat.label}>
+              <dt className="eyebrow text-[10px] text-white/70">
+                {stat.label}
+              </dt>
+              <dd className="mt-1.5 font-display text-xl font-bold text-white md:text-2xl">
+                {stat.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </Container>
     </section>
   );

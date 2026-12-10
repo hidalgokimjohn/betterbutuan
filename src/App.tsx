@@ -8,6 +8,14 @@ import Services from './pages/Services';
 import Document from './pages/Document';
 import Government from './pages/Government';
 import Search from './pages/Search';
+import Officials from './pages/Officials';
+import Budget from './pages/Budget';
+import Projects from './pages/Projects';
+import Ordinances from './pages/Ordinances';
+import Barangays from './pages/Barangays';
+import Contacts from './pages/Contacts';
+import About from './pages/About';
+import Accessibility from './pages/Accessibility';
 import { isMeilisearchEnabled } from './lib/meilisearch';
 import { BrowserRouter as Router, Routes, Route } from 'react-router';
 
@@ -16,11 +24,20 @@ function App() {
     <HelmetProvider>
       <Router>
         <NuqsAdapter>
-          <div className="min-h-screen flex flex-col">
+          <div className="flex min-h-screen flex-col">
             <Navbar />
             <ScrollToTop />
             <Routes>
               <Route path="/" element={<Home />} />
+              <Route path="/officials" element={<Officials />} />
+              <Route path="/budget" element={<Budget />} />
+              <Route path="/projects" element={<Projects />} />
+              <Route path="/ordinances" element={<Ordinances />} />
+              <Route path="/barangays" element={<Barangays />} />
+              <Route path="/contacts" element={<Contacts />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/accessibility" element={<Accessibility />} />
+
               <Route path="/services/:category" element={<Services />} />
               <Route path="/services" element={<Services />} />
               <Route
