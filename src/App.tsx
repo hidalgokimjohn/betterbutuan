@@ -18,6 +18,8 @@ import About from './pages/About';
 import Accessibility from './pages/Accessibility';
 import Charter from './pages/Charter';
 import CharterService from './pages/CharterService';
+import Offices from './pages/Offices';
+import OfficeDetail from './pages/OfficeDetail';
 import { isMeilisearchEnabled } from './lib/meilisearch';
 import { BrowserRouter as Router, Routes, Route } from 'react-router';
 
@@ -36,6 +38,8 @@ function App() {
                 path="/charter/:deptSlug/:serviceSlug"
                 element={<CharterService />}
               />
+              <Route path="/offices" element={<Offices />} />
+              <Route path="/offices/:officeSlug" element={<OfficeDetail />} />
               <Route path="/officials" element={<Officials />} />
               <Route path="/budget" element={<Budget />} />
               <Route path="/projects" element={<Projects />} />

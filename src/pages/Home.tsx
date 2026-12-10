@@ -1,5 +1,7 @@
+import { Link } from 'react-router';
 import {
   AlertTriangle,
+  ArrowRight,
   Building2,
   ClipboardList,
   FileSpreadsheet,
@@ -9,13 +11,24 @@ import {
   Users,
 } from 'lucide-react';
 import Hero from '../components/sections/Hero';
-import ServicesSection from '../components/home/ServicesSection';
 import GovernmentActivitySection from '../components/home/GovernmentActivitySection';
 import SEO from '../components/SEO';
 import Section from '../components/ui/Section';
 import SectionHeader from '../components/ui/SectionHeader';
 import LinkCard from '../components/ui/LinkCard';
 import { cityProfile } from '../data/butuan';
+import { charterOffices } from '../data/charterOffices';
+
+const featuredOffices = [
+  { slug: 'cbpld', count: '12 services', summary: 'New business permits, annual renewals, Mayor’s Clearance, occupational & special permits.' },
+  { slug: 'ccrd', count: '13 services', summary: 'Birth, marriage & death registrations, marriage licenses, RA 9048/10172 petitions & annotations.' },
+  { slug: 'chd', count: '25 services', summary: 'Consultations, vaccines, maternal care, TB-DOTS, sanitary permits & 5 Main Health Centers.' },
+  { slug: 'bmc', count: '13 services', summary: 'CT Scan, Ultrasound, X-ray, Animal Bite, Outpatient Clinic, PhilHealth & Medical Social Welfare.' },
+  { slug: 'cswdd', count: '17 services', summary: 'OSCA Senior Citizen ID, PWD ID, Solo Parent, PhilHealth/POS, social pension & financial aid.' },
+  { slug: 'ctd', count: '11 services', summary: 'Real Property Tax billing & clearance, transfer tax, cedula, professional tax & weights/measures.' },
+  { slug: 'cbmd', count: '18 services', summary: 'Building permits, occupancy certificates, electrical, fencing, demolition & signage permits.' },
+  { slug: 'casd', count: '17 services', summary: 'New land/building/machinery assessment, CTC of Tax Declarations, property trace & transfers.' },
+];
 
 const transparencyCards = [
   {
@@ -108,7 +121,37 @@ const Home: React.FC = () => {
           </div>
         </Section>
 
-        <ServicesSection />
+        <Section>
+          <SectionHeader
+            index="02"
+            label="City Offices & Services"
+            title="Browse by Butuan City Hall Office"
+            description="Jump straight into any City Government department to view its floor/location, email, contact number, and all corresponding 2026 Citizen’s Charter services."
+          />
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {featuredOffices.map(item => {
+              const office = charterOffices[item.slug];
+              return (
+                <LinkCard
+                  key={item.slug}
+                  to={`/offices/${item.slug}`}
+                  eyebrow={`${office.acronym} · ${item.count}`}
+                  title={office.name}
+                  description={item.summary}
+                />
+              );
+            })}
+          </div>
+          <div className="mt-8">
+            <Link
+              to="/offices"
+              className="inline-flex items-center gap-2 border border-ed-navy bg-ed-paper px-5 py-3 text-sm font-semibold text-ed-navy no-underline transition-colors hover:bg-ed-navy hover:text-white"
+            >
+              Explore All 29 City Offices &amp; Services
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </Section>
         <GovernmentActivitySection />
 
         <Section>

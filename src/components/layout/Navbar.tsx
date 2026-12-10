@@ -199,7 +199,7 @@ const Navbar: React.FC = () => {
                 )}
               </Link>
               {item.children && (
-                <div className="invisible absolute left-0 z-50 min-w-64 border border-ed-rule bg-ed-paper py-2 opacity-0 transition-opacity duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                <div className="invisible absolute left-0 z-50 max-h-[70vh] min-w-80 overflow-y-auto border border-ed-rule bg-ed-paper py-2 opacity-0 shadow-md transition-opacity duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
                   <div role="menu" aria-orientation="vertical">
                     {item.children.map(child => (
                       <Link

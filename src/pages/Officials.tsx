@@ -434,10 +434,10 @@ export default function Officials() {
                 )}
                 {dept.slug !== 'ocm' && (
                   <Link
-                    to={`/charter?dept=${dept.slug}`}
+                    to={`/offices/${dept.slug}`}
                     className="mt-2 inline-flex items-center gap-1 pt-1 font-semibold text-ed-navy no-underline hover:underline"
                   >
-                    View Charter Services
+                    View Office &amp; Services
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 )}

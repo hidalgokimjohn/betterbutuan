@@ -1,10 +1,4 @@
 import type { NavigationItem } from '../types';
-import { serviceCategories as servicesData } from './yamlLoader';
-
-interface Category {
-  category: string;
-  slug: string;
-}
 
 export const mainNavigation: NavigationItem[] = [
   {
@@ -12,12 +6,24 @@ export const mainNavigation: NavigationItem[] = [
     href: '/charter',
   },
   {
-    label: 'Services',
-    href: '/services',
-    children: (servicesData.categories as Category[]).map(category => ({
-      label: category.category,
-      href: `/services/${category.slug}`,
-    })),
+    label: 'Offices',
+    href: '/offices',
+    children: [
+      { label: 'All 29 City Offices', href: '/offices' },
+      { label: 'Business Permits & Licensing (CBPLD)', href: '/offices/cbpld' },
+      { label: 'Civil Registry (CCRD)', href: '/offices/ccrd' },
+      { label: 'City Health & Main Health Centers (CHD)', href: '/offices/chd' },
+      { label: 'Butuan Medical Center (BMC)', href: '/offices/bmc' },
+      { label: 'Social Welfare · OSCA & PDAO (CSWDD)', href: '/offices/cswdd' },
+      { label: 'City Treasury (CTD)', href: '/offices/ctd' },
+      { label: 'Assessment Services / Tax Dec (CASD)', href: '/offices/casd' },
+      { label: 'Building Management Permits (CBMD)', href: '/offices/cbmd' },
+      { label: 'Agriculture & Veterinary (CAVD)', href: '/offices/cavd' },
+      { label: 'Education & City Library (CEDD)', href: '/offices/cedd' },
+      { label: 'Economic & Public Markets (CEBDD)', href: '/offices/cebdd' },
+      { label: 'Housing & Homesite (CHHDD)', href: '/offices/chhdd' },
+      { label: 'Transport & Traffic / MTOP (CTTMD)', href: '/offices/cttmd' },
+    ],
   },
   {
     label: 'Officials',
@@ -50,7 +56,7 @@ export const footerNavigation = {
     {
       title: 'Transparency',
       links: [
-        { label: 'Officials & Departments', href: '/officials' },
+        { label: 'Officials & 27 Committees', href: '/officials' },
         { label: 'Budget & Financial Records', href: '/budget' },
         { label: 'Public Projects', href: '/projects' },
         { label: 'Ordinances & Local Codes', href: '/ordinances' },
@@ -58,17 +64,13 @@ export const footerNavigation = {
       ],
     },
     {
-      title: 'Citizen Services',
+      title: 'Offices & Services',
       links: [
         { label: 'Citizen’s Charter 2026 (302)', href: '/charter' },
-        { label: '29 Offices & Contacts', href: '/charter?view=offices' },
-        { label: 'All Service Guides', href: '/services' },
-        ...(servicesData.categories as Category[])
-          .slice(0, 3)
-          .map(category => ({
-            label: category.category,
-            href: `/services/${category.slug}`,
-          })),
+        { label: 'All 29 City Offices', href: '/offices' },
+        { label: 'Business Permits (CBPLD)', href: '/offices/cbpld' },
+        { label: 'Civil Registry (CCRD)', href: '/offices/ccrd' },
+        { label: 'Health & Hospital (CHD / BMC)', href: '/offices/chd' },
         { label: 'Emergency Hotlines', href: '/contacts' },
       ],
     },

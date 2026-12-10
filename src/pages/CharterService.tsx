@@ -143,10 +143,10 @@ export default function CharterService() {
             className="mb-5"
             items={[
               { label: 'Home', href: '/' },
-              { label: 'Citizen’s Charter 2026', href: '/charter' },
+              { label: 'City Offices', href: '/offices' },
               {
                 label: service.departmentAcronym,
-                href: `/charter?dept=${service.departmentSlug}`,
+                href: `/offices/${service.departmentSlug}`,
               },
               {
                 label: service.title,
@@ -584,7 +584,7 @@ export default function CharterService() {
                   ))}
                 </ul>
                 <Link
-                  to={`/charter?dept=${service.departmentSlug}`}
+                  to={`/offices/${service.departmentSlug}`}
                   className="mt-4 inline-block text-xs font-semibold text-ed-navy underline"
                 >
                   View all {service.departmentAcronym} services →

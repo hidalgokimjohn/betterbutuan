@@ -270,10 +270,10 @@ export default function Contacts() {
           </div>
           <div className="mt-6">
             <Link
-              to="/charter?view=offices"
+              to="/offices"
               className="inline-flex items-center gap-2 border border-ed-navy bg-ed-paper px-4 py-2.5 text-xs font-semibold text-ed-navy no-underline transition-colors hover:bg-ed-navy hover:text-white"
             >
-              View All 29 City Offices &amp; Emails →
+              View All 29 City Offices &amp; Services →
             </Link>
           </div>
         </div>
