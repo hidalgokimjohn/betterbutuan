@@ -192,7 +192,10 @@ const Navbar: React.FC = () => {
         <Container className="flex items-center">
           {mainNavigation.map(item => (
             <div key={item.label} className="group relative">
-              <Link to={item.href} className={navLinkClass}>
+              <Link
+                to={item.href}
+                className={`${navLinkClass}${item.href === '/routes' ? ' italic' : ''}`}
+              >
                 {navLabel(item.label)}
                 {item.children && (
                   <ChevronDown className="h-4 w-4" aria-hidden />
@@ -263,7 +266,7 @@ const Navbar: React.FC = () => {
                 key={item.label}
                 to={item.href}
                 onClick={closeMenu}
-                className={mobileLinkClass}
+                className={`${mobileLinkClass}${item.href === '/routes' ? ' italic' : ''}`}
               >
                 {navLabel(item.label)}
               </Link>
