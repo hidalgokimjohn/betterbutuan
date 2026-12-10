@@ -1,5 +1,5 @@
 import React from 'react';
-import { Facebook, Landmark } from 'lucide-react';
+import { Facebook } from 'lucide-react';
 import { footerNavigation } from '../../data/navigation';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
@@ -18,9 +18,11 @@ const Footer: React.FC = () => {
         <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-12 md:grid-cols-2 lg:grid-cols-[2fr_repeat(3,1fr)] max-md:gap-8 max-md:pb-8">
           <div>
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center border border-white/25 text-white">
-                <Landmark className="h-5 w-5" aria-hidden />
-              </div>
+              <img
+                src={`${import.meta.env.BASE_URL}images/logos/butuan-city-seal-sm.png`}
+                alt="City of Butuan Official Seal"
+                className="h-11 w-11 rounded-full bg-white p-0.5 object-contain"
+              />
               <div>
                 <div className="font-display text-lg font-bold text-white">
                   {cityProfile.portalName}

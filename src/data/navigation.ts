@@ -84,6 +84,6 @@ export const footerNavigation = {
     },
   ],
   socialLinks: [
-    { label: 'Facebook', href: 'https://www.facebook.com/butuancitypio' },
+    { label: 'Facebook', href: 'https://www.facebook.com/butuancitypioofficial' },
   ],
 };

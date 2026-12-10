@@ -5,7 +5,6 @@ import {
   ChevronDown,
   Globe,
   Search,
-  Landmark,
 } from 'lucide-react';
 import { mainNavigation } from '../../data/navigation';
 import type { LanguageType } from '../../types/index';
@@ -134,9 +133,11 @@ const Navbar: React.FC = () => {
             className="flex items-center gap-3 no-underline"
             onClick={closeMenu}
           >
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-ed-navy-2 text-white max-md:h-8 max-md:w-8">
-              <Landmark className="h-5 w-5" aria-hidden />
-            </div>
+            <img
+              src={`${import.meta.env.BASE_URL}images/logos/butuan-city-seal-sm.png`}
+              alt="City of Butuan Official Seal"
+              className="h-11 w-11 shrink-0 object-contain max-md:h-9 max-md:w-9"
+            />
             <div>
               <span className="block font-display text-xl font-bold leading-tight tracking-[-0.01em] text-ed-ink max-md:text-lg">
                 {cityProfile.portalName}
