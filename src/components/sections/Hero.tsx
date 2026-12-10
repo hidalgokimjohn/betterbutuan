@@ -19,15 +19,15 @@ export default function Hero() {
 
   return (
     <section className="relative overflow-hidden bg-ed-navy-2 py-14 text-white md:py-20">
-      {/* Oversized faded City of Butuan seal watermark blending into Band Navy */}
-      <img
-        src={`${import.meta.env.BASE_URL}images/logos/butuan-city-seal-lg.png`}
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-12 -right-16 hidden h-[420px] w-[420px] select-none object-contain opacity-[0.13] brightness-0 invert md:block lg:-top-16 lg:-right-8 lg:h-[520px] lg:w-[520px]"
-      />
-      <Container className="relative z-10">
-        <div className="max-w-[820px] animate-fade-in">
+      <Container className="relative">
+        {/* Evenly centered faded City of Butuan seal watermark aligned with container */}
+        <img
+          src={`${import.meta.env.BASE_URL}images/logos/butuan-city-seal-lg.png`}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 right-4 hidden h-[300px] w-[300px] -translate-y-1/2 select-none object-contain opacity-[0.14] brightness-0 invert md:block lg:right-8 lg:h-[380px] lg:w-[380px]"
+        />
+        <div className="relative z-10 max-w-[820px] animate-fade-in">
           <p className="eyebrow text-white/80">{eyebrow}</p>
           <h1 className="mt-5 font-display text-[clamp(36px,6vw,70px)] font-bold leading-[1.02] tracking-[-0.02em] text-white">
             {t('hero.title', cityProfile.name)}
@@ -66,7 +66,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <dl className="mt-12 grid grid-cols-2 gap-6 border-t border-white/20 pt-8 md:grid-cols-4">
+        <dl className="relative z-10 mt-12 grid grid-cols-2 gap-6 border-t border-white/20 pt-8 md:grid-cols-4">
           {keyStats.map(stat => (
             <div key={stat.label}>
               <dt className="eyebrow text-[10px] text-white/70">
