@@ -272,6 +272,15 @@ export default function CharterService() {
                 </div>
               </div>
 
+              <p className="mt-3 border-l-2 border-ed-navy bg-ed-paper-2 px-3.5 py-2 text-xs leading-relaxed text-ed-ink-2">
+                <strong className="text-ed-ink">Guide Only:</strong> This
+                interactive and printable checklist is formatted by BetterButuan
+                for personal preparation only and is{' '}
+                <strong>not an official City Government of Butuan form</strong>.
+                Content is sourced from the 2026 Citizen’s Charter (p.{' '}
+                {service.pdfPage}).
+              </p>
+
               {service.requirements.length > 0 ? (
                 <div className="mt-4 divide-y divide-ed-rule border border-ed-rule bg-ed-paper">
                   {service.requirements.map((req, idx) =>
