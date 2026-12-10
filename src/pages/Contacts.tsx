@@ -26,6 +26,52 @@ function toTelHref(raw: string): string {
   return `tel:${digits}`;
 }
 
+function splitDialNumbers(raw: string): string[] {
+  return raw
+    .split('/')
+    .map(part => part.trim())
+    .filter(Boolean);
+}
+
+const quickDialCards = [
+  {
+    id: '911',
+    tag: 'ALL EMERGENCIES',
+    agency: 'National Emergency',
+    number: '911',
+    sub: 'Police · Fire · Medical · Rescue',
+    href: 'tel:911',
+    primary: true,
+  },
+  {
+    id: 'cdrrmd',
+    tag: 'RESCUE & MEDICAL',
+    agency: 'CDRRMD Butuan',
+    number: '0921-768-7287',
+    sub: '24/7 Ambulance & Flood Rescue',
+    href: 'tel:09217687287',
+    primary: false,
+  },
+  {
+    id: 'bfp',
+    tag: 'FIRE EMERGENCY',
+    agency: 'BFP Butuan Fire',
+    number: '160',
+    sub: 'Mobile: 0910-667-0623',
+    href: 'tel:160',
+    primary: false,
+  },
+  {
+    id: 'pnp',
+    tag: 'POLICE ASSISTANCE',
+    agency: 'PNP Butuan (Stn. 1)',
+    number: '0998-598-7293',
+    sub: '24/7 BCPO Dispatch',
+    href: 'tel:09985987293',
+    primary: false,
+  },
+];
+
 export default function Contacts() {
   const navigate = useNavigate();
   const emergencyRows = emergencyHotlines
@@ -96,15 +142,75 @@ export default function Contacts() {
             ]}
           />
           <div className="flex items-center gap-3">
-            <AlertTriangle className="h-6 w-6 shrink-0" aria-hidden />
+            <AlertTriangle className="h-7 w-7 shrink-0" aria-hidden />
             <div>
               <p className="eyebrow text-[11px] text-white/85">
-                24/7 Emergency Response · National Hotline: 911
+                24/7 Emergency Response · Tap Any Number to Call Immediately
               </p>
               <h1 className="mt-1 font-display text-[clamp(24px,3.2vw,34px)] font-bold leading-[1.08] tracking-[-0.02em] text-white">
                 Emergency Hotlines &amp; City Contacts
               </h1>
             </div>
+          </div>
+
+          {/* Giant 1-Tap Quick-Dial Emergency Strip */}
+          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            {quickDialCards.map(card => (
+              <a
+                key={card.id}
+                href={card.href}
+                className={`group flex flex-col justify-between border-2 p-4 no-underline transition-all ${
+                  card.primary
+                    ? 'border-white bg-white text-ed-red shadow-md hover:bg-red-50'
+                    : 'border-white/35 bg-[#7a0e1b]/85 text-white hover:border-white hover:bg-[#660b16]'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className={`font-mono text-[10px] font-bold uppercase tracking-[0.14em] ${
+                      card.primary ? 'text-ed-red' : 'text-white/80'
+                    }`}
+                  >
+                    {card.tag}
+                  </span>
+                  <span
+                    className={`inline-flex items-center gap-1 px-2 py-0.5 font-mono text-[10px] font-bold uppercase ${
+                      card.primary
+                        ? 'bg-ed-red text-white'
+                        : 'bg-white/15 text-white group-hover:bg-white group-hover:text-ed-red'
+                    }`}
+                  >
+                    <Phone className="h-3 w-3" />
+                    Call
+                  </span>
+                </div>
+                <div
+                  className={`mt-2 font-mono font-black leading-none tracking-tight ${
+                    card.number.length <= 4
+                      ? 'text-4xl sm:text-5xl'
+                      : 'text-[26px] sm:text-[28px]'
+                  } ${card.primary ? 'text-ed-red' : 'text-white'}`}
+                >
+                  {card.number}
+                </div>
+                <div className="mt-2">
+                  <p
+                    className={`font-display text-sm font-bold ${
+                      card.primary ? 'text-ed-ink' : 'text-white'
+                    }`}
+                  >
+                    {card.agency}
+                  </p>
+                  <p
+                    className={`text-xs ${
+                      card.primary ? 'text-ed-ink-2' : 'text-white/80'
+                    }`}
+                  >
+                    {card.sub}
+                  </p>
+                </div>
+              </a>
+            ))}
           </div>
         </Container>
       </section>
@@ -117,20 +223,17 @@ export default function Contacts() {
         />
 
         <div className="ed-table-wrap ed-table-urgent overflow-x-auto border border-ed-rule border-t-4 border-t-ed-red bg-ed-paper">
-          <table className="w-full min-w-[720px] border-collapse text-left">
+          <table className="w-full min-w-[760px] border-collapse text-left">
             <thead>
               <tr className="border-b-2 border-ed-ink bg-ed-paper-2">
-                <th className="w-40 px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-red-ink">
+                <th className="w-36 px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-red-ink">
                   Category
                 </th>
-                <th className="w-[26%] px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
-                  Agency
+                <th className="w-[24%] px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
+                  Agency &amp; Station
                 </th>
-                <th className="px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
-                  Desk / Station
-                </th>
-                <th className="w-56 px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
-                  Emergency Number
+                <th className="px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-red">
+                  Emergency Number (Tap to Call)
                 </th>
                 <th className="w-48 px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-ed-ink">
                   Email
@@ -151,29 +254,36 @@ export default function Contacts() {
                     window.location.href = 'tel:911';
                   })
                 }
-                className="cursor-pointer border-b border-ed-rule bg-ed-red/5 transition-colors hover:bg-ed-red/10"
+                className="cursor-pointer border-b-2 border-ed-red/30 bg-ed-red/8 transition-colors hover:bg-ed-red/12"
               >
-                <td className="px-4 py-3 font-mono text-xs font-bold uppercase text-ed-red">
-                  National
+                <td className="px-4 py-4 align-middle">
+                  <span className="inline-block bg-ed-red px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-white">
+                    National
+                  </span>
                 </td>
-                <td className="px-4 py-3 font-display text-sm font-bold text-ed-ink">
-                  National Emergency Hotline
+                <td className="px-4 py-4 align-middle">
+                  <p className="font-display text-base font-bold text-ed-ink">
+                    National Emergency Hotline
+                  </p>
+                  <p className="mt-0.5 text-xs text-ed-ink-2">
+                    All Emergencies (Police, Fire, Medical, Rescue)
+                  </p>
                 </td>
-                <td data-label="Desk" className="px-4 py-3 text-xs text-ed-ink-2">
-                  All Emergencies (Police, Fire, Medical, Rescue)
-                </td>
-                <td data-label="Hotline" className="px-4 py-3 font-mono text-sm font-bold text-ed-red">
+                <td data-stack-label="Emergency Number" className="px-4 py-4 align-middle">
                   <a
                     href="tel:911"
-                    className="inline-flex items-center gap-1.5 text-ed-red no-underline hover:underline"
+                    className="inline-flex items-center gap-3 font-mono text-4xl font-black tracking-tight text-ed-red no-underline hover:underline sm:text-5xl"
                   >
-                    <Phone className="h-3.5 w-3.5" />
+                    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center bg-ed-red text-white">
+                      <Phone className="h-6 w-6" />
+                    </span>
                     911
                   </a>
                 </td>
-                <td data-cell="hide-mobile" className="px-4 py-3 font-mono text-xs text-ed-ink-4">—</td>
+                <td data-cell="hide-mobile" className="px-4 py-4 align-middle font-mono text-xs text-ed-ink-4">—</td>
               </tr>
               {emergencyRows.map(row => {
+                const dialParts = splitDialNumbers(row.number);
                 const telHref = toTelHref(row.number);
                 return (
                 <tr
@@ -190,32 +300,43 @@ export default function Contacts() {
                       window.location.href = telHref;
                     })
                   }
-                  className="cursor-pointer border-b border-ed-rule transition-colors hover:bg-ed-paper-2/80"
+                  className="cursor-pointer border-b border-ed-rule transition-colors hover:bg-ed-red/[0.04]"
                 >
-                  <td className="px-4 py-3 align-top">
-                    <span className="inline-block border border-ed-red/30 bg-ed-red/5 px-2 py-0.5 font-mono text-[11px] font-semibold text-ed-red-ink">
+                  <td className="px-4 py-4 align-middle">
+                    <span className="inline-block border border-ed-red/40 bg-ed-red/5 px-2.5 py-1 font-mono text-[11px] font-bold uppercase text-ed-red-ink">
                       {row.category}
                     </span>
                   </td>
-                  <td className="px-4 py-3 align-top font-display text-sm font-bold text-ed-ink">
-                    {row.agency}
+                  <td className="px-4 py-4 align-middle">
+                    <p className="font-display text-sm font-bold text-ed-ink md:text-base">
+                      {row.agency}
+                    </p>
+                    <p className="mt-0.5 text-xs font-medium text-ed-ink-2">
+                      {row.label}
+                    </p>
                   </td>
-                  <td data-label="Station" className="px-4 py-3 align-top text-xs text-ed-ink-2">
-                    {row.label}
+                  <td data-stack-label="Emergency Number" className="px-4 py-4 align-middle">
+                    <div className="flex flex-col gap-2">
+                      {dialParts.map(num => (
+                        <a
+                          key={num}
+                          href={toTelHref(num)}
+                          onClick={e => e.stopPropagation()}
+                          className="group/dial inline-flex w-fit items-center gap-2.5 font-mono text-2xl font-black leading-none tracking-tight text-ed-red no-underline hover:underline sm:text-3xl md:text-[32px]"
+                        >
+                          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center bg-ed-red/10 text-ed-red transition-colors group-hover/dial:bg-ed-red group-hover/dial:text-white">
+                            <Phone className="h-4 w-4" />
+                          </span>
+                          <span>{num}</span>
+                        </a>
+                      ))}
+                    </div>
                   </td>
-                  <td data-label="Hotline" className="px-4 py-3 align-top font-mono text-sm font-semibold text-ed-ink">
-                    <a
-                      href={telHref}
-                      className="inline-flex items-center gap-1.5 text-ed-ink no-underline hover:text-ed-red hover:underline"
-                    >
-                      <Phone className="h-3.5 w-3.5 shrink-0 text-ed-red" />
-                      {row.number}
-                    </a>
-                  </td>
-                  <td data-label="Email" className="px-4 py-3 align-top text-xs">
+                  <td data-label="Email" className="px-4 py-4 align-middle text-xs">
                     {row.email ? (
                       <a
                         href={`mailto:${row.email}`}
+                        onClick={e => e.stopPropagation()}
                         className="inline-flex items-center gap-1 font-mono text-[11px] text-ed-navy underline break-all"
                       >
                         <Mail className="h-3 w-3 shrink-0" />
@@ -266,14 +387,17 @@ export default function Contacts() {
               </tr>
               {cityHallGroup?.numbers.map(n => (
                 <tr key={n.label} className="border-b border-ed-rule">
-                  <td className="px-4 py-3 font-display text-sm font-bold text-ed-ink">
+                  <td className="px-4 py-3.5 font-display text-sm font-bold text-ed-ink">
                     {n.label}
                   </td>
-                  <td className="px-4 py-3 font-mono text-sm font-semibold text-ed-ink">
-                    <span className="inline-flex items-center gap-2">
-                      <Phone className="h-3.5 w-3.5 text-ed-navy" />
+                  <td className="px-4 py-3.5">
+                    <a
+                      href={toTelHref(n.number)}
+                      className="inline-flex items-center gap-2 font-mono text-xl font-extrabold tracking-tight text-ed-navy no-underline hover:underline sm:text-2xl"
+                    >
+                      <Phone className="h-4 w-4 shrink-0 text-ed-navy" />
                       {n.number}
-                    </span>
+                    </a>
                   </td>
                 </tr>
               ))}
@@ -391,9 +515,14 @@ export default function Contacts() {
                   </td>
                   <td data-stack-label="Contact" className="px-4 py-3 align-top text-xs">
                     {sat.contact && (
-                      <div className="font-mono font-semibold text-ed-ink">
+                      <a
+                        href={toTelHref(sat.contact)}
+                        onClick={e => e.stopPropagation()}
+                        className="inline-flex items-center gap-1.5 font-mono text-base font-extrabold text-ed-ink no-underline hover:text-ed-navy hover:underline sm:text-lg"
+                      >
+                        <Phone className="h-3.5 w-3.5 shrink-0 text-ed-navy" />
                         {sat.contact}
-                      </div>
+                      </a>
                     )}
                     {sat.email && (
                       <a
@@ -449,7 +578,7 @@ export default function Contacts() {
                     <td className="px-4 py-3 font-display text-sm font-bold text-ed-ink">
                       {item.agency}
                     </td>
-                    <td data-label="Hotline" className="px-4 py-3 font-mono text-xs font-bold text-ed-navy">
+                    <td data-label="Hotline" className="px-4 py-3 font-mono text-base font-extrabold text-ed-navy sm:text-lg">
                       {item.contact}
                     </td>
                     <td data-stack-label="Coverage" className="px-4 py-3 text-xs text-ed-ink-2">
